@@ -290,6 +290,17 @@
       "usage": "sindri patrol [--dry-run]"
     },
     {
+      "about": "the factory's self-improvement round, on the host improve.toml names: the count of recurring failures and heal fixes, one proposal issue per recurring fingerprint, a brief tuning the owner asked for; off until improve.toml in the autonomy repo turns it on; --dry-run prints the round and posts nothing; the inbox starts it when it is due",
+      "name": "improve",
+      "options": [
+        {
+          "about": "print what would happen and write nothing",
+          "flag": "--dry-run"
+        }
+      ],
+      "usage": "sindri improve [--dry-run]"
+    },
+    {
       "about": "the heal turn for a `healing` record on this host: --dry-run prints the decision and writes nothing; --record N alone (as the inbox starts it) takes heal.lock and acts",
       "name": "heal",
       "options": [
@@ -1754,6 +1765,11 @@
         "name": "heal.issue"
       },
       {
+        "about": "At F1, what F2 would have done with a heal fix: merged, or not and why.",
+        "family": "heal",
+        "name": "heal.shadow"
+      },
+      {
         "about": "A host that failed was kept out of use for a while.",
         "family": "host",
         "name": "host.quarantined"
@@ -1867,6 +1883,16 @@
         "about": "A merged change was graded.",
         "family": "grade",
         "name": "grade.scored"
+      },
+      {
+        "about": "The self-improvement round opened a proposal issue for a recurring failure.",
+        "family": "improve",
+        "name": "improve.proposed"
+      },
+      {
+        "about": "The self-improvement round opened a brief-tuning issue the owner asked for.",
+        "family": "improve",
+        "name": "improve.tuning"
       }
     ],
     "header": [
@@ -2050,7 +2076,7 @@
   },
   "schema": 1,
   "sindri": {
-    "commit": "30b02d958fe3",
-    "version": "0.1.160"
+    "commit": "5980eb62e457",
+    "version": "0.1.161"
   }
 }
