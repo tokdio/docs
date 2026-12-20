@@ -37,7 +37,7 @@ const config: Config = {
           id: 'sindri',
           routeBasePath: 'sindri',
           sidebarPath: './sidebars.ts',
-          // TODO(owner): set editUrl when the repository's home is chosen
+          editUrl: 'https://github.com/tokdio/docs/edit/main/',
           // (design Q5). Without it there is no "edit this page" link.
         },
         blog: false,
