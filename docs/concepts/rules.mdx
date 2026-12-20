@@ -1,0 +1,40 @@
+---
+id: rules
+title: The rules
+feature: the thirteen rules
+status_source: README.md "Rules"
+---
+
+import Status from '@site/src/components/Status';
+
+**At the end you will know the thirteen rules that bind the factory, and which of them you can change.**
+
+<Status level="proven">
+These are the rules the first estate holds the factory to. They are a statement
+of what the factory does and refuses to do, and the rest of this site follows
+them.
+</Status>
+
+The rules say what the factory is. This is a plain-language account; the
+authoritative wording is in the sindri repository's README.
+
+| # | In short | What it means for you |
+|---|---|---|
+| 1 | **Signal in, pull request out.** | Every signal ends in a pull request. The one exception: when the signal itself allows changing nothing and the agent measured that the case holds, it reports instead, and you decide whether that answers the signal |
+| 2 | **No human steers a run.** | Nobody intervenes to make a run succeed |
+| 3 | **A failed run is a factory bug.** | You do not finish a failed run by hand. The factory heals, resumes after a transient failure, follows up red CI, or stops and reports. You may then change the factory, never the run. Two exceptions: you may take over a surrendered run, and you may instruct the pull request, which counts as needing a human |
+| 4 | **CI is the only judge.** | A pull request counts when your repository's own checks pass. The agent's report does not |
+| 5 | **Every run starts clean.** | A fresh clone on a host, no personal credentials, no interactive prompts |
+| 6 | **Stateless runs.** | A run leaves only its branch, pull request, record and cached images |
+| 7 | **Open and swappable.** | The agent and the model provider are configuration |
+| 8 | **Fail loudly.** | A run fails with its reason. No silent retries |
+| 9 | **The factory merges only what it may.** | Only in a repository you set to L3, only when CI passed on that exact commit, and never on a protected path. It never runs a deploy |
+| 10 | **Measured by merged PRs.** | The scoreboard tracks time to pull request, share of runs needing no human, and pull requests merged per week |
+| 11 | **Small by rule.** | A new component must remove a measured failure |
+| 12 | **Buy before build.** | Check for an existing open-source tool first |
+| 13 | **Local first, for bootstrap only.** | After the first version, every change goes through the factory and CI |
+
+Rules 11 to 13 concern the people building sindri. Rules 1 to 10 are what you
+rely on when you run it.
+
+Next: [Autonomy levels](autonomy-levels.mdx).

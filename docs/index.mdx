@@ -1,0 +1,65 @@
+---
+id: index
+title: What sindri is
+slug: /
+feature: overview
+status_source: README.md "Status" (first estate)
+---
+
+import Status from '@site/src/components/Status';
+
+**At the end of this page you will know what sindri does, what it needs, and whether to try it.**
+
+sindri is a small, self-hosted software factory. A message comes in, a pull
+request comes out, and nobody attends the run.
+
+You say what you want, by assigning an issue to the factory or by sending a
+signal from a command line. A coding agent on one of your machines clones your
+repository fresh, makes the change, opens a pull request, and waits for your
+repository's own CI. The factory records every step on one issue per signal, and
+it stops and tells you when it cannot go on. You review and merge, unless you
+have chosen to let the factory merge its own green pull requests in a
+repository.
+
+<Status level="partial">
+sindri runs unattended on a small estate of Macs and is still being proven piece
+by piece. **Nobody but its author has set it up from scratch.** Every page here
+says what is proven; where a piece is partly proven or not built it carries a
+badge at the top, and the [roadmap](roadmap.mdx) lists what is open.
+</Status>
+
+## How a signal becomes a pull request
+
+1. **A signal arrives.** An allowed person assigns an issue to the factory's bot
+   user, or runs `sindri signal` by hand.
+2. **A record opens.** One issue in your records repository carries every event
+   of this signal, one comment each.
+3. **A dwarf takes the job.** On a host (a machine you leave running), a coding
+   agent works in a fresh clone of your repository, with no personal
+   credentials.
+4. **A pull request opens**, marked as work in progress until the factory is
+   done with it.
+5. **Your CI judges it.** Only your repository's own checks count; the agent's
+   report of its own success does not.
+6. **The factory hands it to you**, or, in a repository you set to level L3
+   and only when every gate passes, merges it.
+
+The words in bold in later pages (controller, host, dwarf, workspace, base) are
+defined in [Vocabulary](concepts/vocabulary.mdx).
+
+## What you need
+
+| You need | Why |
+|---|---|
+| A git forge you control, with CI that passes on your base branch | CI is the only judge. Forgejo is proven; GitHub is partly proven; GitLab is not built. See [Git providers](setup/git-providers.mdx) |
+| One Mac you can leave running, or several | The factory host. Linux hosts are untried |
+| A coding agent that answers headless, and a container runtime | The agent builds and tests your app in containers |
+| An account for the model the agent calls | The factory does not supply one |
+
+## Where to go next
+
+- Try it on one machine: [Quickstart](quickstart.mdx).
+- Understand it first: [Vocabulary](concepts/vocabulary.mdx) and [the rules](concepts/rules.mdx).
+- Look something up: [Reference](reference/index.mdx).
+
+Next: [Quickstart](quickstart.mdx).

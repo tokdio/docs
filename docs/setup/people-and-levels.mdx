@@ -1,0 +1,96 @@
+---
+id: people-and-levels
+title: People and levels
+feature: inbox.toml, autonomy.toml, review policy
+status_source: docs/factory/autonomy-levels.md, docs/factory/inbox.md
+---
+
+import Status from '@site/src/components/Status';
+
+**At the end you will have said who may ask for work and how far the factory
+may go in each repository.**
+
+<Status level="partial">
+Levels L0 to L2 and a merge at L3 are seen on real runs. Earning and demotion of
+levels, and some L3 preconditions, are not built.
+</Status>
+
+Two files in your **policy repository** control this. Only you may be able to
+write that repository: whoever can edit these files can start work on your
+hosts.
+
+## `autonomy.toml`: how far, per repository
+
+```toml
+[factory]
+ceiling = "F0"
+
+[report]
+timezone = "Europe/Berlin"   # optional; times people read are UTC without it
+
+[default]
+ceiling = "L0"
+
+[repo."you/app"]
+ceiling = "L1"
+start = "L1"
+```
+
+The effective level is the lower of `ceiling` and `start`. A repository with no
+section uses `[default]`. Start low.
+
+| Level | What the factory may do in that repository |
+|---|---|
+| L0 | Run and report. At L0 a failed CI is reported, with no fix round |
+| L1 | Run, open a pull request, and fix a red CI in up to two rounds |
+| L2 | L1, plus resume after a transient failure (a model or forge outage) and one CI re-run when checks disagree |
+| L3 | L2, plus **merge its own pull request** when every gate passes |
+| F0 to F2 | The factory-wide ceiling for healing a failed run; F1 is built, F2 acts as F1 |
+
+Unknown keys, bad levels, an unparsable file, or a repository the bot cannot
+read all fail loudly to L0, with the reason on the record. Check what a bot
+reads:
+
+```bash
+sindri autonomy status you/app
+```
+
+**Do not set a repository to L3** until its base branch has protection with a
+required check and has run CI. See [Autonomy levels](../concepts/autonomy-levels.mdx)
+for the gates.
+
+## `inbox.toml`: who may ask
+
+```toml
+bots = ["sindri-host-a", "sindri-host-b"]   # every factory bot; a pass refuses without its own
+
+[user.alex]
+repos = ["you/app"]          # or ["*"]
+
+[repo."you/app"]             # only where the base is not the default branch
+base = "develop"
+```
+
+For a first run list one test repository and no `*`. A missing or unparsable
+file means nobody may ask. The person is the user the forge records for the
+assignment, never a name in the text.
+
+## Protected paths
+
+The review policy file names paths the factory must never merge on its own:
+
+```json
+{
+  "protected_paths": [
+    "\\.forgejo/.*",
+    "(.*/)?Dockerfile[^/]*",
+    "(.*/)?CODEOWNERS"
+  ]
+}
+```
+
+Add your deploy and secret configuration. A pull request that touches a
+protected path always goes to you, at every level. Two optional keys,
+`escalate_paths` and `evidence_paths`, are unit-tested only.
+
+Next: [Doctor](doctor.mdx).

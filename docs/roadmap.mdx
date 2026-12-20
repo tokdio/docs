@@ -1,0 +1,80 @@
+---
+id: roadmap
+title: Roadmap
+feature: open work
+status_source: docs/open-work.md
+---
+
+import Status, {Badge} from '@site/src/components/Status';
+
+**At the end you will know what is not built, not yet proven, or not decided.**
+
+<Status level="partial">
+Read from the project's open-work list of 2026-12-20. Where the list and a
+change's own task file disagree, the task file is right. Nothing here is a
+promise or a date.
+</Status>
+
+## Before a second estate
+
+| Item | State |
+|---|---|
+| A stranger sets sindri up from these pages | <Badge level="unbuilt"/> Nobody has. The setup wizard ran against a throwaway Forgejo, and neither it nor the hand steps ended a signal in a pull request there |
+| Public releases | <Badge level="unbuilt"/> Where they are published is not decided |
+| This documentation site's publishing | <Badge level="unbuilt"/> Address, host and licence are not decided. This is a preview build |
+| GitHub | <Badge level="partial"/> Capped at L2. Intake, surrender, abort, resume and the review gate are unseen |
+| GitLab | <Badge level="unbuilt"/> Not built |
+| Linux hosts | <Badge level="unbuilt"/> Untried. The release is a macOS binary |
+| An estate with no Forgejo | <Badge level="unbuilt"/> Not built |
+| Generated reference (`sindri reference --json`) | <Badge level="unbuilt"/> Not built. The reference pages here are written by hand |
+
+## Proven only in part
+
+- **OpenSpec roadmaps** (one change per signal, with the factory merging at L3):
+  seen in part. A retry, a stale step, the end of an epic and a revival are not
+  yet seen.
+- **Healing a failed run at F1**: the hand-off, waiting, stopping, continuing
+  and the fix path are seen. Several decisions are unseen.
+- **Answering questions on its own pull requests**: notes, answers and the
+  hand-off are seen; questions to you and most alerts are unit-tested only.
+- **Outage handling**: finishing its own work after a forge outage, and waiting
+  on classed failures, are built in part.
+- **Contained agent turns**: built, default off. A contained run and the
+  default-on proof remain.
+- **L3 review rules** (`escalate_paths`, results claimed changed, no human commit
+  on a migration): unit-tested, not seen on a real pull request.
+- **Merge after a catch-up**, earning and demotion of levels, and `host_failover`
+  at L2: not built.
+
+## Proposed after reading other factories
+
+Each needs a measured failure before it is admitted; the order is a judgement.
+
+| Order | Idea | State |
+|---|---|---|
+| 1 | **`brokk`, the patrol**: liveness only, one auditable rollup of all hosts, sent to the owner as state changes. It never stops a run | <Badge level="unbuilt"/> Designed, with the owner's answers; not built |
+| 2 | **A warm base, `uru`**: a built base image per repository with dependencies installed, rebuilt when the setup file lands on the base branch | <Badge level="unbuilt"/> Changes the rule that every run starts clean, so it needs a decision and a measured cost first |
+| 3 | A local verifier loop inside the turn: lint, compile and test fed back to the agent before the push | <Badge level="unbuilt"/> |
+| 4 | Self-proof for UI work: an agent browser and a preview link | <Badge level="unbuilt"/> |
+| 5 | Ask the previous attempt what it found before a heal or resume turn | <Badge level="unbuilt"/> |
+| 6 | Severity routing of escalations: urgent now, the rest in a digest | <Badge level="partial"/> `brokk` alerts go to a digest |
+| 7 | An estate-wide concurrency cap against model rate limits | <Badge level="partial"/> Host slots cap one host only |
+| 8 | A merge queue: batch the factory's pull requests on one repository | <Badge level="unbuilt"/> |
+| 9 | Wake on failing CI on the main branch, not only on the factory's own pull requests | <Badge level="unbuilt"/> |
+| 10 | One change across many repositories | <Badge level="unbuilt"/> |
+| 11 | A workspace port, so a workspace may also be a cloud environment | <Badge level="unbuilt"/> |
+
+Rejected on purpose: stall detection on long epics (you stop runs; a timer does
+not), and a cloud workspace that takes tokens off your estate.
+
+## This site
+
+| Item | State |
+|---|---|
+| The quickstart's commands run on a schedule against the latest release | <Badge level="unbuilt"/> |
+| One docs version per minor release | <Badge level="unbuilt"/> No release is published yet |
+| `llms.txt` and a single-file export | <Badge level="unbuilt"/> |
+| A person new to sindri follows the quickstart with no help | <Badge level="unbuilt"/> |
+| A status badge read from the source file by the build | <Badge level="unbuilt"/> Badges are written by hand on each page |
+
+Next: [Changelog](changelog.mdx).

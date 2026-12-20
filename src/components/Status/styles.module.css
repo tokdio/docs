@@ -1,0 +1,26 @@
+.box {
+  border-left: 4px solid var(--c);
+  background: color-mix(in srgb, var(--c) 10%, transparent);
+  padding: 0.6rem 1rem;
+  border-radius: 4px;
+  margin: 1rem 0;
+}
+.badge {
+  display: inline-block;
+  border: 1px solid var(--c);
+  color: var(--c);
+  border-radius: 999px;
+  padding: 0 0.6rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.label { color: var(--c); }
+.proven { --c: #1a7f37; }
+.partial { --c: #9a6700; }
+.caution { --c: #bc4c00; }
+.unbuilt { --c: #cf222e; }
+[data-theme='dark'] .proven { --c: #3fb950; }
+[data-theme='dark'] .partial { --c: #d4a72c; }
+[data-theme='dark'] .caution { --c: #f0883e; }
+[data-theme='dark'] .unbuilt { --c: #ff7b72; }

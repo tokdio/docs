@@ -1,0 +1,99 @@
+---
+id: updates-and-releases
+title: Updates, releases and the inbox tick
+feature: releases, self-update, inbox scheduling
+status_source: docs/factory/releases.md, docs/factory/runner.md "Self-update"
+---
+
+import Status from '@site/src/components/Status';
+
+**At the end you will know how hosts get new versions, how to stop a bad release, and how to keep the inbox ticking.**
+
+<Status level="partial">
+Cutting releases and self-update are proven on the first estate. A checked
+install (the new binary's `self-check` before the swap) and a host refusing a
+signal for being more than one release behind are not yet seen on a host.
+</Status>
+
+## Hosts install only releases
+
+A host installs only a release: a `v<version>` tag on your main branch, whose
+binary your CI built, with `SHA256SUMS.txt` beside it. Check the sha256 on the
+first install. After that:
+
+```bash
+sindri self-update          # also runs at the start of every signal and instruction round
+sindri self-check --json    # does this binary start, read its config and reach the forge?
+```
+
+`self-update` takes the highest published release whose tag commit is on your
+main branch (when you name a clone with `[release].source`), never downgrades,
+checks the sha256 and the binary's architectures, runs `self-check`, keeps the
+old binary as `bin/sindri.<sha8>`, and swaps. Keep the old one: to roll back,
+restore it.
+
+A remote `run`, `resume` or `signal` copies no binary: the host installs the
+controller's release itself. A launch from a dirty or unreleased build is
+refused.
+
+## Stop a bad release
+
+Mark it a **prerelease** on your forge. A host that has not taken it will not;
+a host that already took it stays on it until the next release.
+
+## Cutting releases
+
+The first estate's CI cuts a release on every push to the main branch that
+changes code, building a universal macOS binary and `SHA256SUMS.txt`.
+
+<Status level="caution">
+That workflow is written for the first estate: its runner label, certificate
+authority, action mirrors and a release token. Another estate that builds
+releases writes its own. Nothing publishes to GitHub or GitLab releases.
+</Status>
+
+## Keep the inbox ticking
+
+`sindri inbox` makes one pass and exits. Run it every minute on each host. Where
+the host user is logged in at the screen, use a LaunchAgent; where another
+account holds the screen a LaunchAgent does not load, so use the user's
+crontab.
+
+```cron
+* * * * * $HOME/.local/state/sindri/bin/sindri inbox >> $HOME/.local/state/sindri/inbox/cron.log 2>&1
+```
+
+```xml title="~/Library/LaunchAgents/com.example.sindri-inbox.plist"
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+  <key>Label</key><string>com.example.sindri-inbox</string>
+  <key>ProgramArguments</key><array>
+    <string>/Users/USER/.local/state/sindri/bin/sindri</string>
+    <string>inbox</string>
+  </array>
+  <key>StartInterval</key><integer>60</integer>
+  <key>AbandonProcessGroup</key><true/>
+  <key>ProcessType</key><string>Standard</string>
+  <key>StandardOutPath</key><string>/Users/USER/.local/state/sindri/inbox/launchd.log</string>
+  <key>StandardErrorPath</key><string>/Users/USER/.local/state/sindri/inbox/launchd.log</string>
+</dict></plist>
+```
+
+Load it with `launchctl bootstrap gui/$(id -u) <the plist>`. `AbandonProcessGroup`
+keeps launchd from ending a signal the pass started.
+
+⚠️ A host that sleeps can kill a run with no ending. Keep hosts awake.
+
+A pass exits 1 when `inbox.toml` is missing, does not parse, holds an unknown key
+or does not list this host's bot, and 2 when a read or a write of the pass
+failed.
+
+## Add a policy key only after every host runs its release
+
+An older binary refuses a policy file with a key it does not know, and drops
+every repository to L0. Check `sindri --version` on every host
+(`sindri status --all`) before adding a key to `inbox.toml`, `follow.toml` or
+`judge.toml`.
+
+Next: [Outages](outages.mdx).

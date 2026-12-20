@@ -1,0 +1,54 @@
+---
+id: record-and-judge
+title: The record and the judge
+feature: record, judge, scoreboard
+status_source: docs/factory/record.md, docs/factory/judge.md
+---
+
+import Status from '@site/src/components/Status';
+
+**At the end you will know how the factory keeps its own account of every attempt, and how it grades itself.**
+
+<Status level="proven">
+The record is used on every real signal. The judge runs on every real host and
+judges real records; some of its edge cases are unit-tested only.
+</Status>
+
+## The record
+
+One issue per signal, in your records repository. It carries labels for state
+and one comment per event. Each comment begins with a machine-readable header so
+a later pass can read it back. The families of events are `signal`, `run`, `ci`,
+`heal`, `host`, `pr`, `review`, `handoff`, `instruction`, `follow`, `finish`,
+`note`, `question`, `plan`, `judge` and `grade`. The
+[record events reference](../reference/record-events.mdx) lists them.
+
+A record is also the factory's memory of a failure. A stop is classified once
+from its words (for example `git-transport`, `forge-outage`, `model-transport`,
+`internet-outage`, `repository-red`, `factory-bug`) and the record gets a
+`class:<name>` label. A class decides whether the factory waits and resumes or
+stops and asks you.
+
+## The judge
+
+`sindri judge` makes one pass on a host: it takes the oldest finished attempt
+that has no row yet, asks one model, and writes a `judge.row` event on the
+record. It also keeps one scoreboard pull request. The scoreboard records every
+attempt, **failures included**, and it is how the factory is measured: time from
+signal to pull request, the share of runs that needed no human, and pull
+requests merged per week.
+
+The judge is off until `judge.toml` exists in your policy repository, beside
+`inbox.toml`. It judges only records numbered at or above its `from`, because a
+default would judge every old record.
+
+An attempt the judge cannot decide is labelled `judge-undecided` and waits for a
+person.
+
+## Grades are never a gate
+
+`sindri grade` can grade merged roadmap changes against a rubric and post
+`grade.scored`. It never gates anything. `sindri evals` prints a read-only table
+comparing roadmap epics.
+
+Next: [What "needs a human" means](needs-a-human.mdx).

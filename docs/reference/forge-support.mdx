@@ -1,0 +1,34 @@
+---
+id: forge-support
+title: Forge support
+feature: forge port
+status_source: docs/factory/forge.md
+---
+
+import Status, {Badge} from '@site/src/components/Status';
+
+<Status level="caution">
+Written by hand from the as-built note. The design says this table must be
+generated from the binary so that "GitHub: supported" cannot be written before
+its proof exists. Until it is, this table claims no more than the as-built note.
+</Status>
+
+| Capability | Forgejo | GitHub | GitLab |
+|---|---|---|---|
+| Overall | <Badge level="proven"/> | <Badge level="partial"/> | <Badge level="unbuilt"/> |
+| Authenticate as | A bot user | A GitHub App | |
+| Identity and repository reads | seen | seen (contract check passed on a sandbox repository) | |
+| Pull requests (open, update) | seen | unit-tested on canned replies | |
+| CI checks | seen | unit-tested | |
+| Comments, labels, issue intake | seen | partly; `assigned_to` is unsupported because an App cannot be assigned | |
+| Merge at L3 | seen | built and called by nothing; capped at L2 | |
+| Releases | seen | read through the port | |
+| Surrender, abort, resume, review gate | seen | not seen | |
+| A change to CI workflow files | gated as a protected path | refused before the push | |
+
+GitLab serves no `protection` or `reviews` as the port has them, and the
+estate file refuses `kind = "gitlab"`.
+
+`sindri forge-check <forge> <repository> --yes-this-is-a-sandbox` runs the
+forge contract against a real repository and refuses one with open pull
+requests without that flag.

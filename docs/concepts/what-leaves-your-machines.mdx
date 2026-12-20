@@ -1,0 +1,33 @@
+---
+id: what-leaves-your-machines
+title: What leaves your machines
+feature: data flow
+status_source: docs/factory/runner.md, docs/factory/record.md
+---
+
+import Status from '@site/src/components/Status';
+
+**At the end you will know what the factory sends where, so you can decide what to run it on.**
+
+<Status level="partial">
+Stated from the as-built documents. A full data-flow review has not been done.
+</Status>
+
+| What | Goes to | Notes |
+|---|---|---|
+| Your repository's code the agent reads | The **model provider** you configured | The agent calls the model; the factory does not supply or proxy one unless you set that up |
+| The signal text, run-log tail (50 lines, token removed), and the pull request link | Your **records repository** on your forge | Log tails and host paths are posted on the record only, not on the pull request |
+| Branch and pull request | Your **git forge** | Opened as the bot (or as you, per identity scheme) |
+| The pull request body | Your forge | Carries nothing of the estate when the forge is not the home forge |
+| A release's binary | Downloaded from your **release source** | Checked by sha256, and where you name a clone, by the commit's place on its main branch |
+| A chat message | Your **chat assistant** | Only if you build one. It reaches the factory only through the forge's API |
+
+The `sindri` binary has no call home: its only network peers are the forges, the release source and the agent. ⚠️ The agent and its extensions are separate programs with their own settings. The factory sets trace attributes for an OpenTelemetry extension where a host has one, so check what yours exports.
+
+A run starts in a fresh clone with no personal credentials. By rule 5 the only
+credentials it holds are the bot's token and its SSH key. A contained turn
+(🟡 default off) limits what the agent's process can read of the host's
+credentials and the factory's state; `sindri reach` reports, per path, what a
+turn can read or write, never the content.
+
+Next: [Operate](../operate/updates-and-releases.mdx).

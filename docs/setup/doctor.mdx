@@ -1,0 +1,42 @@
+---
+id: doctor
+title: Doctor
+feature: sindri doctor
+status_source: docs/setup.md
+---
+
+import Status from '@site/src/components/Status';
+
+**At the end you will know whether your setup is sound, without changing anything.**
+
+<Status level="partial">
+`doctor` and `status` run against real estates. Both ran on a one-machine
+throwaway estate; neither has been run by a stranger.
+</Status>
+
+```bash
+sindri doctor            # every check of setup; no question, no write
+sindri doctor --hosts    # also reach each host
+sindri doctor --json     # machine-readable
+sindri status --all      # each host: version, state, open records
+```
+
+`doctor` exits 1 on a failure. It warns, for example, when your release source
+names no clone of sindri, because a release is then verified by its checksum
+file alone and nothing says its commit was on a protected branch.
+
+`status` reports each host's state as `running`, `held`, `idle` or `unknown`.
+Read versions and states with `status`, not from notes.
+
+## Check the agent and the model
+
+On a host, `sindri host-ready` asks the forge for the bot's user and sends one
+prompt through the agent, answering `{"forgejo":…,"model":…}`. Add
+`--git <repo-url>` to check that git can reach a repository.
+
+## If something is wrong
+
+Fix the factory or the host, then send the signal again. Do not finish a run by
+hand; see [the rules](../concepts/rules.mdx).
+
+Next: [Use](../use/index.mdx).

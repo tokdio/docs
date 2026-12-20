@@ -1,0 +1,63 @@
+---
+id: roadmap
+title: Work a roadmap
+feature: OpenSpec roadmap step
+status_source: docs/factory/roadmap.md
+---
+
+import Status from '@site/src/components/Status';
+
+**At the end you will have handed the factory an ordered list of changes and know how to read and restart it.**
+
+<Status level="partial">
+Seen in part on real hosts, merges at L3 included. A retry, a stale or orphaned
+step, a version refusal, the end of an epic and a revival by `sindri: resume`
+are not yet seen on a host.
+</Status>
+
+If your repository uses [OpenSpec](https://github.com/Fission-AI/OpenSpec), you
+can hand the factory a list of OpenSpec changes. It builds **one change per
+signal**, checks the base before each, and stops and says so when anything is
+off.
+
+## The epic
+
+Open an issue titled `roadmap: <name>`, assigned to a host's bot and one allowed
+person. The body lists one change per line, in order:
+
+```markdown
+- add-export-flag
+- add-import-flag
+- remove-legacy-export
+```
+
+Other lines are prose and are never sent to a child. Editing the title or body
+pauses the epic until you restore it.
+
+## What it does
+
+1. Before each child it checks that every earlier change is archived exactly once
+   and left no unticked task you have not marked `(owner)`.
+2. It starts a signal for the next change, as a record of its own.
+3. It waits, without a time cap, for the child's pull request. A person's merge
+   moves it on. A bot merge below L3, a close without merge, or a record in any
+   other state stops the epic.
+4. At the end the issue says it is done.
+
+The ledger is the bot's own comments on the epic. Marks in it are claims, not
+proof: before the next child the factory reads every change it counts as merged
+again from its record and pull request.
+
+## Stops, and restarting
+
+A stopped epic says why on the issue. To resume the same epic, comment
+`sindri: resume` as an allowed person. It is refused when the epic is not
+stopped, a child is running or has an open pull request, or the epic is closed.
+
+Do not merge a child's pull request with `sindri: merge`: that merges as the bot
+and stops the epic. Merge it yourself.
+
+A repository renamed or transferred during a roadmap stops the epic for good;
+open a new `roadmap:` issue.
+
+Next: [Concepts](../concepts/vocabulary.mdx).

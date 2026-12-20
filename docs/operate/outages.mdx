@@ -1,0 +1,50 @@
+---
+id: outages
+title: Outages
+feature: outage resume and failure classes
+status_source: docs/factory/autonomy-levels.md "L2", docs/factory/record.md "Failure classes"
+---
+
+import Status from '@site/src/components/Status';
+
+**At the end you will know what the factory does when your forge or model goes away, and what to do after.**
+
+<Status level="partial">
+Waiting for a model outage and resuming is seen on real records. Waiting out a
+forge or git outage is built in part. `[outage]` settings and several classes
+are unit-tested only.
+</Status>
+
+At level L2 and above the factory distinguishes an outage from a fault.
+
+- When the **model** connection fails (a 502, a timeout of its request), the loop
+  posts `run.waiting`, asks the host every 30 seconds whether the forge and
+  model answer, and resumes when they do. It waits for up to six hours and
+  resumes at most twice per signal.
+- When the **forge or git** fails after the push, a finishing resume with no
+  agent turn completes the delivery.
+- A stop the factory cannot wait out is `cannot-evaluate` with the exact resume
+  command in the record.
+- A record whose final write meets an outage retries for up to twelve hours, and
+  saves its ending locally first; `sindri reconcile` replays it when its loop is
+  gone.
+
+You may tune the waits in `autonomy.toml`:
+
+```toml
+[outage]
+git_wait = "60m"
+forge_wait = "60m"
+url_wait = "15m"
+model_wait = "6h"
+host_quarantine = "30m"
+max_waits = 2
+```
+
+A bad key or value fails the whole read to L0. ⚠️ The defaults for `url_wait`
+and `host_quarantine` are not measured, and `model_wait` is not yet read: the
+model wait is the environment variable `SINDRI_OUTAGE_WAIT`.
+
+If a record is left `running` after a controller died, run `sindri reconcile`.
+
+Next: [Rotating tokens](tokens.mdx).

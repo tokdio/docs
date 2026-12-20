@@ -1,0 +1,57 @@
+---
+id: security-model
+title: The security model
+feature: trust boundaries
+status_source: docs/factory/inbox.md "What is trusted", docs/factory/review-levels.md
+---
+
+import Status from '@site/src/components/Status';
+
+**At the end you will know what a bot can and cannot do, and the limits to respect.**
+
+<Status level="partial">
+Stated from the as-built documents. Some limits are known and listed under
+Caution; no independent security review has been done.
+</Status>
+
+## What the factory will never do
+
+- Merge on a protected path, at any level.
+- Merge below L3, or on a `person` forge.
+- Deploy. The factory never runs a deploy; if a push to a branch deploys through
+  your own CI, that is your configuration.
+- Trust a text for who asked. The person is the user the forge records, and a
+  run's repository, owner and pull request come from the host's run directory,
+  never from the record's text.
+- Act on an edited comment, an issue retitled after assignment, or text holding
+  an HTML comment opener.
+
+## What a bot can do
+
+A bot has Write on the repositories you give it. It can push `sindri/<run>`
+branches, open pull requests and write records. It is given **Read only** on
+your policy repository, and the factory refuses to trust a policy file its bots
+could edit, so whoever can write that repository can change levels and who may
+ask.
+
+## Caution
+
+<Status level="caution">
+Known limits, as built:
+</Status>
+
+- ⚠️ With no `bots` list in `inbox.toml`, reconcile trusts every login. List your
+  bots.
+- ⚠️ A bot with Write can post a `… (pull_request)` success status that the
+  merge gates count.
+- ⚠️ Reading branch protection needs a bot that is an administrator. Do not give
+  a bot administrator unless you set a repository to L3, and know it can then
+  merge past protection if the rule allows admins.
+- ⚠️ An edit of an issue or review body in the minute before the first pass
+  cannot be seen through the forge's API.
+- ⚠️ The agent holds its bot's token. Marks the agent writes (for example a
+  roadmap ledger) are claims and are read again before they count.
+- 🟡 Contained turns, which limit what the agent's process can read on the host,
+  are off by default. `sindri reach` reports what a turn can read.
+
+Next: [Reference](../reference/index.mdx).

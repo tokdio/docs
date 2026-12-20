@@ -1,0 +1,134 @@
+---
+id: quickstart
+title: "Quickstart: one machine, one forge, first pull request"
+feature: setup wizard and first run
+status_source: docs/setup.md (first estate)
+---
+
+import Status from '@site/src/components/Status';
+
+**At the end you will have a pull request opened by your own factory, on one
+machine, for a small task you chose.**
+
+<Status level="partial">
+`sindri setup` and the hand steps both ran from scratch against a throwaway
+Forgejo. Neither has yet ended a signal in a pull request on a second person's
+machine, so this page is **untried by a stranger**. If you stop somewhere, that
+place is a bug in this page or in the product. Task 5.4 of the site's plan is to
+record exactly where people stop.
+</Status>
+
+In this quickstart one machine is both the controller (`durin`, where you sit)
+and the only host. Later you can add hosts; see
+[Controller and hosts](setup/controller-and-hosts.mdx).
+
+## Before you start
+
+- A Mac, signed in, that you can leave running for the length of one run.
+- A Forgejo you administer, with Actions enabled and at least one runner, at
+  `https://forge.example.com` in the examples below. Use your own address.
+- A repository on it, `you/app`, with CI that **passes on its base branch**. A
+  factory with no passing CI has nothing to judge by.
+- The agent `pi` at `~/.local/bin/pi`, able to answer with no terminal, and a
+  login for the model it calls.
+- `git` and a container runtime (`docker` with a `colima`-style context) on
+  the path a non-interactive shell has: `~/.local/bin`, `~/.docker/bin`,
+  `/usr/bin`, `/bin`, `/usr/sbin`, `/sbin`.
+
+Check the agent answers from a bare environment, because that is how a run
+starts it:
+
+```bash
+cd ~/path/to/any/repo && env -i HOME=$HOME PATH=/usr/bin:/bin \
+  ~/.local/bin/pi --no-session -p "say ok" </dev/null
+```
+
+## 1. Install sindri from a release
+
+Hosts install only a release binary: download it, check its sha256 against
+`SHA256SUMS.txt` beside it, and put it at
+`~/.local/state/sindri/bin/sindri`.
+
+```bash
+mkdir -p ~/.local/state/sindri/bin
+cd ~/.local/state/sindri/bin
+# Download sindri-<version>-universal-apple-darwin.tar.gz and SHA256SUMS.txt
+# from your release source, then:
+shasum -a 256 -c --ignore-missing SHA256SUMS.txt
+tar -xzf sindri-*-universal-apple-darwin.tar.gz
+```
+
+<Status level="unbuilt">
+Where public releases are published is not decided yet, so this page cannot
+say where to download from. Until it does, a stranger gets the binary from
+whoever gave them access. After the first install, `sindri self-update` keeps
+the host current.
+</Status>
+
+## 2. Run the setup wizard
+
+```bash
+sindri setup
+```
+
+It asks, checks each answer against the real thing, shows what it will do as a
+list, and writes only after you say yes. Its steps:
+
+| Step | It asks | It writes |
+|---|---|---|
+| `controller` | Whether this machine is the controller or a host (answer: both) | `[this]` |
+| `forges` | Your forge's address, your login, a certificate file if private, and a token | `[forge.*]` and a token file (mode 0600) |
+| `home` | Which forge is home, and its repositories | `[home]`, `[release]` |
+| `identity` | How the factory signs its work | `identity` |
+| `bots` | The bot login for the host | the credential on the host |
+| `hosts` | The host's ssh alias, or none for this machine | the estate file |
+| `people` | Who may ask for work, for which repositories | `inbox.toml` and `autonomy.toml` as a pull request on your policy repository |
+
+With no terminal, give every answer in a file: `sindri setup --from answers.toml`.
+A secret in that file is the **path** of a file that holds it, never the value.
+
+## 3. Check everything
+
+```bash
+sindri doctor
+sindri status --all
+```
+
+`doctor` runs every check of setup with no question and no write, and exits 1
+on a failure. `status --all` reads each host in `estate.toml` and reports its
+version, its state and the open records.
+
+## 4. Send the first run
+
+Pick a small, checkable task, such as "add a line to the README that names the
+licence".
+
+```bash
+sindri run local ssh://git@forge.example.com/you/app.git main \
+  "Add a one-line description of the project to the README"
+```
+
+`run` makes no record. It should end with a pull request opened by the bot, and
+your CI starting on it. The run's log is on the host under
+`~/.local/state/sindri/runs/<id>/`.
+
+## 5. Send a signal with a record
+
+```bash
+sindri signal local ssh://git@forge.example.com/you/app.git main \
+  "Add a one-line description of the project to the README"
+```
+
+This opens an issue in your records repository, runs, waits for CI, and ends
+the record with one outcome: `done`, `needs-engineer`, `escalate-owner`,
+`cannot-evaluate` or `pending`. [Read a record](use/read-a-record.mdx) says what
+each means.
+
+If the run fails, **do not finish it by hand**. Read the reason in the record,
+fix the factory or the host, and send the signal again. The factory is measured
+by what it finishes alone.
+
+## Next
+
+[Set up](setup/index.mdx) the rest: more hosts, other git providers, people and
+levels. Or [give it work through issues](use/give-it-work.mdx).

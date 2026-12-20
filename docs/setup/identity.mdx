@@ -1,0 +1,52 @@
+---
+id: identity
+title: Identity
+feature: identity schemes
+status_source: docs/factory/autonomy-levels.md "Identity schemes and the cap"
+---
+
+import Status from '@site/src/components/Status';
+
+**At the end you will have chosen whose name the factory's commits and pull
+requests carry.**
+
+<Status level="partial">
+`bot-per-host` is what the first estate runs. `shared-bot` and `person` are
+unit-tested and not seen on a host.
+</Status>
+
+Each forge in `estate.toml` names one identity scheme.
+
+| Scheme | The factory signs as | Choose it when |
+|---|---|---|
+| `bot-per-host` | One bot user per host, so every push shows which host made it | You run several hosts and want to tell them apart. Proven |
+| `shared-bot` | One bot user for all hosts | You want one account to manage |
+| `person` | You | You do not want a bot account. The factory then acts as level L2 at most and **never merges** |
+
+On a `person` forge you may name an `opener`: a bot credential that opens the
+pull requests and writes the notes, while commits and pushes stay yours. The
+home forge cannot be a `person` forge.
+
+Every commit the runner makes ends with `Sindri-Host:` and `Sindri-Run:`
+trailers. They are evidence for a reader. No gate treats them as proof, because
+anyone can type a trailer.
+
+## What a bot needs
+
+Create one forge user per host (for `bot-per-host`). As that user create an API
+token with scopes `write:repository`, `write:issue`, `read:user`, `write:user`
+and `read:notification`, and an SSH key registered on the bot.
+
+| Repository | Bot access | If you get it wrong |
+|---|---|---|
+| Each app repository | Write | The push or the pull request fails |
+| Records | Write | No record is opened |
+| Policy | **Read only** | Any bot that can push to it makes every repository level L0; the factory refuses to trust a file its bots could edit |
+| Review policy | Read | The review cannot name protected paths and passes nothing |
+
+Every bot must be able to read **every** repository your `autonomy.toml`
+names; one it cannot see drops that repository to L0. Do not give a bot more
+than Write on an app repository unless you need level L3 (see
+[Autonomy levels](../concepts/autonomy-levels.mdx)).
+
+Next: [People and levels](people-and-levels.mdx).

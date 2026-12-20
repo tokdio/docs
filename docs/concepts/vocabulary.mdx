@@ -1,0 +1,50 @@
+---
+id: vocabulary
+title: Vocabulary of a run
+feature: names
+status_source: docs/names.md "Vocabulary of a run"
+---
+
+import Status from '@site/src/components/Status';
+
+**At the end you will be able to read any page of this site, because one sentence uses every word.**
+
+One sentence uses every word: **durin** signals; the **dwarf** on a **host**
+takes the job and works it in a **workspace** started from the **base**;
+**brokk** patrols.
+
+| Word | Kind | Meaning |
+|---|---|---|
+| `durin` | a name, a role | The **controller**: the machine that sends signals and leads the dwarves. On a small estate it is the Mac you sit at |
+| host | common noun | A machine that does the work. It keeps whatever name you give it (in the examples here, `host-a` and `host-b`) |
+| dwarf | common noun | The worker on a host: its agent and the bot user that commits as it |
+| workspace | common noun | Where one job runs: isolated, one job, thrown away afterwards. Today it is the run's fresh clone under `~/.local/state/sindri/work/<id>/` and the containers it starts on a host |
+| base | common noun | What a workspace starts from. Today the host's toolchain (language runtimes, the container runtime, the agent, `sindri`) and container images it has pulled. The app itself is **not** set up in advance: every run clones fresh and installs its dependencies |
+| `brokk` | a name, a role | The patrol: checks that every dwarf is alive and reports. It never stops or time-caps a run |
+| `mimir` | a name, a role | An optional chat desk that relays forge notifications to a person's chat and turns a reply into a comment or an issue. It is not part of sindri |
+| `uru` | a name, reserved | A built base image per repository, with dependencies already installed. Reserved for a future change |
+
+<Status level="unbuilt">
+`brokk` has a design and no code. `uru` is a reserved name, and building it would
+change the rule that every run starts clean, so it needs a decision and a
+measured cost first. `mimir` is outside this repository.
+</Status>
+
+One machine can be `durin`, a host and its dwarf at once. Code and configuration
+keep their own words (`controller`, `host`, `work/<id>`, slots) until a change
+renames them on purpose.
+
+## Other words you will meet
+
+| Word | Meaning |
+|---|---|
+| **signal** | A request for work: an issue assigned to a bot, or `sindri signal` |
+| **run** | One agent session on a host. A signal may take several runs |
+| **attempt** | One start of a run. A resume or an instruction round is a new attempt |
+| **record** | The issue that carries a signal's events |
+| **estate** | Everything one owner runs: controller, hosts, forge, repositories |
+| **bot** | The forge user a dwarf acts as |
+| **policy repository** | Your repository that holds `autonomy.toml`, `inbox.toml` and `judge.toml` |
+| **scoreboard** | `scoreboard.md`: one row per end-to-end attempt, failures included |
+
+Next: [The rules](rules.mdx).

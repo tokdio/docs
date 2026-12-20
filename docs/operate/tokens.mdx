@@ -1,0 +1,35 @@
+---
+id: tokens
+title: Rotating tokens
+feature: credentials
+status_source: docs/setup.md, openspec estate-config
+---
+
+import Status from '@site/src/components/Status';
+
+**At the end you will know where each credential lives, so you can replace one.**
+
+<Status level="partial">
+Where credentials live is as built. A rotation procedure has not been written
+down from a real rotation, so the steps below are the minimum, not a proven
+runbook.
+</Status>
+
+The estate file holds **no secret**. It names files. Credentials live under
+`~/.config/sindri/` on the machine that uses them, mode 600 in a directory of
+mode 700, and no output, record or error prints their value.
+
+| Credential | Where | Used by |
+|---|---|---|
+| A bot's API token | The file `[forge.*.credential] token` names | The host, as its bot |
+| A bot's SSH key | `[forge.*.credential] push_key` (for example `~/.ssh/id_sindri_forge`) | Clone and push. When it exists the run uses it and ignores your own keys |
+| Your own token | A file you name only when you run setup | Writing the policy pull request. Never a bot's |
+| A forge's root certificate | `[forge.*] ca` | Trusted in addition to the public roots |
+| A GitHub App key | `[forge.*.credential] key` | Minting installation tokens, renewed at 50 minutes |
+
+To replace a bot's token: create the new token as the bot with the same scopes
+(see [Identity](../setup/identity.mdx)), write it to the same file (mode 600),
+then run `sindri doctor --hosts` and `sindri status --all`. Revoke the old token
+on the forge afterwards.
+
+Next: [The security model](security-model.mdx).

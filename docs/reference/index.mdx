@@ -1,0 +1,28 @@
+---
+id: index
+title: Reference
+feature: reference
+status_source: openspec/changes/add-docs-site design D4
+---
+
+import Status from '@site/src/components/Status';
+
+**At the end you will know where to look up a command, a key or an event.**
+
+<Status level="caution">
+These pages are **written by hand** from the binary's usage text and the
+as-built notes. The design says the reference must be generated from the binary
+(`sindri reference --json`, attached to each release, rendered by this site's
+build) so that it cannot drift. That command does not exist yet. Until it does,
+treat these pages as a snapshot and prefer `sindri` with no arguments, which
+prints the usage and every setting.
+</Status>
+
+| Page | Holds |
+|---|---|
+| [Commands](commands.mdx) | Every `sindri` command |
+| [`estate.toml`](estate-toml.mdx) | The estate file |
+| [Policy files](policy-files.mdx) | `autonomy.toml`, `inbox.toml`, `follow.toml`, `judge.toml` |
+| [Environment](environment.mdx) | Environment variables |
+| [Record events](record-events.mdx) | The events on a record |
+| [Forge support](forge-support.mdx) | What each provider supports |

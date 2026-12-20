@@ -1,0 +1,56 @@
+---
+id: instruct
+title: Instruct it on its pull request
+feature: inbox verbs and instruction rounds
+status_source: docs/factory/inbox.md "Verbs"
+---
+
+import Status from '@site/src/components/Status';
+
+**At the end you will be able to change the factory's pull request by commenting on it.**
+
+<Status level="partial">
+`status` and `resume` are seen on real records. `surrender`, `abort`, `merge`, a
+"request changes" review, an edited comment and a second person are not yet seen
+on a host.
+</Status>
+
+Comment on a record or on the factory's pull request. If the **first line**
+starts with `sindri:`, the inbox acts on it and answers once.
+
+```text
+sindri: status
+```
+
+| First line | It does |
+|---|---|
+| `sindri: status` | Reports the run |
+| `sindri: resume` | Continues a failed or stopped run |
+| `sindri: surrender` | Ends a running run now, saving its work as a WIP pull request |
+| `sindri: abort` | Ends a run and keeps nothing: closes its pull request and branch, closes the record |
+| `sindri: merge` | Re-reviews and merges only what rule 9 allows |
+| `sindri: help` | Lists the verbs |
+| `sindri: resolve [glitchtip\|sentry\|jira]` | Resolves upstream items linked in the issue body. 🟡 unit-tested only |
+| anything else | An **instruction round**: a new attempt that changes the pull request as you asked |
+
+`/sindri <cmd>` and `@<bot> <cmd>` also work as the first non-empty line.
+`hold`, `unhold`, `catch-up`, `rejudge`, `continue`, `rerun` and `close` are
+refused as not built yet.
+
+A "request changes" review also starts an instruction round.
+
+## What counts as you
+
+The person is the user the forge records for the comment or review, never a name
+in the text. Only people your `inbox.toml` allows are acted on; another bot's
+mention or a disallowed person gets no reply. An edited comment, an issue
+retitled after assignment, or text containing an HTML comment opener is refused
+once, because an edit between your reading and the bot's reading cannot be seen.
+
+## An instruction counts as a human touch
+
+An instruction on the factory's pull request is not finishing the work by hand:
+the factory makes the change in a new attempt. The signal is then counted as one
+that needed a human.
+
+Next: [Stop or take over](stop-or-take-over.mdx).

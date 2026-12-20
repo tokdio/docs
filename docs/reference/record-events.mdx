@@ -1,0 +1,44 @@
+---
+id: record-events
+title: Record events
+feature: the record
+status_source: src/event.rs (NAMES), docs/factory/record.md
+---
+
+import Status from '@site/src/components/Status';
+
+<Status level="caution">
+The event **names** are read from the binary's own list (a test fails on a name
+outside it). Their fields are not listed here yet: the generated reference would
+carry them. See [Reference](index.mdx).
+</Status>
+
+Each comment on a record starts with a header `<!-- sindri-event {json} -->`
+whose fields include `v`, `event`, `run`, `host`, `sindri`, `invoker`, `attempt`
+and `at`.
+
+| Family | Events | When |
+|---|---|---|
+| `signal` | `opened`, `reopened`, `stopped`, `closed`, `aborted`, `taken-over` | A signal begins, is reopened, stops with an outcome, closes, is aborted or is taken over by a person |
+| `run` | `started`, `ok`, `failed`, `no-change`, `stalled`, `waiting`, `resuming`, `fallback` | An attempt starts and ends; the loop waits out an outage and resumes; a model fallback |
+| `ci` | `wait`, `result`, `push`, `rerun`, `rerun.refused`, `rerun.failed` | CI on the pull request and on the merge commit; the one re-run at L2 |
+| `heal` | `started`, `waiting`, `decided`, `continuing`, `issue` | A failed run handed to heal at F1 |
+| `host` | `quarantined`, `ready`, `refused` | A host's readiness |
+| `pr` | `wip`, `updated`, `discarded` | The pull request's life |
+| `review` | `requested`, `withdrawn` | Your review requested or withdrawn |
+| `handoff` | `missed` | The hand-off note could not be posted |
+| `instruction` | `received` | Your instruction was accepted |
+| `follow` | `paused`, `refused` | Catch-up of a conflicting pull request |
+| `finish` | `refused` | A finishing step refused |
+| `note` | `posted`, `refused` | The factory spoke on a thread |
+| `question` | `asked`, `answered`, `closed` | A question to you |
+| `plan` | `step`, `done`, `stopped` | A roadmap |
+| `judge` | `row` | The judge's scoreboard row |
+| `grade` | `scored` | A rubric grade; never a gate |
+
+## Labels
+
+State labels: `signal`, `running`, `done`, `needs-engineer`, `escalate-owner`,
+`cannot-evaluate`, `pending`, `factory-fault`, `aborted`, `taken-over`,
+`undelivered`. Others: `ci-flaky`, `ci-onboarding`, `judge-undecided`, and
+`class:<name>` for a failure class.

@@ -1,0 +1,70 @@
+---
+id: give-it-work
+title: Give it work
+feature: inbox and signal
+status_source: docs/factory/inbox.md
+---
+
+import Status from '@site/src/components/Status';
+
+**At the end you will have started a run by assigning an issue, and know the other two ways in.**
+
+<Status level="proven">
+Assigning an issue to a host's bot works on every real host. Some inbox verbs
+(`surrender`, `abort`, `merge`) and a second person asking are not yet seen on
+a host; they are marked below.
+</Status>
+
+## Way 1: assign an issue
+
+1. In an app repository, write an issue that says what you want, as a task a
+   colleague could check.
+2. Assign it to a host's bot user.
+3. Within a minute the issue gets a comment naming the run, then a link to the
+   record.
+
+This works only when you are listed in `inbox.toml` for that repository, and
+the issue's author **and** the person who assigned it are both allowed. The bot
+acts on a host that runs `sindri inbox` every minute (a scheduler job, see
+[Operate](../operate/updates-and-releases.mdx)).
+
+Labels on the issue:
+
+- `urgent` puts it ahead of others waiting for a host. It does not stop a run
+  that is already going.
+- `model:<alias>` picks the model for this run when your policy defines
+  `[models]` aliases. 🟡 Unit-tested, not seen on a host.
+
+## Way 2: send a signal from a command line
+
+```bash
+sindri signal <host|local> ssh://git@forge.example.com/you/app.git main \
+  "Add a --json flag to the export command"
+```
+
+It opens a record, starts the run, waits for CI and ends the record with one
+outcome. If it repeats a signal already in flight or delivered, it is refused;
+`--again` sends it on purpose.
+
+## Way 3: through chat
+
+A chat assistant can relay forge notifications to you and turn a chat reply into
+a comment or an issue assigned to a host's bot. It is separate from sindri and
+reaches the factory only through the forge's API.
+
+<Status level="unbuilt">
+Chat is not part of the sindri release. A chat desk exists on the first
+estate only. Treat chat as an integration you would build, not a feature you
+install.
+</Status>
+
+## Write a task the factory can do
+
+- One change per issue. Several unrelated asks make a pull request nobody can
+  review.
+- Name the success condition CI can check.
+- If the signal itself allows changing nothing and the agent finds that the case
+  holds, the factory reports instead of opening a pull request: you decide
+  whether that answers the issue.
+
+Next: [Read a record](read-a-record.mdx).

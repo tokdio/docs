@@ -1,0 +1,67 @@
+---
+id: policy-files
+title: Policy files
+feature: autonomy.toml, inbox.toml, follow.toml, judge.toml
+status_source: docs/factory/autonomy-levels.md, inbox.md, judge.md, conflict-catch-up.md
+---
+
+import Status from '@site/src/components/Status';
+
+<Status level="caution">
+Hand-written. Every file is parsed strictly, and an unknown key fails loudly
+(`autonomy.toml`: to L0; `inbox.toml` and `judge.toml`: off). Add a key only
+after every host runs the release that knows it. See [Reference](index.mdx).
+</Status>
+
+These live in your **policy repository**, which the factory's bots may only read.
+
+## `autonomy.toml`
+
+| Key | Where | Meaning |
+|---|---|---|
+| `ceiling` | `[factory]` | `F0`, `F1` or `F2`. Healing a failed run needs F1. F2 acts as F1 |
+| `ceiling`, `start` | `[default]`, `[repo."owner/name"]` | `L0` to `L3`. Effective level is the lower of the two; a missing `start` is the ceiling |
+| `model` | `[default]`, `[repo."…"]` | The agent's model for this repository |
+| `model_fallback`, `model_fallback_after` | same | A second model, used after a wait (30 minutes by default) |
+| `disposable` | `[repo."…"]` only | `true` marks a throwaway repository the factory may close its own pull request in. Changes no level |
+| `timezone` | `[report]` | An IANA zone for every time a person reads. An unknown zone stops the command |
+| `[models]` table | root | Aliases for `model:<alias>` issue labels. 🟡 not seen on a host |
+| `git_wait`, `forge_wait`, `url_wait`, `model_wait`, `host_quarantine`, `max_waits` | `[outage]` | Outage waits; durations like `60m`, `6h`, never zero |
+
+## `inbox.toml`
+
+| Key | Meaning |
+|---|---|
+| `bots` | Every factory bot login. Only their comments count as the factory's. A pass refuses without its own |
+| `[user.<login>] repos` | Repositories this person may ask for work on; `["*"]` for all |
+| `[repo."owner/name"] base` | The base branch when it is not the default |
+| `[upstream.<kind>] url` | Where an upstream tracker lives. 🟡 |
+
+A missing or unparsable file means nobody may ask.
+
+## `follow.toml`
+
+| Key | Meaning |
+|---|---|
+| `[repo."owner/name"] conflicts` | `true`: the factory catches up its own conflicting pull request by merging the base into it |
+
+## `judge.toml`
+
+| Key | Required | Default | Meaning |
+|---|---|---|---|
+| `from` | yes | | The first record number judged |
+| `model` | yes | | The one model the judge asks, `provider/model` |
+| `turn_timeout_secs` | no | `900` | The turn's limit |
+| `outage_notice_after_hours` | no | `4` | When to notice an outage |
+| `max_bundle_bytes` | no | `400000` | Largest evidence bundle |
+| `max_text_chars` | no | `2000` | Longest text per item |
+
+Turning the judge on or off can take up to fifteen minutes to be noticed.
+
+## The review policy (JSON)
+
+| Key | Meaning |
+|---|---|
+| `protected_paths` | Regular expressions for paths a person must always merge |
+| `escalate_paths` | Optional; a match always goes to you. 🟡 |
+| `evidence_paths` | Optional; recorded-result fixtures that need a human commit. 🟡 |

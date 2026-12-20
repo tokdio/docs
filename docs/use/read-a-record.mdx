@@ -1,0 +1,50 @@
+---
+id: read-a-record
+title: Read a record
+feature: the record
+status_source: docs/factory/record.md
+---
+
+import Status from '@site/src/components/Status';
+
+**At the end you will be able to tell from a record whether the work is done and what, if anything, is yours to do.**
+
+<Status level="proven">
+Used on every real signal. A few endings (marked on the
+[record events reference](../reference/record-events.mdx)) are unit-tested only.
+</Status>
+
+Every signal has a **record**: one issue in your records repository, with labels
+and one comment per event. Each comment starts with a machine-readable header
+(`sindri-event`), then plain text. Times in it use your configured zone.
+
+## The outcome
+
+A record ends with one of these. Only `done` closes the issue.
+
+| Outcome | It means | You do |
+|---|---|---|
+| `done` | CI is green and the pull request is a plain code change, or it merged | Review and merge, unless the factory merged it |
+| `needs-engineer` | CI stayed red after the fix rounds | Read the failed jobs on the record; change the factory or the repository, or instruct the pull request |
+| `escalate-owner` | The change touches a protected path, or a gate says a person must decide | Review it. The record says which gate |
+| `cannot-evaluate` | Evidence is missing: the host unreachable, CI unreadable, checks disagree, every check skipped | Look at the reason; often send the signal again |
+| `pending` | Checks were still running | Wait, then read again |
+| `factory-fault` | The run failed, the runner died, or the binary did not install | The factory is at fault: fix it. The owner is mentioned |
+
+Other labels you will see: `running`, `aborted`, `taken-over`, `undelivered`,
+`ci-flaky`, `ci-onboarding` and `judge-undecided`.
+
+## The pull request
+
+The run's pull request is opened by the host's bot on a branch `sindri/<run id>`,
+marked `WIP:` until the factory is done with it. Its body says which attempts
+ran it and, only when every attempt was started by the factory's own loop,
+"Opened by the sindri factory, unattended."
+
+## The run's log
+
+On the host, the run's directory holds its log and the agent's session:
+`~/.local/state/sindri/runs/<id>/`. The record posts only the last 50 lines of
+the log, with the bot token removed.
+
+Next: [A hand-off](hand-off.mdx).

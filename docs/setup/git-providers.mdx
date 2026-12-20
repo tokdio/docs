@@ -1,0 +1,80 @@
+---
+id: git-providers
+title: Git providers
+feature: forge port
+status_source: docs/factory/forge.md
+---
+
+import Status, {Badge} from '@site/src/components/Status';
+
+**At the end you will know whether your provider is supported and how to register it.**
+
+<Status level="partial">
+Forgejo is proven. GitHub is partly proven and capped at level L2. GitLab is
+not built. This page does not claim more than the table below, which should
+move to the generated reference when it exists.
+</Status>
+
+The factory speaks to a git forge through one typed interface, so each provider
+is one adapter.
+
+| Provider | State | What that means |
+|---|---|---|
+| Forgejo | <Badge level="proven"/> | Intake, records, pull requests, CI reading, merges at L3, releases |
+| GitHub | <Badge level="partial"/> | Works beside a home Forgejo, at L2 at most. The factory authenticates as a GitHub App, so an issue cannot be assigned to it, and it refuses a change to `.github/workflows` before pushing. Intake, surrender, abort, resume and the review gate are unseen there |
+| GitLab | <Badge level="unbuilt"/> | Not built. `estate.toml` refuses `kind = "gitlab"` |
+
+A **home forge** holds the records, scoreboard and policy repositories. It is
+Forgejo today; "an estate with no Forgejo" is not built.
+
+## Register a forge
+
+```toml title="estate.toml"
+schema = 1
+
+[owner]
+name = "alex"
+
+[forge.home]
+kind = "forgejo"
+web = "https://forge.example.com"
+api = "https://forge.example.com/api/v1"
+git = "ssh://git@forge.example.com"
+identity = "bot-per-host"
+owner_login = "alex"
+# ca = "forge-root.crt"      # only for a private certificate
+
+[forge.home.credential]
+token = "forge-token"        # the NAME of a file under ~/.config/sindri, never the token
+push_key = "~/.ssh/id_sindri_forge"
+
+[home]
+forge = "home"
+records = "alex/sindri-records"
+policy = "alex/sindri-policy"
+scoreboard = "alex/sindri-scoreboard"
+conversations = "alex/sindri-conversations"   # threads no run claims
+
+[home.review_policy]
+repo = "alex/sindri-policy"
+path = "review-policy.json"
+branch = "main"
+
+[release]
+forge = "home"
+repo = "alex/sindri"
+```
+
+The file is parsed strictly: an unknown key, a reference to a forge or host it
+does not define, or a token written into it is an error that names the key.
+Token files must be mode 0600. With no `ca` the system's trusted roots are used.
+
+The [estate file reference](../reference/estate-toml.mdx) lists every key.
+
+## A repository on another forge
+
+A repository is named `<forge>:<path>` when it is not on the home forge. The
+factory caps it at `min(policy, L2)` and records `forge <name>: merge not
+proven, acts as L2`. `[forge.<name>]` in `autonomy.toml` is refused.
+
+Next: [Identity](identity.mdx).

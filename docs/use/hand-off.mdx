@@ -1,0 +1,50 @@
+---
+id: hand-off
+title: A hand-off
+feature: owner hand-off, outbox
+status_source: docs/factory/outbox.md "The hand-off"
+---
+
+import Status from '@site/src/components/Status';
+
+**At the end you will know what a hand-off is and what to do when the factory hands you a pull request or a question.**
+
+<Status level="proven">
+The hand-off was seen on all hosts, including one queued by a cut connection and
+posted by the next inbox pass. Questions to you, and most alerts, are
+unit-tested and not yet seen on a host.
+</Status>
+
+When a run ends with a pull request that needs a person, the factory **hands it
+to you**. It posts a note on the pull request (and the record) that says what
+CI showed, what the run tried (waiting, fix rounds, a base fix, a re-run), and
+what is yours to decide. It then requests your review and assigns the pull
+request to the bot that wrote it.
+
+## What you do
+
+1. Read the note. It names the gate: a protected path, a failed check, a missing
+   check, checks that disagree.
+2. Review the pull request as you would a colleague's.
+3. Choose:
+   - **Merge it.** The record settles by itself on the next reconcile.
+   - **Ask for a change.** Comment `sindri: <what to change>` or submit a
+     "request changes" review. See [Instruct it](instruct.mdx).
+   - **Close it.** The record settles as closed.
+   - **Take it over.** Only for a run that was stopped: see
+     [Stop or take over](stop-or-take-over.mdx).
+
+## Questions
+
+At times the factory asks you a question rather than guessing, for example when
+a gated change needs your decision. Answer on the pull request with
+`sindri: <answer>`. A question stays open until answered or closed, and a
+repository marked `disposable` is not swept while a question is open.
+
+<Status level="partial">
+A question posted on the record and answered on the pull request mismatched in
+one case on the first estate, and was fixed and unit-tested; the host proof is
+pending.
+</Status>
+
+Next: [Instruct it](instruct.mdx).

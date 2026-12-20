@@ -1,0 +1,75 @@
+---
+id: autonomy-levels
+title: Autonomy levels
+feature: autonomy levels and review gates
+status_source: docs/factory/autonomy-levels.md, docs/factory/review-levels.md
+---
+
+import Status from '@site/src/components/Status';
+
+**At the end you will understand how the factory decides what it may do in a repository, and the gates before a merge.**
+
+<Status level="partial">
+Built and proven in part. L3 merges are seen on real runs; the three L3 review
+rules (`escalate_paths`, results claimed changed, no human commit on a migration)
+are unit-tested and not seen on a real pull request. Earning and demotion of
+levels is not built.
+</Status>
+
+A **level** is how far the factory may go in one repository. You set it in
+`autonomy.toml`; the effective level is the lower of `ceiling` and `start`, and
+any doubt drops to L0.
+
+| Level | Adds |
+|---|---|
+| L0 | Run and report |
+| L1 | Open a pull request; two fix rounds on red CI |
+| L2 | Resume after a model or forge outage; one CI re-run when checks disagree |
+| L3 | **Merge its own pull request** |
+
+## The only switch for merging
+
+At L3, and only there, an `approved` review merges instead of tagging you. Below
+L3 an approved pull request is handed to you with "it would qualify for a merge
+at L3". Nothing in the environment raises a level; the host re-reads the policy
+just before the merge, and the lower level wins.
+
+## The gates before a merge
+
+The review rules, in order:
+
+1. **Protected path.** The change touches a path your review policy lists. It
+   goes to you at every level, whatever CI says.
+2. **The three L3 rules.** `escalate_paths` matched, the pull request body
+   reports changed results, or a migration or recorded-results file has no human
+   commit. Each goes to you.
+3. **Draft or unmergeable, CI failed, CI not finished, author.**
+
+Then, for the merge itself:
+
+- The factory waits for CI itself and merges only after every check passed on
+  the **exact head commit**.
+- The base branch must have a protection rule with a required status check.
+  Reading that rule needs the bot to be an administrator of the repository.
+- A repository set to L3 with no completed CI run acts as L2 until CI has run
+  once, and an onboarding issue asks how CI will be served.
+- If the base blocks an outdated branch, the factory brings its pull request up
+  to date at most three times, and resolves a conflict in its clone.
+
+After a merge it reads CI on the merge commit. A failure there is reported to
+you and nothing is reverted.
+
+## A forge or identity that caps the level
+
+A repository on a forge other than the home forge acts as L2 at most. A forge
+whose identity is `person` acts as L2 at most and never merges.
+
+## Models
+
+Policy may name a model per repository (`model = "provider/name"`), with an
+optional `model_fallback` and `model_fallback_after` (30 minutes by default):
+after the wait on a failing model the run resumes once on the fallback. An
+environment variable `SINDRI_MODEL` overrides it, then the policy, then the
+agent's default.
+
+Next: [The record and the judge](record-and-judge.mdx).

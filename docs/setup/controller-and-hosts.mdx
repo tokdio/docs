@@ -1,0 +1,75 @@
+---
+id: controller-and-hosts
+title: Controller and hosts
+feature: controller, hosts, containers
+status_source: docs/factory/runner.md
+---
+
+import Status from '@site/src/components/Status';
+
+**At the end you will have one controller and one or more hosts that pass
+`sindri doctor`.**
+
+<Status level="partial">
+A one-machine estate and a three-host estate both work. Linux hosts are
+untried: the release binary is built for macOS only.
+</Status>
+
+## Roles
+
+- The **controller** (`durin`) is the machine that sends signals and leads the
+  hosts. On a small estate it is the Mac you sit at.
+- A **host** is a machine that runs the work, a Mac you can leave running and
+  reach over SSH.
+- A **dwarf** is the worker on a host: its agent and the bot user that commits
+  as it.
+
+One machine can be all three: the controller, one host and its dwarf. The
+command word for "this machine" is `local`. No command needs a second host.
+
+```toml title="~/.config/sindri/estate.toml (the machine's own part)"
+[this]
+host = "host-a"
+controller = true
+
+[host.host-a]
+# no ssh alias: this machine
+
+[host.host-b]
+ssh = "host-b"   # an alias of ~/.ssh/config, never user@host
+```
+
+## What a host needs
+
+| Thing | Requirement |
+|---|---|
+| Machine | A Mac you can leave running, reachable over SSH |
+| Agent | `pi` at `~/.local/bin/pi`, answering with no terminal, with a login for its model |
+| Containers | `docker` with a context named `colima-sindri`, `colima` or `desktop-linux` (the first that exists), or the one you name in `SINDRI_DOCKER_CONTEXT` |
+| Tools | `git` on the path a non-interactive shell has |
+| sindri | A release binary at `~/.local/state/sindri/bin/sindri` |
+
+A non-interactive SSH shell reads `~/.zshenv` but not `~/.zshrc`, so
+`~/.local/bin` and Homebrew are not on its path. Call tools by absolute path and
+test with `env -i HOME=$HOME PATH=/usr/bin:/bin ...`.
+
+A host's configuration directory is `~/.config/sindri/`, mode 700. It holds the
+estate file, the bot's token (mode 600) and, if the forge has a private
+certificate, its root certificate. The run state is under
+`~/.local/state/sindri/`.
+
+## Agree with your controller
+
+The controller sends a digest of the shared part of its estate file with every
+remote command. A host whose file differs refuses before it starts, names the
+keys that differ without printing a credential, and the refusal is written on
+the record. Copy the shared part with `sindri setup --push <host>`; the part
+that names the machine (`[this]`) is not compared.
+
+## One run at a time
+
+A host runs one signal at a time. A second signal sent by hand is refused with
+`host busy`; an issue assigned to a busy host waits for a later pass of the
+inbox.
+
+Next: [Git providers](git-providers.mdx).

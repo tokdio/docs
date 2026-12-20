@@ -1,0 +1,40 @@
+---
+id: environment
+title: Environment
+feature: environment variables
+status_source: usage text in src/main.rs
+---
+
+import Status from '@site/src/components/Status';
+
+<Status level="caution">
+Hand-written from the usage text. A name that also appears in `estate.toml`
+overrides it for one minor version with a deprecation line, then ends loudly.
+See [Reference](index.mdx).
+</Status>
+
+| Variable | Default | Meaning |
+|---|---|---|
+| `SINDRI_AGENT` | `pi` | The agent. Only `pi` is accepted today |
+| `SINDRI_MODEL` | | Overrides the model in `autonomy.toml`; empty means that, else the agent's default |
+| `SINDRI_DOCKER_CONTEXT` | first of `colima-sindri`, `colima`, `desktop-linux` | The container context |
+| `SINDRI_OWNER` | `[owner].name` | Who receives review requests, assignments and mentions |
+| `SINDRI_CI_FIXES` | `2` | Fix rounds for a plain `run`; a signal's rounds come from its capability file |
+| `SINDRI_CI_WAIT_MINUTES` | `240` | How long the host waits for CI |
+| `SINDRI_CI_POLL_SECONDS` | `60` | CI poll interval on the host |
+| `SINDRI_CI_WAIT` | `2h` | How long a signal's loop reads CI |
+| `SINDRI_CI_POLL` | `60s` | The loop's CI poll |
+| `SINDRI_HOST_WAIT` | `30m` | How long to wait for an unreachable host |
+| `SINDRI_PROBE_EVERY` | `30s` | How often the loop asks whether the run is alive |
+| `SINDRI_OUTAGE_WAIT` | `6h` | At L2 and above, how long to wait for a host or its services before resuming |
+| `SINDRI_RECORD_WAIT` | `12h` | How long the loop's final record writes retry through an outage |
+| `SINDRI_FRESH_SESSION` | | Resume in a new agent session instead of the last one |
+| `SINDRI_TIMEZONE` | | The zone for times a person reads; overrides `[report] timezone` |
+| `SINDRI_SOURCE` | `[release].source` | The clone `self-update` checks releases against |
+| `SINDRI_RELEASE_REPO` | `[release].repo` | Where releases come from |
+| `SINDRI_RECORD_REPO`, `SINDRI_SCOREBOARD_REPO` | `[home].records`, `[home].scoreboard` | Repository names |
+| `SINDRI_POLICY_REPO`, `SINDRI_POLICY_PATH` | `[home].review_policy` | The review policy's place |
+| `SINDRI_CONVERSATION_REPO`, `SINDRI_AUTONOMY_REPO` | `[home].conversations`, `[home].policy` | Repository names |
+| `SINDRI_INTAKE` | | The issue that asked for the signal; set by the inbox |
+
+A run uses a fixed `PATH`: `~/.local/bin:~/.docker/bin:/usr/bin:/bin:/usr/sbin:/sbin`.
