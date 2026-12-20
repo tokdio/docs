@@ -1,0 +1,91 @@
+{
+  "schema": 1,
+  "sindri": {"version": "9.9.9", "commit": "abcdef123456"},
+  "commands": [
+    {
+      "name": "status",
+      "usage": "sindri status [--json] <host>... | --all",
+      "about": "read every named host; shows <state> & {version}",
+      "options": [{"flag": "--json", "about": "print the answer as JSON"}]
+    },
+    {"name": "inbox", "usage": "sindri inbox", "about": "one pass on this host", "options": []}
+  ],
+  "estate": {
+    "file": "estate.toml",
+    "tables": [
+      {
+        "path": "[forge.<name>]",
+        "about": "One git forge.",
+        "keys_are_chosen": false,
+        "keys": [
+          {"key": "kind", "type": "string", "required": true, "default": null, "about": "forgejo or github"},
+          {"key": "ca", "type": "string", "required": false, "default": "none", "about": "a certificate authority file"}
+        ]
+      },
+      {
+        "path": "[host.<name>.bots]",
+        "about": "The host's login on each forge.",
+        "keys_are_chosen": true,
+        "keys": [
+          {"key": "<forge>", "type": "string", "required": false, "default": null, "about": "a login"}
+        ]
+      }
+    ]
+  },
+  "policy_files": [
+    {
+      "file": "autonomy.toml",
+      "about": "How far the factory may go.",
+      "tables": [
+        {
+          "path": "(top level)",
+          "about": "The tables of the file.",
+          "keys_are_chosen": false,
+          "keys": [
+            {"key": "default", "type": "table", "required": false, "default": null, "about": "defaults"}
+          ]
+        }
+      ]
+    }
+  ],
+  "environment": [
+    {"name": "SINDRI_MODEL", "set": "run-setting", "about": "Overrides the model."},
+    {"name": "SINDRI_OWNER", "set": "estate-name", "estate_key": "[owner].name", "about": "Overrides the owner."},
+    {"name": "SINDRI_RUN_ID", "set": "internal", "about": "Passed along."}
+  ],
+  "record": {
+    "marker": "<!-- sindri-event {json} -->",
+    "header": [
+      {"key": "event", "always": true, "about": "The event's name."},
+      {"key": "repo", "always": false, "about": "signal.opened: the repository."}
+    ],
+    "events": [
+      {"name": "run.started", "family": "run", "about": "A run started on a host."}
+    ]
+  },
+  "forges": {
+    "capabilities": [
+      {"name": "hold", "about": "How a pull request is held from merging."},
+      {"name": "rerun", "about": "What a re-run of CI can start."},
+      {"name": "update", "about": "The styles of the forge's own update call."},
+      {"name": "thread_reply", "about": "A reply can sit under a line comment."}
+    ],
+    "kinds": [
+      {
+        "kind": "forgejo",
+        "status": {"mark": "\u2705", "text": "Forgejo behind the port"},
+        "capabilities": {"hold": {"how": "title-prefix", "prefix": "WIP: "}, "rerun": "whole-run", "update": ["merge", "rebase"], "thread_reply": true}
+      },
+      {
+        "kind": "github",
+        "status": {"mark": "\ud83d\udfe1", "text": "GitHub partly seen"},
+        "capabilities": {"hold": {"how": "draft"}, "rerun": "failed-jobs", "update": [], "thread_reply": false}
+      },
+      {
+        "kind": "gitlab",
+        "status": {"mark": "\u274C", "text": "GitLab unbuilt"},
+        "capabilities": null
+      }
+    ]
+  }
+}

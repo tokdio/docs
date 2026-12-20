@@ -35,11 +35,25 @@ Node 20 or newer; pnpm from mise.
   "Next".
 - Vocabulary follows `docs/names.md` "Vocabulary of a run" in sindri.
 
+## The reference
+
+`docs/reference/` (except `index.mdx`) is generated: `pnpm start` and `pnpm
+build` run `pnpm reference` first, which renders those pages from
+`reference.json`, the document `sindri reference --json` prints, plus the
+hand-written notes in `reference-notes/`. The generated pages are not
+committed. Edit `scripts/reference/render.mjs` or the notes, never the pages.
+
+To document another version, replace `reference.json`: take the
+`reference.json` asset of that release of sindri, or run
+`sindri reference --json > reference.json` with that binary. The build refuses
+a document of another `schema`, or one that names a host of an estate.
+`pnpm test` renders a fixture and the checked-in file.
+
 ## Not built yet (add-docs-site tasks)
 
-See `docs/roadmap.mdx`, section "This site". In short: the generated reference
-(D4, a Rust change in sindri), the status badge read by the build (D5), CI and
-previews, the scheduled quickstart test (D6), versions and `llms.txt` (D7).
+See `docs/roadmap.mdx`, section "This site". In short: the status badge read by
+the build (D5), previews, the scheduled quickstart test (D6), versions and
+`llms.txt` (D7).
 
 ## Licence
 
