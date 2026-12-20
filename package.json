@@ -12,7 +12,11 @@
     "serve": "docusaurus serve",
     "write-translations": "docusaurus write-translations",
     "write-heading-ids": "docusaurus write-heading-ids",
-    "typecheck": "tsc"
+    "typecheck": "tsc",
+    "reference": "node scripts/render-reference.mjs",
+    "test": "node --test scripts/reference/*.test.mjs",
+    "prestart": "pnpm reference",
+    "prebuild": "pnpm reference"
   },
   "dependencies": {
     "@docusaurus/core": "3.10.2",

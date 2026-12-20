@@ -18,3 +18,8 @@
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+
+# The Reference pages, rendered from reference.json by `pnpm reference`
+# (run before start and build). Edit scripts/reference/ or reference-notes/.
+/docs/reference/*
+!/docs/reference/index.mdx

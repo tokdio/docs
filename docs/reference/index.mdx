@@ -2,20 +2,20 @@
 id: index
 title: Reference
 feature: reference
-status_source: openspec/changes/add-docs-site design D4
+status_source: openspec/changes/add-docs-site design D4, docs/factory/releases.md
 ---
 
 import Status from '@site/src/components/Status';
 
 **At the end you will know where to look up a command, a key or an event.**
 
-<Status level="caution">
-These pages are **written by hand** from the binary's usage text and the
-as-built notes. The design says the reference must be generated from the binary
-(`sindri reference --json`, attached to each release, rendered by this site's
-build) so that it cannot drift. That command does not exist yet. Until it does,
-treat these pages as a snapshot and prefer `sindri` with no arguments, which
-prints the usage and every setting.
+<Status level="proven">
+Every page below except this one is **generated** from `reference.json`, the
+document `sindri reference --json` prints, so it cannot differ from the binary
+it names. Each page says which version and commit it was made from. A page
+lists what that binary accepts; whether it has been seen working is on the
+guides and in [Forge support](forge-support.mdx). The notes at the end of a page
+are written by hand.
 </Status>
 
 | Page | Holds |
