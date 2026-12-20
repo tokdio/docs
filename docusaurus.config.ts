@@ -2,7 +2,7 @@ import {themes as prismThemes} from 'prism-react-renderer';
 import type {Config} from '@docusaurus/types';
 import type * as Preset from '@docusaurus/preset-classic';
 
-// Preview only. The address, the licence and the host are the owner's to
+// Preview only. The address and the host are the owner's to
 // decide (design Q1 to Q3); nothing here publishes.
 const config: Config = {
   title: 'sindri',
@@ -104,7 +104,7 @@ const config: Config = {
         },
       ],
       // TODO(licence): no licence is stated until the owner decides (Q3).
-      copyright: 'Preview build. sindri is PolyForm Shield 1.0.0; the content licence of this site is to be decided.',
+      copyright: `Copyright © ${new Date().getFullYear()} tokdio.com. All rights reserved. sindri itself is licensed under PolyForm Shield 1.0.0.`,
     },
     prism: {
       theme: prismThemes.github,

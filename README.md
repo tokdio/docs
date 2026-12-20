@@ -6,7 +6,7 @@ factory: a message comes in, a pull request comes out. Built with Docusaurus 3
 the OpenSpec change `add-docs-site` in the sindri repository.
 
 **Preview only.** Nothing here is published. The address (`docs.tokdio.com`),
-the host and the licence are the owner's to decide.
+the host is the owner's to decide; the content is copyright tokdio.com.
 
 ## Run it
 
@@ -43,4 +43,4 @@ previews, the scheduled quickstart test (D6), versions and `llms.txt` (D7).
 
 ## Licence
 
-sindri itself is PolyForm Shield 1.0.0 (see its LICENSE). TODO(owner): the licence of this site's own content is undecided; no licence file is included on purpose.
+sindri itself is PolyForm Shield 1.0.0 (see its LICENSE). The content of this site is copyright tokdio.com, all rights reserved (owner, 2026-12-20). No open content licence is granted.
