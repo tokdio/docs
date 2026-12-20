@@ -34,7 +34,8 @@ const config: Config = {
       'classic',
       {
         docs: {
-          routeBasePath: '/',
+          id: 'sindri',
+          routeBasePath: 'sindri',
           sidebarPath: './sidebars.ts',
           // TODO(owner): set editUrl when the repository's home is chosen
           // (design Q5). Without it there is no "edit this page" link.
@@ -52,7 +53,8 @@ const config: Config = {
       '@easyops-cn/docusaurus-search-local',
       {
         hashed: true,
-        docsRouteBasePath: '/',
+        docsRouteBasePath: 'sindri',
+        docsPluginIdForPreferredVersion: 'sindri',
         indexBlog: false,
       },
     ],
@@ -63,22 +65,23 @@ const config: Config = {
       respectPrefersColorScheme: true,
     },
     navbar: {
-      title: 'sindri',
+      title: 'docs',
       logo: {
         alt: 'sindri',
         src: 'img/logo.svg',
       },
       items: [
-        {to: '/quickstart', label: 'Quickstart', position: 'left'},
+        {to: '/sindri/quickstart', label: 'Quickstart', position: 'left'},
         {
           type: 'docSidebar',
           sidebarId: 'docs',
+          docsPluginId: 'sindri',
           position: 'left',
           label: 'Docs',
         },
-        {to: '/reference/commands', label: 'Reference', position: 'left'},
-        {to: '/roadmap', label: 'Roadmap', position: 'left'},
-        {to: '/changelog', label: 'Changelog', position: 'left'},
+        {to: '/sindri/reference/commands', label: 'Reference', position: 'left'},
+        {to: '/sindri/roadmap', label: 'Roadmap', position: 'left'},
+        {to: '/sindri/changelog', label: 'Changelog', position: 'left'},
       ],
     },
     footer: {
@@ -87,21 +90,21 @@ const config: Config = {
         {
           title: 'Learn',
           items: [
-            {label: 'What is sindri', to: '/'},
-            {label: 'Quickstart', to: '/quickstart'},
-            {label: 'Concepts', to: '/concepts/vocabulary'},
+            {label: 'What is sindri', to: '/sindri/'},
+            {label: 'Quickstart', to: '/sindri/quickstart'},
+            {label: 'Concepts', to: '/sindri/concepts/vocabulary'},
           ],
         },
         {
           title: 'Look up',
           items: [
-            {label: 'Commands', to: '/reference/commands'},
-            {label: 'Roadmap', to: '/roadmap'},
+            {label: 'Commands', to: '/sindri/reference/commands'},
+            {label: 'Roadmap', to: '/sindri/roadmap'},
           ],
         },
       ],
       // TODO(licence): no licence is stated until the owner decides (Q3).
-      copyright: 'Preview build. Licence to be decided.',
+      copyright: 'Preview build. sindri is PolyForm Shield 1.0.0; the content licence of this site is to be decided.',
     },
     prism: {
       theme: prismThemes.github,

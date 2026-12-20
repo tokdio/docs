@@ -43,4 +43,4 @@ previews, the scheduled quickstart test (D6), versions and `llms.txt` (D7).
 
 ## Licence
 
-TODO(owner): undecided. No licence file is included on purpose.
+sindri itself is PolyForm Shield 1.0.0 (see its LICENSE). TODO(owner): the licence of this site's own content is undecided; no licence file is included on purpose.
