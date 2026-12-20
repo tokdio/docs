@@ -103,7 +103,6 @@ const config: Config = {
           ],
         },
       ],
-      // TODO(licence): no licence is stated until the owner decides (Q3).
       copyright: `Copyright © ${new Date().getFullYear()} tokdio.com. All rights reserved. sindri itself is licensed under PolyForm Shield 1.0.0.`,
     },
     prism: {
