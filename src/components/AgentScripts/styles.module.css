@@ -1,4 +1,4 @@
-.library { --panel: #171411; --line: #43372b; display: grid; border-radius: 8px; background: var(--panel); color: #f6f0e5; overflow: hidden; }
+.library { --panel: #171411; --line: #43372b; border-radius: 8px; background: var(--panel); color: #f6f0e5; overflow: hidden; }
 .library h3, .library h4 { margin: 0; color: inherit; }
 .shelf { padding: 1rem; background: #211b16; }
 .shelf h3 { padding: 0.75rem 0.75rem 0.35rem; color: #ffbb68; font: 600 0.9375rem/1.4 var(--sans); }
@@ -31,7 +31,13 @@
 .actions .primary:hover { background: #ffd39b; }
 .body { flex: 1 1 0; min-height: 20rem; max-height: 34rem; margin: 0; padding: 1.25rem 1.5rem; border-radius: 0; background: none; color: #d6c8b5; font: 400 0.84375rem/1.7 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; overflow-y: auto; box-shadow: none; }
 .library :focus-visible { outline: 3px solid #ffbb68; outline-offset: 2px; }
-/* Beside each other only where there is room: full width on the home page, stacked in a docs column. */
-.library { container-type: inline-size; display: block; }
-.shelf { columns: 1; }
-@container (min-width: 58rem) { .shelf { float: left; width: 22rem; } .reader { margin-left: 22rem; } }
+/* Beside each other only where there is room: full width on the home page.
+   In a docs column or on a phone the shelf scrolls, so the reader stays near. */
+.library { container-type: inline-size; }
+.panes { display: grid; grid-template-columns: minmax(0, 1fr); }
+.shelf { max-height: 19rem; overflow-y: auto; }
+@container (min-width: 58rem) {
+  .panes { grid-template-columns: 22rem minmax(0, 1fr); }
+  .shelf { max-height: none; }
+  .body { max-height: none; }
+}

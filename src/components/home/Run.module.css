@@ -7,8 +7,8 @@
 .barWrap { position: relative; margin-top: 2.75rem; }
 .sparks { position: absolute; left: 0; top: -11rem; width: 100%; height: 11rem; pointer-events: none; z-index: 2; }
 .barWrap { --p: 0; --head: 0; }
-.glow { position: absolute; inset: -0.75rem 0 auto; height: 5.25rem; filter: blur(19px); opacity: 0.5; pointer-events: none; }
-.travel { mask: linear-gradient(90deg, #000 calc(var(--head) * 100% - 1rem), transparent calc(var(--head) * 100% + 1.5rem)) repeat-y no-clip; opacity: 0.75; }
+.glow { position: absolute; inset: -3.75rem 0 auto; height: 12rem; background: center / 100% 5.5rem no-repeat; filter: blur(19px); opacity: 0.5; pointer-events: none; }
+.travel { mask: linear-gradient(90deg, #000 calc(var(--head) * 100% - 1rem), transparent calc(var(--head) * 100% + 1.5rem)) no-repeat; opacity: 0.75; }
 .bar { position: relative; z-index: 1; display: flex; height: 4.5rem; background: #2b241d; border-radius: 3px 9px 9px 3px; overflow: hidden; box-shadow: 0 1px 0 #ffffff1c inset, 0 -8px 14px #0000006b inset, 0 1.5rem 3rem -1rem #000000a6; }
 .seg { position: relative; flex: 1 1 0; min-width: 0; }
 .seg::before { content: ''; position: absolute; inset: 0; transform-origin: left; transform: scaleX(0); }
@@ -45,6 +45,7 @@
 @media (min-width: 62rem) { .bench { order: 0; min-height: 36rem; } }
 .paper { padding: clamp(1.25rem, 3vw, 2rem); border-radius: 4px; background: var(--paper); color: var(--ink); box-shadow: 0 1.5rem 3rem -1.25rem #000000a6; }
 .iron { padding: clamp(1.25rem, 3vw, 2rem) 0; }
+.run .bench:focus-visible { outline: none; }
 .bench h3 { margin: 0 0 1rem; font: 600 clamp(1.2rem, 2vw, 1.5rem)/1.25 var(--sans); }
 .bench p { max-width: 62ch; }
 .bench p:last-child { margin-bottom: 0; }

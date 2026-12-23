@@ -24,8 +24,8 @@ export default function AgentScripts(): ReactNode {
   if (!at) return null;
   const command = `${agent} "Read ${address(at.slug)} and follow it"`;
   return (
-    <div className={styles.library}>
-      <div className={styles.shelf}>
+    <div className={styles.library}><div className={styles.panes}>
+      <div className={styles.shelf} tabIndex={-1}>
         {STAGES.map(([key, label]) => (
           <section key={key} aria-label={label}>
             <h3>{label}</h3>
@@ -67,6 +67,6 @@ export default function AgentScripts(): ReactNode {
         </div>
         <pre className={styles.body} tabIndex={0} aria-label={`Text of the script: ${at.title}`}>{at.body}</pre>
       </div>
-    </div>
+    </div></div>
   );
 }

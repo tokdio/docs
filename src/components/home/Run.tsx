@@ -71,8 +71,10 @@ export default function Run(): ReactNode {
     const el = bar.current;
     if (!el) return;
     const s = SEGMENTS[i];
-    el.style.setProperty('--p', String(p));
-    el.style.setProperty('--head', String((s.from + (s.to - s.from) * p) / TOTAL));
+    // With reduced motion the bar steps from stage to stage and nothing slides.
+    const shown = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 1 : p;
+    el.style.setProperty('--p', String(shown));
+    el.style.setProperty('--head', String((s.from + (s.to - s.from) * shown) / TOTAL));
   }, []);
 
   const go = useCallback((i: number, play: boolean) => {
@@ -197,7 +199,7 @@ export default function Run(): ReactNode {
       </div>
 
       <div ref={bar} className={styles.barWrap}>
-        <div className={clsx(styles.glow, started && styles.travel)} style={{background: GLOW}} aria-hidden="true" />
+        <div className={clsx(styles.glow, started && at < LAST && styles.travel)} style={{backgroundImage: GLOW}} aria-hidden="true" />
         <canvas ref={canvas} className={styles.sparks} aria-hidden="true" />
         <div className={styles.bar} role="img" aria-label="Timeline of 25 minutes: planning 4 minutes, a person decides, waiting 6, planning 2, a person approves, waiting 7, building 4.">
           {SEGMENTS.slice(0, LAST).map((s, i) => (
