@@ -1,0 +1,14 @@
+.ledger { margin: 0; }
+.ledger figcaption strong { display: block; font: 400 clamp(1.6rem, 3vw, 2.25rem)/1.15 var(--serif); }
+.ledger figcaption span { color: var(--paper-muted); }
+.plot { display: flex; height: 14rem; margin-top: 2.75rem; border-bottom: 1px solid var(--paper-muted); }
+.day { position: relative; flex: 1; height: 100%; }
+.day i { position: absolute; inset: auto 1px 0; border-radius: 4px 4px 0 0; background: var(--rust); }
+.day[data-on] i { background: var(--ink); }
+.day b { position: absolute; left: 50%; transform: translate(-50%, -4px); font-size: 0.9375rem; font-variant-numeric: tabular-nums; }
+.axis { display: flex; justify-content: space-between; margin-top: 0.4rem; color: var(--paper-muted); font-size: 0.9375rem; }
+.ledger details { margin-top: 0.75rem; }
+.ledger summary { width: fit-content; padding-block: 0.6rem; color: var(--rust); font-weight: 600; cursor: pointer; }
+.ledger table { display: table; max-width: 24rem; font-variant-numeric: tabular-nums; }
+.ledger tr, .ledger tr:nth-child(2n) { background: none; border: 0; border-top: 1px solid #d9cab4; }
+.ledger th, .ledger td { padding: 0.25rem 1rem 0.25rem 0; border: 0; text-align: left; color: inherit; background: none; }

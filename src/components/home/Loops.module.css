@@ -1,0 +1,30 @@
+.loops { display: grid; gap: 2rem 3rem; margin-top: 2.5rem; }
+@media (min-width: 62rem) { .loops { grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); } .pick { grid-column: 1 / -1; } }
+.pick { display: grid; gap: 0; margin: 0; padding: 0; border: 0; border-bottom: 2px solid var(--ink); }
+@media (min-width: 40rem) { .pick { grid-template-columns: repeat(3, 1fr); } }
+.pick label { position: relative; padding: 0.9rem 1.1rem; border-radius: 6px 6px 0 0; cursor: pointer; }
+.pick label:hover { background: #ebe0cd; }
+.pick .on, .pick .on:hover { background: var(--ink); color: var(--paper); }
+.pick input { position: absolute; opacity: 0; }
+.pick label:has(input:focus-visible) { outline: 3px solid var(--rust); outline-offset: 2px; }
+.pick strong { display: block; font: 400 1.5rem/1.2 var(--serif); }
+.pick span { color: var(--paper-muted); }
+.pick .on span { color: var(--heat); }
+
+.starts { margin-bottom: 1.5rem; }
+.path code { padding: 0.1em 0.35em; border: 0; background: #e8dcc8; color: var(--ink); }
+.stops { display: flex; flex-wrap: wrap; gap: 0.75rem 0; margin: 0 0 1.5rem; padding: 0; list-style: none; }
+.stops li { position: relative; display: flex; flex-direction: column; padding-right: 1.6rem; }
+.stops li:not(:last-child)::after { content: ''; position: absolute; right: 0; top: 1.45rem; width: 1.6rem; height: 2px; background: var(--ink); }
+.stops button { min-height: 3rem; padding: 0.5rem 1rem; border: 2px solid var(--ink); border-radius: 6px; background: none; color: var(--ink); font: 600 1rem/1.4 var(--sans); cursor: pointer; }
+.work button { background: var(--heat); }
+.you button { background: #fffaf1; }
+.ci button { border-style: dashed; }
+.stops button:hover { box-shadow: 0 0 0 3px #d9b98c; }
+.here button, .here button:hover { box-shadow: 0 0 0 3px var(--paper), 0 0 0 6px var(--rust); }
+.back { margin-top: 0.7rem; color: var(--paper-muted); font-size: 0.875rem; }
+.says { min-height: 6.5em; max-width: 52ch; font-size: 1.125rem; }
+
+.yaml { margin: 0; padding: 1.25rem 0; border-radius: 6px; background: var(--ink); color: #b9a994; font: 400 0.875rem/1.85 var(--mono); overflow-x: auto; box-shadow: none; }
+.yaml span { display: block; min-width: max-content; padding-inline: 1.25rem; transition: background-color 160ms ease-out, color 160ms ease-out; }
+.yaml .lit { background: #45321f; color: #ffe3ad; }

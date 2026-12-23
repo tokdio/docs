@@ -1,0 +1,19 @@
+.levels { display: grid; gap: 3rem 5rem; margin-top: 2.5rem; }
+@media (min-width: 62rem) { .levels { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.dial { min-width: 0; margin: 0; padding: 0; border: 0; }
+.dial legend, .levels h3 { margin: 0 0 1.25rem; padding: 0; font: 600 1.125rem/1.4 var(--sans); }
+.steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; align-items: end; height: 14rem; }
+.steps label { position: relative; display: flex; flex-direction: column; justify-content: flex-end; height: calc(5rem + (var(--h) - 1) * 3rem); padding: 0.75rem; border-radius: 4px; background: #332a21; color: var(--ash); cursor: pointer; transition: background-color 160ms ease-out; }
+.steps label:hover { background: #45392c; }
+.steps .lit, .steps .lit:hover { background: #a8511d; color: #fff; }
+.steps .on, .steps .on:hover { background: var(--heat); color: var(--ink); }
+.steps input { position: absolute; opacity: 0; }
+.steps label:has(input:focus-visible) { outline: 3px solid var(--paper); outline-offset: 2px; }
+.steps span { font-variant-numeric: tabular-nums; }
+.steps strong { font-size: clamp(0.85rem, 2.6vw, 1.125rem); }
+.dial p { min-height: 3.2em; margin: 1.25rem 0; font-size: 1.125rem; }
+.dial pre { margin: 0; padding: 0.9rem 1.1rem; border-radius: 6px; background: #0f0c0a; color: #ffd9a3; font: 400 0.9375rem/1.7 var(--mono); box-shadow: none; }
+.never { margin: 0; }
+.never div { padding: 1rem 0; border-top: 1px solid #4a3d30; }
+.never dt { font: 400 1.6rem/1.2 var(--serif); }
+.never dd { margin: 0.35rem 0 0; color: #cfc0ad; }

@@ -1,0 +1,37 @@
+.library { --panel: #171411; --line: #43372b; display: grid; border-radius: 8px; background: var(--panel); color: #f6f0e5; overflow: hidden; }
+.library h3, .library h4 { margin: 0; color: inherit; }
+.shelf { padding: 1rem; background: #211b16; }
+.shelf h3 { padding: 0.75rem 0.75rem 0.35rem; color: #ffbb68; font: 600 0.9375rem/1.4 var(--sans); }
+.shelf ul { margin: 0; padding: 0; list-style: none; }
+.shelf li { margin: 0; }
+.shelf button { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 0.75rem; width: 100%; min-height: 2.5rem; padding: 0.5rem 0.75rem; border: 0; border-radius: 5px; background: none; color: #e9deca; font: 400 0.9375rem/1.5 var(--sans); text-align: left; cursor: pointer; }
+.shelf button:hover { background: #30271f; }
+.shelf .on, .shelf .on:hover { background: #f6f0e5; color: #171411; font-weight: 600; }
+.shelf small { color: #b9a994; font-size: 0.8125rem; font-weight: 400; line-height: 1.7; }
+.shelf .on small { color: #625247; }
+.reader { display: flex; flex-direction: column; min-width: 0; }
+.about { padding: 1.5rem; }
+.about h4 { font: 400 1.9rem/1.15 var(--serif); }
+.about p { margin: 0.6rem 0 1rem; font-size: 1.0625rem; }
+.about dl { margin: 0; }
+.about dl div { display: grid; grid-template-columns: 5.5rem 1fr; padding: 0.3rem 0; }
+.about dt { color: #b9a994; font-weight: 400; }
+.about dd { margin: 0; }
+.command { padding: 1.25rem 1.5rem; border-block: 1px solid var(--line); background: #0f0c0a; }
+.command > code { display: block; margin: 0.9rem 0; padding: 0; border: 0; background: none; color: #ffd9a3; font: 400 0.9375rem/1.6 var(--mono); overflow-wrap: anywhere; }
+.agents { display: flex; gap: 1.25rem; }
+.agents button { min-height: 2.25rem; padding: 0; border: 0; border-bottom: 2px solid transparent; background: none; color: #b9a994; font: 600 0.9375rem/1.5 var(--sans); cursor: pointer; }
+.agents button:hover { color: #fff; }
+.agents .on { border-color: #ffbb68; color: #fff; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; }
+.actions button, .actions a { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0.4rem 1rem; border: 1px solid #8f7f6e; border-radius: 6px; background: none; color: #f6f0e5; font: 600 0.9375rem/1.5 var(--sans); cursor: pointer; text-decoration: none; }
+.actions a { border-color: transparent; text-decoration: underline; text-underline-offset: 0.2em; }
+.actions button:hover { background: #30271f; }
+.actions .primary { border-color: #ffbb68; background: #ffbb68; color: #171411; }
+.actions .primary:hover { background: #ffd39b; }
+.body { flex: 1 1 0; min-height: 20rem; max-height: 34rem; margin: 0; padding: 1.25rem 1.5rem; border-radius: 0; background: none; color: #d6c8b5; font: 400 0.84375rem/1.7 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; overflow-y: auto; box-shadow: none; }
+.library :focus-visible { outline: 3px solid #ffbb68; outline-offset: 2px; }
+/* Beside each other only where there is room: full width on the home page, stacked in a docs column. */
+.library { container-type: inline-size; display: block; }
+.shelf { columns: 1; }
+@container (min-width: 58rem) { .shelf { float: left; width: 22rem; } .reader { margin-left: 22rem; } }

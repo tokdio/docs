@@ -2,8 +2,6 @@ import {themes as prismThemes} from 'prism-react-renderer';
 import type {Config} from '@docusaurus/types';
 import type * as Preset from '@docusaurus/preset-classic';
 
-// Preview only. The address and the host are the owner's to
-// decide (design Q1 to Q3); nothing here publishes.
 const config: Config = {
   title: 'sindri',
   tagline: 'A message comes in, a pull request comes out',
@@ -13,7 +11,6 @@ const config: Config = {
     v4: true,
   },
 
-  // TODO(owner): the address is docs.tokdio.com once publishing is decided.
   url: 'https://docs.tokdio.com',
   baseUrl: '/',
 
@@ -38,7 +35,6 @@ const config: Config = {
           routeBasePath: 'sindri',
           sidebarPath: './sidebars.ts',
           editUrl: 'https://github.com/tokdio/docs/edit/main/',
-          // (design Q5). Without it there is no "edit this page" link.
         },
         blog: false,
         theme: {
@@ -71,6 +67,9 @@ const config: Config = {
         src: 'img/logo.svg',
       },
       items: [
+        {to: '/sindri/why', label: 'Why sindri', position: 'left'},
+        {to: '/sindri/blueprints', label: 'Blueprints', position: 'left'},
+        {to: '/sindri/agents', label: 'Agent scripts', position: 'left'},
         {to: '/sindri/quickstart', label: 'Quickstart', position: 'left'},
         {
           type: 'docSidebar',
@@ -80,19 +79,26 @@ const config: Config = {
           label: 'Docs',
         },
         {to: '/sindri/reference/commands', label: 'Reference', position: 'left'},
-        {to: '/sindri/roadmap', label: 'Roadmap', position: 'left'},
-        {to: '/sindri/changelog', label: 'Changelog', position: 'left'},
+        {href: 'https://tokdio.com/sindri/', label: 'Get early access', position: 'right'},
       ],
     },
     footer: {
       style: 'dark',
       links: [
         {
-          title: 'Learn',
+          title: 'Decide',
           items: [
-            {label: 'What is sindri', to: '/sindri/'},
+            {label: 'Why sindri', to: '/sindri/why'},
+            {label: 'Results', to: '/sindri/why/results'},
+            {label: 'Security model', to: '/sindri/operate/security-model'},
+          ],
+        },
+        {
+          title: 'Start',
+          items: [
+            {label: 'Agent scripts', to: '/sindri/agents'},
             {label: 'Quickstart', to: '/sindri/quickstart'},
-            {label: 'Concepts', to: '/sindri/concepts/vocabulary'},
+            {label: 'Blueprints', to: '/sindri/blueprints'},
           ],
         },
         {
@@ -100,6 +106,15 @@ const config: Config = {
           items: [
             {label: 'Commands', to: '/sindri/reference/commands'},
             {label: 'Roadmap', to: '/sindri/roadmap'},
+            {label: 'Changelog', to: '/sindri/changelog'},
+            {label: 'llms.txt', href: 'https://docs.tokdio.com/llms.txt'},
+          ],
+        },
+        {
+          title: 'Tokdio',
+          items: [
+            {label: 'Early access', href: 'https://tokdio.com/sindri/'},
+            {label: 'Blog', href: 'https://tokdio.com/blog/'},
           ],
         },
       ],
