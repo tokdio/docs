@@ -28,6 +28,12 @@ stopped, the signal, the commits with WIP ones marked unverified, files, and the
 resume and abort commands. `[skip ci]` keeps CI from running on a half-done
 branch.
 
+## Holding the whole factory
+
+Before work on your estate, `sindri maintenance on --reason "<why>"` stops new
+runs from starting. Live runs finish. `sindri maintenance off` ends it. 🟡 In use
+on our estate; a real stop inside a window has not been seen.
+
 ## Taking over
 
 You may take over a **surrendered** run's pull request and finish it by hand. The

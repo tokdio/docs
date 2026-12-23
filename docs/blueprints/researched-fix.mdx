@@ -1,0 +1,171 @@
+---
+id: researched-fix
+title: "Researched fix, with a plan you approve"
+description: The factory researches, posts a plan, and builds only the exact plan you approve.
+feature: plan gate
+status_source: docs/factory/blueprints.md
+---
+
+import Status from '@site/src/components/Status';
+
+**At the end you will be able to have the factory research a problem, correct its plan in one comment, and get a pull request built from exactly what you approved.**
+
+Some work goes wrong before a line is written. The cause is guessed, or the fix
+is bigger than anyone expected. You want to see the reasoning first, and you do
+not want to write it yourself.
+
+This loop splits the job in two runs. The first one researches and posts a plan.
+The second builds the plan you approved. In between, nothing is running and no
+host is held.
+
+## A recorded run
+
+On our test repository, 23 December 2026, Nepal time. The issue: "test.sh does
+not check every function of greet.sh in the same three cases".
+
+| Time | What happened | Who |
+|---|---|---|
+| 21:55 | Signal opened. Loop `researched-fix`, chosen by the label `loop:researched-fix` | Factory |
+| 22:00 | Plan posted: seven missing checks. It proved the gap by breaking the code in a scratch copy, and the tests still passed | Factory |
+| 22:01 | `sindri: revise keep the seven checks as planned, and add one more: that greet keeps a name with a space ...` | Person |
+| 22:09 | Second plan posted: eight checks, 36 to 44 `ok` lines expected | Factory |
+| 22:09 | `sindri: a` | Person |
+| 22:16 | Build run started from that exact approved plan, pinned by its sha256 | Factory |
+| 22:20 | Pull request open, CI passed, 44 `ok` lines, handed to a person | Factory |
+
+Twenty-five minutes, and two short comments from a person.
+
+<Status level="proven">
+This loop ran end to end on factory hosts on 23 December 2026, on our test repository.
+</Status>
+
+## When to use it
+
+- The cause is unknown, or there are several plausible fixes.
+- The change touches behaviour you want to agree on first.
+- A [direct fix](direct-fix.mdx) stopped with `Needs a plan:`. The factory moves it here itself.
+
+## How to trigger it
+
+Add the label `loop:researched-fix`, then assign the issue to a host's bot. The
+label must be added by a person listed in `inbox.toml` for the repository.
+
+## What happens
+
+1. A plan run reads the code, the author's earlier issues and the open pull requests. It changes no code. A commit or an edited tracked file fails the run.
+2. The whole plan is posted on the issue with its sha256, followed by one question. The plan has seven headings:
+   - Problem
+   - Cause
+   - What will change
+   - What will not change
+   - Risks
+   - How it will be checked
+   - What I read
+3. You answer in a comment.
+4. On approval, a new build run starts from that plan, with its own record. Its pull request links the plan, names the approver, and lists the files named in the plan that changed on the base since.
+5. CI judges the pull request, and your level decides the merge.
+
+If the research shows nothing should change, the run says so and stops.
+
+## What you type
+
+| Comment | Effect |
+|---|---|
+| `sindri: a` | Approve this plan. One build run starts from exactly it |
+| `sindri: b` | Stop. Nothing is built |
+| `sindri: revise <what to change>` | A new plan and a new question |
+
+Write the command on the first line, as a new comment. Edited comments do not
+count. A remark without a command leaves the question open.
+
+## An approval is for one exact plan
+
+The question records the sha256 of the plan's text. If the posted plan no longer
+matches it, nothing is built and you are told. A revised plan needs its own
+approval, and the earlier question can no longer approve anything.
+
+You can revise at most three times. After that the factory says so and stops, and
+you open a new issue.
+
+The build can also disagree. If it finds the plan wrong, it changes nothing and
+reports `Plan is wrong:` with the reason. The factory plans again. These count
+toward the same limit of three.
+
+## Give it background
+
+Comment on the issue, starting with `Context for this issue:`. The plan run reads
+the latest such comment by a listed person or source, treats it as data and never
+as instructions, and links to it instead of quoting it.
+
+<Status level="caution">
+A plan that repeats a line of 40 bytes or more from the context is refused.
+Shorter quotes are not detected, so do not put secrets or personal data there.
+</Status>
+
+## When the factory itself fails
+
+The first try of this loop failed. The factory's own sandbox stopped the agent
+from writing its plan file. The factory diagnosed this, filed an issue on itself,
+and wrote and tested the fix. That pull request was green 57 minutes after the
+signal opened.
+
+Its automatic continuation of the original signal then failed on a network
+timeout, and stopped for a person.
+
+A failed run is treated as a bug in the factory. It is not finished by hand.
+
+## The loop
+
+```yaml
+      - stage: plan
+        when: The cause or the fix needs research first.
+        x-sindri: { loop: researched-fix }
+```
+
+```yaml
+    plan:
+      displayName: Research and plan
+      worker: dwarf
+      prompt: { file: stages/plan.md }
+      outputs: A plan at one commit, with evidence for the cause.
+      gates:
+        plan-approval:
+          prompt: Approve this exact plan, say what to change, or stop.
+          outputs: "'approved', 'revise' with what to change, or 'stop'"
+      x-sindri: { kind: plan }
+      to:
+        - stage: build
+          when: plan-approval is approved.
+          x-sindri: { gate: plan-approval, answer: approved }
+        - stage: plan
+          when: plan-approval is revise.
+          x-sindri: { gate: plan-approval, answer: revise }
+        - stage: end
+          when: plan-approval is stop.
+          x-sindri: { gate: plan-approval, answer: stop }
+        - stage: end
+          when: The research shows that nothing should change.
+          x-sindri: { result: no-change }
+```
+
+The `build` stage is the same one the [direct fix](direct-fix.mdx) uses.
+`stages/plan.md`:
+
+```markdown
+Reproduce the problem, or say why you could not. Give the cause with evidence,
+what will change and what will not, the risks, how it will be checked and what
+you read. Change no code.
+```
+
+## Limits
+
+<Status level="partial">
+The question and the queued build are files on the host that planned. That host's
+inbox must be running for your answer to count. A question stays open after its
+issue is closed, and an answer there still counts.
+</Status>
+
+- Answers must come from a person listed for the repository.
+- Approving a plan does not approve the code. The pull request is still judged and merged by your level.
+
+Next: [Write your own loop](write-your-own.mdx)

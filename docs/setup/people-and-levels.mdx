@@ -41,8 +41,8 @@ section uses `[default]`. Start low.
 
 | Level | What the factory may do in that repository |
 |---|---|
-| L0 | Run and report. At L0 a failed CI is reported, with no fix round |
-| L1 | Run, open a pull request, and fix a red CI in up to two rounds |
+| L0 | Run, open a pull request and report. A failed CI is reported, with no fix round |
+| L1 | L0, plus fix a red CI in up to two rounds |
 | L2 | L1, plus resume after a transient failure (a model or forge outage) and one CI re-run when checks disagree |
 | L3 | L2, plus **merge its own pull request** when every gate passes |
 | F0 to F2 | The factory-wide ceiling for healing a failed run; F1 is built, F2 acts as F1 |
@@ -91,6 +91,13 @@ The review policy file names paths the factory must never merge on its own:
 
 Add your deploy and secret configuration. A pull request that touches a
 protected path always goes to you, at every level. Two optional keys,
-`escalate_paths` and `evidence_paths`, are unit-tested only.
+`escalate_paths` and `evidence_paths`, are unit-tested only. A database
+migration in a `db/migrate/` or `migrations/` folder needs a human commit before
+a merge, without any key (🟡 not yet seen on a real pull request).
+
+## Loops
+
+To choose how each kind of work runs, add a `factory/` folder to the same
+repository. See [Blueprints](../blueprints/index.mdx).
 
 Next: [Doctor](doctor.mdx).

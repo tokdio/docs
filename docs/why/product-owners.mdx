@@ -1,0 +1,75 @@
+---
+id: product-owners
+title: "For product owners"
+description: "What you hand over, what you get back, what stays yours, and a sensible first month."
+feature: overview
+status_source: README.md
+---
+
+import Status from '@site/src/components/Status';
+
+**At the end you will have a plan for your first month, and know what will be asked of you.**
+
+## What you hand over, what you get back
+
+You write an issue that says what you want, then assign it to the factory's bot. See [Give it work](../use/give-it-work.mdx).
+
+You get back a pull request that your CI has checked, and a record of how it was made. Some jobs end differently. A sign-in error in our leave management product, Leave Balance, was answered in 13 minutes with 76 tests run: it was already fixed, so nothing was changed.
+
+## Jobs to start with
+
+- A bug with a clear way to see it, and a test that could prove the fix.
+- A dependency or security update. Two of ours finished 16 and 20 minutes after we asked.
+- A small, well-described change that your team agreed on and never reached.
+
+Give one change per issue. Name what CI can check. Leave payments, sign-in and data migrations for later.
+
+## What stays yours
+
+- What gets built, and in what order.
+- The level of each repository, and who may ask for work.
+- Every merge, until you set a repository to L3.
+- Every release. The factory runs no deploys.
+
+If merging in your team starts a release automatically, count a merge as a release.
+
+## How you see progress
+
+The issue gets a comment naming the run, then a link to the record. The record shows each step and ends with one outcome. [Read a record](../use/read-a-record.mdx) takes a few minutes.
+
+## When it stops and asks
+
+| It says | You do |
+|---|---|
+| `done` | Review and merge, unless the factory already merged it |
+| `escalate-owner` | A rule says a person must decide. Read the reason and review |
+| `needs-engineer` | CI stayed red. Pass it to an engineer |
+| `cannot-evaluate` | Evidence is missing, for example a host was unreachable. Read why, then often send it again |
+| `factory-fault` | The factory itself failed. Tell whoever runs it |
+
+To change a pull request, comment `sindri: <what to change>`. With a planned loop you answer the plan first: `sindri: a` to approve, `sindri: b` to stop, or `sindri: revise <what>`.
+
+## A first month
+
+| Week | Do | Look at |
+|---|---|---|
+| 1 | Keep one repository at L0 and send a few small jobs. You still get pull requests; it fixes no red CI and merges nothing | Are the changes and the records understandable? |
+| 2 and 3 | Move one low-risk repository to L1. It may now try to fix a red CI, up to two times. You merge | How often you had to step in |
+| 4 | Review the results together, failures included | Then decide: continue, widen, or stop |
+
+[Results](results.mdx) explains how to measure it.
+
+<Status level="partial">
+Nobody outside our team has set sindri up yet, so give the first week to setup as well.
+</Status>
+
+## Questions your engineers will raise
+
+- [Can it merge something bad, or weaken our tests?](engineering-teams.mdx)
+- [What can the bot do?](../operate/security-model.mdx)
+- [Where does our code go?](../concepts/what-leaves-your-machines.mdx)
+- [How do we set it up?](../quickstart.mdx)
+
+Early access opens through the [waiting list](https://tokdio.com/sindri/).
+
+Next: [For engineering teams](engineering-teams.mdx).

@@ -5,8 +5,8 @@ factory: a message comes in, a pull request comes out. Built with Docusaurus 3
 (open source, MIT) and its classic theme, with a local search plugin. Design:
 the OpenSpec change `add-docs-site` in the sindri repository.
 
-**Preview only.** Nothing here is published. The address (`docs.tokdio.com`),
-the host is the owner's to decide; the content is copyright tokdio.com.
+Published at <https://docs.tokdio.com>, deployed to GitHub Pages. The content is
+copyright tokdio.com.
 
 ## Run it
 
@@ -16,6 +16,7 @@ pnpm start        # live preview at http://localhost:3000
 pnpm build        # production build; broken links fail it
 pnpm serve        # serve the build (search works only in a build)
 pnpm typecheck
+pnpm agents       # check agents/*.md, write static/agents/ and static/llms.txt
 ```
 
 Node 20 or newer; pnpm from mise.
@@ -35,6 +36,13 @@ Node 20 or newer; pnpm from mise.
   "Next".
 - Vocabulary follows `docs/names.md` "Vocabulary of a run" in sindri.
 
+## Agent scripts
+
+`agents/` holds one Markdown brief per task for a coding agent. `pnpm agents`
+checks them, publishes each at `https://docs.tokdio.com/agents/<name>.md` and
+writes `llms.txt`. `pnpm start` and `pnpm build` run it first. See
+[`agents/README.md`](agents/README.md) for the format.
+
 ## The reference
 
 `docs/reference/` (except `index.mdx`) is generated: `pnpm start` and `pnpm
@@ -52,8 +60,8 @@ a document of another `schema`, or one that names a host of an estate.
 ## Not built yet (add-docs-site tasks)
 
 See `docs/roadmap.mdx`, section "This site". In short: the status badge read by
-the build (D5), previews, the scheduled quickstart test (D6), versions and
-`llms.txt` (D7).
+the build (D5), previews, the scheduled quickstart test (D6) and versions (D7).
+`llms.txt` is built.
 
 ## Licence
 

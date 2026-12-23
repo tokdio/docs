@@ -1,0 +1,91 @@
+---
+id: direct-fix
+title: "Direct fix"
+description: The default loop. One clear change, one pull request, no plan to approve.
+feature: direct-fix loop
+status_source: docs/factory/blueprints.md
+---
+
+import Status from '@site/src/components/Status';
+
+**At the end you will be able to hand the factory a clear change and get a pull request back.**
+
+Most work is not hard to understand. It waits because someone has to pick it up.
+The direct fix has no planning step and no approval to wait for.
+
+## When to use it
+
+The task is clear, bounded and checkable by CI. A named bug, a small addition, a
+failing edge case. If the cause or the right fix is unclear, use
+[researched fix](researched-fix.mdx).
+
+## How to trigger it
+
+1. Write the issue as a task a colleague could check.
+2. Optionally add the label `loop:direct-fix`. It is the default in the example blueprint, so you can leave it off.
+3. Assign the issue to a host's bot. See [Give it work](../use/give-it-work.mdx).
+
+## What happens
+
+1. The host posts a comment naming the run and opens a record. The record says `loop.chosen` with the reason.
+2. The agent works in a fresh clone, with your stage prompt added under the factory's rules.
+3. It makes the change and a test, then opens a pull request. If nothing needs changing, it reports that and changes nothing.
+4. CI judges the pull request.
+5. Your repository's [level](../concepts/autonomy-levels.mdx) decides what happens next. It waits for you, or the factory merges it.
+
+<Status level="proven">
+This loop ran end to end on factory hosts on 23 December 2026, on our test repository.
+</Status>
+
+## What you see
+
+A comment with the run, a link to the record, and then the pull request. When a
+person is needed, the factory says so on the issue or the pull request.
+
+If the agent cannot make the change without guessing, and your blueprint has a
+planning loop, it may stop with `Needs a plan:` and the reason. The factory then
+runs that loop and asks you to approve a plan. This happens at most once per
+signal.
+
+## The loop
+
+```yaml
+      - stage: build
+        when: A small, clear fix.
+        x-sindri: { loop: direct-fix }
+```
+
+```yaml
+    build:
+      displayName: Build
+      worker: dwarf
+      prompt: { file: stages/build.md }
+      outputs: A pull request, or a measured no-change report.
+      x-sindri: { kind: build }
+      to: end
+```
+
+`stages/build.md`:
+
+```markdown
+Make the smallest change that fixes the cause, with a test that fails without
+it. Follow the approved plan when there is one.
+```
+
+The complete tree is in [Write your own loop](write-your-own.mdx).
+
+## Start it from an error report
+
+An [automation](write-your-own.mdx#automations) can give this loop to every
+issue a named source files, such as your error tracker. When a source starts a run by itself, a person merges it, whatever the level.
+
+<Status level="partial">
+Automations are tested in unit and scenario tests. We have not yet seen one choose a loop on a factory host.
+</Status>
+
+## Limits
+
+- One pull request per signal. Ask for one change per issue.
+- Protected paths and your level apply as for any run.
+
+Next: [Urgent bug](urgent-bug.mdx)

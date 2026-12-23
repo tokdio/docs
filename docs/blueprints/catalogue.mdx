@@ -1,0 +1,44 @@
+---
+id: catalogue
+title: "The loop catalogue"
+description: Fifteen kinds of work, the path for each, and how far each one is.
+feature: loop catalogue
+status_source: docs/design/blueprints.md
+---
+
+import {Badge} from '@site/src/components/Status';
+
+**At the end you will know which kinds of work have a path today and which are still a plan.**
+
+This is our plan for the factory's loops, with the state of each. There are no
+dates. A loop is built when we have a failure it would remove.
+
+"Who merges" is the most a loop is meant to allow. Your repository's
+[level](../concepts/autonomy-levels.mdx) can always lower it.
+
+| Loop | Starts from | Plan approved by a person | Who merges | State |
+|---|---|---|---|---|
+| [Direct fix](direct-fix.mdx) | An issue or an error report | No | The level. A person for an error | <Badge level="proven" /> for issues. Error reports: <Badge level="partial" /> |
+| [Urgent bug](urgent-bug.mdx) | A person's `urgent` label | No | The level | <Badge level="proven" /> for the label. A severity rule: <Badge level="unbuilt" /> |
+| [Researched fix](researched-fix.mdx) | A label, or a direct fix that is unclear | Yes | The level | <Badge level="proven" /> |
+| Support ticket | A ticket with an error or steps to reproduce | When behaviour changes | A person | <Badge level="unbuilt" /> |
+| Feature | A short request, shaped into a written proposal | Yes, by merging the proposal | The level | <Badge level="partial" /> |
+| [Roadmap](../use/roadmap.mdx) | A `roadmap:` issue | Already given | The level | <Badge level="partial" /> |
+| Red base | CI red on a listed branch | No | A person | <Badge level="partial" /> |
+| Dependency update | A failing dependency pull request | For a major version | The level | <Badge level="unbuilt" /> |
+| Vulnerability | A scanner finding | When there is no plain upgrade | A person | <Badge level="unbuilt" /> |
+| Flaky test | A test that fails and passes on one commit | No | A person | <Badge level="unbuilt" /> |
+| Fleet change | A `fleet:` issue over several repositories | Yes, on the first repository | The level | <Badge level="partial" /> |
+| Cleanup | A schedule: dead code, old flags | Yes, the list | The level | <Badge level="unbuilt" /> |
+| Documentation drift | A schedule, or a merge that touches documented code | No | The level | <Badge level="unbuilt" /> |
+| Review follow-up | Findings on the factory's pull request | No | A person | <Badge level="partial" /> |
+| Deploy watch | A new error soon after a deploy | No | A person | <Badge level="unbuilt" /> |
+
+At level L1 and above, repairing the factory's own failing pull request is a step inside every loop.
+
+The first three rows are blueprint loops you can write today. Roadmap, red base,
+fleet change and review follow-up work through their own paths, outside the
+blueprint files. A person can already send a review comment back as an
+[instruction](../use/instruct.mdx).
+
+Next: [Write your own loop](write-your-own.mdx)

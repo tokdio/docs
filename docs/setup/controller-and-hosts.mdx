@@ -11,8 +11,8 @@ import Status from '@site/src/components/Status';
 `sindri doctor`.**
 
 <Status level="partial">
-A one-machine estate and a three-host estate both work. Linux hosts are
-untried: the release binary is built for macOS only.
+A one-machine estate and a several-host estate of Macs both work. A Linux
+x86_64 binary is released, with one real run on Linux so far, on our test repository.
 </Status>
 
 ## Roles
@@ -43,9 +43,9 @@ ssh = "host-b"   # an alias of ~/.ssh/config, never user@host
 
 | Thing | Requirement |
 |---|---|
-| Machine | A Mac you can leave running, reachable over SSH |
+| Machine | A Mac you can leave running, or a Linux x86_64 machine (🟡 one real run on Linux so far, on our test repository; it needs `/usr/bin/bwrap`, or agent turns run uncontained), reachable over SSH |
 | Agent | `pi` at `~/.local/bin/pi`, answering with no terminal, with a login for its model |
-| Containers | `docker` with a context named `colima-sindri`, `colima` or `desktop-linux` (the first that exists), or the one you name in `SINDRI_DOCKER_CONTEXT` |
+| Containers | `docker` with a context named `colima-sindri`, `sindri` (Linux only, and everything in it is removed before each run), `colima` or `desktop-linux` (the first that exists), or the one you name in `SINDRI_DOCKER_CONTEXT` |
 | Tools | `git` on the path a non-interactive shell has |
 | sindri | A release binary at `~/.local/state/sindri/bin/sindri` |
 
@@ -66,10 +66,17 @@ keys that differ without printing a credential, and the refusal is written on
 the record. Copy the shared part with `sindri setup --push <host>`; the part
 that names the machine (`[this]`) is not compared.
 
-## One run at a time
+## One run at a time, unless you add slots
 
 A host runs one signal at a time. A second signal sent by hand is refused with
 `host busy`; an issue assigned to a busy host waits for a later pass of the
 inbox.
+
+A repository with a `.devcontainer` can be given extra slots, so one host runs
+several of its changes at once. 🟡 Seen with two at once on one of our hosts.
+`sindri dev-check <clone>` says whether a repository qualifies, and
+`slots.toml` on the host lists it.
+
+A repository that needs no containers can take a side slot beside the main one.
 
 Next: [Git providers](git-providers.mdx).

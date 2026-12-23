@@ -1,0 +1,54 @@
+---
+id: index
+title: "Why teams choose sindri"
+description: "Agreed work waits in a queue. sindri turns it into a checked pull request that nobody had to sit and watch."
+feature: overview
+status_source: README.md
+---
+
+import Status from '@site/src/components/Status';
+
+**At the end you will know what sindri changes, why it can be trusted, and whether to try it now.**
+
+## The problem
+
+Your team agrees on a fix in ten minutes. Then it waits in a queue for weeks.
+
+Coding assistants help, but someone still sits at the keyboard and steers them. An agent left alone is harder to trust. You cannot tell what it touched, why it stopped, or whether "done" means done.
+
+## What changes
+
+You assign an issue to a bot. sindri works on your machines and brings back a pull request that your own CI has judged. You review it, or you let it merge in the repositories where you allowed that. When it cannot finish, it stops and says why.
+
+## Five reasons
+
+**1. Your tests decide.** What the agent says about its own work counts for nothing. A pull request counts when your repository's checks pass. On our own products, five production errors in Leave Balance, our leave management product, were fixed with a new test, passed CI and were merged, each in under 45 minutes.
+
+**2. You set how far it goes, per repository.** [Levels L0 to L3](../concepts/autonomy-levels.mdx) live in a policy repository that the bots cannot push to. If they could, every repository drops to L0. Protected paths go to a person at every level.
+
+**3. It writes down what it did.** Each signal gets one [record issue](../concepts/record-and-judge.mdx) with every step and every ending, failures included. On 23 December 2026, on our test repository, a first try failed because the factory's own sandbox blocked a file. The factory diagnosed it and filed an issue against itself.
+
+**4. You can approve the plan first.** A [blueprint loop](../blueprints/index.mdx) can post a plan and wait for your yes. In one run on our test repository, a person sent two short comments and had a pull request with passing CI 25 minutes after the signal opened.
+
+**5. It runs where you choose.** Your machines, your forge, your model provider. Each run starts from a fresh clone, and the factory never runs a deploy. See [what leaves your machines](../concepts/what-leaves-your-machines.mdx).
+
+## Who it fits today
+
+It fits a team that has automated tests in CI, a Forgejo server or a willingness to run one, a Mac that can stay on, and someone who likes running their own tools. The licence is PolyForm Shield 1.0.0: run it and change it; do not sell it or a service built on it.
+
+## Who should wait
+
+<Status level="partial">
+Nobody outside our team has set it up yet. Forgejo is proven. GitHub is partly proven, goes to L2 at most and needs a home Forgejo beside it. GitLab has an adapter that no run uses yet.
+</Status>
+
+Wait if your checks do not pass today, if you need a hosted service, or if you need Linux hosts you can rely on. The Linux binary is released, with one real run on Linux so far, on our test repository. Access is not public. It opens through the [waiting list](https://tokdio.com/sindri/) and comes with the release binary.
+
+## Where to go
+
+- You own a product: [For product owners](product-owners.mdx).
+- You must trust it: [For engineering teams](engineering-teams.mdx).
+- You want numbers: [Results](results.mdx).
+- You are comparing tools: [Questions to ask](questions-to-ask.mdx).
+
+Next: [For product owners](product-owners.mdx).

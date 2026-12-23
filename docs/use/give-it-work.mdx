@@ -10,7 +10,7 @@ import Status from '@site/src/components/Status';
 **At the end you will have started a run by assigning an issue, and know the other two ways in.**
 
 <Status level="proven">
-Assigning an issue to a host's bot works on every real host. Some inbox verbs
+Assigning an issue to a host's bot works on our factory hosts. Some inbox verbs
 (`surrender`, `abort`, `merge`) and a second person asking are not yet seen on
 a host; they are marked below.
 </Status>
@@ -30,10 +30,28 @@ acts on a host that runs `sindri inbox` every minute (a scheduler job, see
 
 Labels on the issue:
 
-- `urgent` puts it ahead of others waiting for a host. It does not stop a run
-  that is already going.
+- `loop:<name>` chooses one of your [loops](../blueprints/index.mdx), for example
+  `loop:researched-fix`. Only a label added by a person `inbox.toml` lists
+  counts.
+- `urgent` puts it ahead of others waiting for a host, and picks the
+  [urgent bug loop](../blueprints/urgent-bug.mdx) when your tree has one. It does
+  not stop a run that is already going.
 - `model:<alias>` picks the model for this run when your policy defines
   `[models]` aliases. 🟡 Unit-tested, not seen on a host.
+
+## When a loop asks you to approve a plan
+
+A loop with a plan stage posts its plan on the issue and waits. Reply with one
+line:
+
+| Reply | What happens |
+|---|---|
+| `sindri: a` | Approves. The build starts from that exact plan |
+| `sindri: b` | Stops |
+| `sindri: revise <what to change>` | A new plan is written |
+
+Revisions and plans the build found wrong are limited to three together. More:
+[Researched fix](../blueprints/researched-fix.mdx).
 
 ## Way 2: send a signal from a command line
 

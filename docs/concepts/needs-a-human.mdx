@@ -19,6 +19,7 @@ signal, whether a person had to touch it.
 | Your action | Counts as needing a human |
 |---|---|
 | Review and merge a pull request the factory delivered | No. That is the normal end |
+| Approve, revise or stop a plan at a gate your loop declares | No. The gate is part of the loop |
 | Leave an instruction on the pull request (`sindri: …` or a "request changes" review) | **Yes.** The factory makes the change in a new attempt, but a person steered it |
 | `sindri: resume` of a run that failed for a transient reason, started by the factory's own loop | No |
 | A resume you started by hand | Yes: the run is "not unattended" |

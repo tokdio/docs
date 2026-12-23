@@ -20,7 +20,8 @@ One issue per signal, in your records repository. It carries labels for state
 and one comment per event. Each comment begins with a machine-readable header so
 a later pass can read it back. The families of events are `signal`, `run`, `ci`,
 `heal`, `host`, `pr`, `review`, `handoff`, `instruction`, `follow`, `finish`,
-`note`, `question`, `plan`, `judge` and `grade`. The
+`note`, `question`, `plan`, `loop`, `judge`, `grade`, `improve`, `maintenance`
+and `replay`. The
 [record events reference](../reference/record-events.mdx) lists them.
 
 A record is also the factory's memory of a failure. A stop is classified once
@@ -45,10 +46,17 @@ default would judge every old record.
 An attempt the judge cannot decide is labelled `judge-undecided` and waits for a
 person.
 
+## The patrol
+
+`brokk`, the patrol, reports from each host whether it is alive, behind or
+refusing work, on one issue a day. It never stops a run. `patrol.toml` in your
+policy repository turns it on.
+
 ## Grades are never a gate
 
 `sindri grade` can grade merged roadmap changes against a rubric and post
 `grade.scored`. It never gates anything. `sindri evals` prints a read-only table
-comparing roadmap epics.
+comparing roadmap epics. `sindri usage` counts signals per loop: started, merged,
+no change and stopped.
 
 Next: [What "needs a human" means](needs-a-human.mdx).

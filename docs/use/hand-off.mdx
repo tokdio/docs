@@ -11,8 +11,8 @@ import Status from '@site/src/components/Status';
 
 <Status level="proven">
 The hand-off was seen on all hosts, including one queued by a cut connection and
-posted by the next inbox pass. Questions to you, and most alerts, are
-unit-tested and not yet seen on a host.
+posted by the next inbox pass. Some questions have been asked and answered on
+real records. Most alerts are unit-tested only.
 </Status>
 
 When a run ends with a pull request that needs a person, the factory **hands it
@@ -37,14 +37,10 @@ request to the bot that wrote it.
 ## Questions
 
 At times the factory asks you a question rather than guessing, for example when
-a gated change needs your decision. Answer on the pull request with
-`sindri: <answer>`. A question stays open until answered or closed, and a
-repository marked `disposable` is not swept while a question is open.
-
-<Status level="partial">
-A question posted on the record and answered on the pull request mismatched in
-one case on the first estate, and was fixed and unit-tested; the host proof is
-pending.
-</Status>
+a gated change needs your decision, or when a loop posts a
+[plan to approve](give-it-work.mdx). A question lists its options and a
+recommended one. Reply with one line: `sindri: <key>`. A question stays open
+until answered or closed, and one is open per thread. Only an unedited reply
+from a person you allow counts.
 
 Next: [Instruct it](instruct.mdx).

@@ -1,18 +1,74 @@
 ---
 id: changelog
 title: Changelog
+description: What changed for a person who uses sindri, from v0.1.161 to v0.1.205.
 feature: releases
 status_source: docs/factory/releases.md
 ---
 
-import Status from '@site/src/components/Status';
+**At the end you will know what changed from v0.1.161 to v0.1.205, 20 to 23 December 2026.**
 
-<Status level="unbuilt">
-No public release exists, so there is no changelog yet. The first estate's
-releases carry notes listing the commits since the last tag; when releases have
-a public home (not decided), this page will hold one entry per release, and the
-site will keep one version of these docs per minor release.
-</Status>
+Releases come with [early access](https://tokdio.com/sindri/). `sindri --version`
+says which release a host runs, and `sindri status --all` says it for every host.
+Items marked 🟡 are built and not yet proven on a real run.
 
-Until then, `sindri --version` says which release a host runs, and
-`sindri status --all` says it for every host.
+## Shaping work
+
+- Loops: describe how each kind of work runs in `factory/` in your policy
+  repository. Direct fix, urgent bug and researched fix ran end to end on a test
+  repository.
+- Plan gates: a loop can post a plan and wait for `sindri: a`, `sindri: b` or
+  `sindri: revise <what>`. The build starts from the approved text.
+- `sindri blueprint check` and `show`, and `sindri usage` to count signals per
+  loop.
+- 🟡 A `fleet:` issue makes one change across several repositories.
+- 🟡 A source such as an error tracker can file an issue that starts by itself,
+  with a cap, and a person merges it. It is told about duplicates and your earlier
+  decisions.
+- 🟡 A base branch that goes red can be filed as an issue and fixed.
+
+## Safety
+
+- The agent's turn runs contained by default on macOS hosts.
+- Nothing is merged in a repository your policy marks disposable.
+- 🟡 A database migration in any migrations folder needs a human commit before a
+  merge.
+- 🟡 A hand-off says when your review was already requested.
+
+## Running more, and longer
+
+- A repository with a dev container can take extra slots, so one host runs
+  several changes at once.
+- 🟡 The repository's own local check runs before the push, and a failure goes
+  back to the agent for a set number of rounds.
+- 🟡 A resumed run is told what the earlier attempts said and tried.
+- A later merge of a caught-up pull request works at L3, after fix rounds too.
+
+## Failures and outages
+
+- A spent model quota is its own failure class. 🟡 It holds new starts on that
+  provider and alerts once.
+- The model is checked before a run, and a refusal fails fast. 🟡
+- A run that already has an open pull request adopts it instead of failing.
+- A check that never reports is started once with an empty commit.
+
+## Operating your factory
+
+- The patrol, `brokk`, reports which hosts are alive, behind or refusing work.
+- `sindri maintenance on|off|status` holds new runs during work on your estate.
+- 🟡 `sindri tick install` and setup's `tick` step install the inbox schedule.
+- Hosts can be marked as on demand, so they need no inbox schedule.
+
+## Forges and platforms
+
+- A static Linux x86_64 binary is released. 🟡 There has been one real run on Linux so far, on our test repository.
+- 🟡 GitLab: the adapter, setup and doctor. No run uses it yet.
+
+## Measuring
+
+- Every release publishes `reference.json`, from which these docs render their
+  reference.
+- 🟡 `sindri improve` turns repeated failures into proposals.
+- 🟡 `sindri replay` compares models on a fixed set of tasks.
+
+Next: [Roadmap](roadmap.mdx).

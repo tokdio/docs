@@ -42,8 +42,15 @@ max_waits = 2
 ```
 
 A bad key or value fails the whole read to L0. ⚠️ The defaults for `url_wait`
-and `host_quarantine` are not measured, and `model_wait` is not yet read: the
-model wait is the environment variable `SINDRI_OUTAGE_WAIT`.
+and `host_quarantine` are not measured, and `url_wait` is not read. `model_wait`
+bounds only the check of the model before a run; the loop's own model wait is the
+environment variable `SINDRI_OUTAGE_WAIT`.
+
+A spent model quota is its own class: the factory holds new starts on that
+provider and alerts you once (🟡 unit-tested, not seen on a host).
+
+For planned work on your estate, open a maintenance window first:
+`sindri maintenance on --reason "<why>"`.
 
 If a record is left `running` after a controller died, run `sindri reconcile`.
 

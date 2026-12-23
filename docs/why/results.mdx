@@ -1,0 +1,57 @@
+---
+id: results
+title: "Results"
+description: "What sindri has done on our own products, how each number was counted, and what it does not show."
+feature: results
+status_source: README.md
+---
+
+**At the end you will know what has been done, how it was counted, and how to measure your own trial.**
+
+These are our own products, run by a small team. They show what sindri has done for us. They do not predict what it will do for you.
+
+## Our own products
+
+| Result | How it was counted | What it does not show |
+|---|---|---|
+| More than 260 factory pull requests merged in 23 days, across 14 of our own codebases | Pull requests from the factory that were merged, 1 to 23 December 2026 | Size or value of each. About 100 improved sindri itself. It does not show how much review each needed |
+| Five production errors in Leave Balance, our leave management product, each fixed in under 45 minutes | 9 December: cause found, fixed with a new test, green CI, merged. A person assigned each; nobody stepped in between | That every error is this easy, or that the queue before assignment was short |
+| 15 planned features in Aegis, our code quality product, in under three days | Built, tested and merged | How long the planning took. People wrote the plans |
+| Two security updates finished 16 and 20 minutes after we asked | Time from our request | Harder updates that break many things |
+
+## It can answer "nothing to change"
+
+We reported a sign-in error in Leave Balance. The answer came in 13 minutes with 76 tests run: already fixed, so nothing was changed. A tool that must always produce a change would have produced one.
+
+## One recorded run
+
+Test repository, 23 December 2026, Nepal time. The issue: "test.sh does not check every function of greet.sh in the same three cases".
+
+| Time | What happened |
+|---|---|
+| 21:55 | Signal opened. The label chose the `researched-fix` loop |
+| 22:00 | Plan posted: seven missing checks. It proved the gap by breaking the code in a scratch copy while the tests still passed |
+| 22:01 | A person asked to keep the seven and add one more |
+| 22:09 | Second plan posted with eight checks. The person approved it |
+| 22:16 | The build started from that exact approved plan, pinned by its hash |
+| 22:20 | Pull request open, CI passed, 44 `ok` lines, handed to a person |
+
+Twenty-five minutes, two short comments from a person.
+
+The three blueprint loops (direct fix, urgent bug, researched fix) each ran end to end on factory hosts that day, on the test repository.
+
+## A run that failed
+
+The first try of that loop failed: the factory's own sandbox stopped the agent writing its plan. The factory diagnosed it, filed an issue on itself, and wrote and tested the fix, with a green pull request 57 minutes after that signal opened. Its automatic continuation of the original signal then failed on a network timeout and stopped for a person.
+
+## Measure your own trial
+
+Pick a few repositories and a period, then track:
+
+- **Time to pull request**, from signal to open pull request.
+- **Share needing no human.** [What counts as needing a human](../concepts/needs-a-human.mdx) is defined.
+- **Pull requests merged per week.**
+
+`sindri usage` counts, by blueprint loop, what was started, merged, ended with no change, or stopped. The judge can write a row for every attempt, failures included, once you turn it on; see [The record and the judge](../concepts/record-and-judge.mdx).
+
+Next: [Questions to ask](questions-to-ask.mdx).

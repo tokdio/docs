@@ -20,15 +20,15 @@ authoritative wording is in the sindri repository's README.
 
 | # | In short | What it means for you |
 |---|---|---|
-| 1 | **Signal in, pull request out.** | Every signal ends in a pull request. The one exception: when the signal itself allows changing nothing and the agent measured that the case holds, it reports instead, and you decide whether that answers the signal |
-| 2 | **No human steers a run.** | Nobody intervenes to make a run succeed |
-| 3 | **A failed run is a factory bug.** | You do not finish a failed run by hand. The factory heals, resumes after a transient failure, follows up red CI, or stops and reports. You may then change the factory, never the run. Two exceptions: you may take over a surrendered run, and you may instruct the pull request, which counts as needing a human |
+| 1 | **Signal in, pull request out.** | Every signal ends in a pull request. The exception: when the signal itself allows changing nothing and the agent measured that the case holds, or an open factory pull request on the same base already makes the change, it reports instead, and you decide whether that answers the signal |
+| 2 | **No human steers a run.** | Nobody intervenes to make a run succeed. Approving, revising or stopping a plan at a gate your loop declares is part of the loop |
+| 3 | **A failed run is a factory bug.** | You do not finish a failed run by hand. The factory heals, resumes after a transient failure, follows up red CI, fixes the base when CI on its own merge goes red, or stops and reports. You may then change the factory, never the run. Two exceptions: you may take over a surrendered run, and you may instruct the pull request, which counts as needing a human |
 | 4 | **CI is the only judge.** | A pull request counts when your repository's own checks pass. The agent's report does not |
-| 5 | **Every run starts clean.** | A fresh clone on a host, no personal credentials, no interactive prompts |
+| 5 | **Every run starts clean.** | A fresh clone on a host, no personal credentials, no interactive prompts. A resume clones only the factory's own branch, which may hold a surrendered attempt's work marked WIP |
 | 6 | **Stateless runs.** | A run leaves only its branch, pull request, record and cached images |
 | 7 | **Open and swappable.** | The agent and the model provider are configuration |
 | 8 | **Fail loudly.** | A run fails with its reason. No silent retries |
-| 9 | **The factory merges only what it may.** | Only in a repository you set to L3, only when CI passed on that exact commit, and never on a protected path. It never runs a deploy |
+| 9 | **The factory merges only what it may.** | Only in a repository you set to L3, when CI passed on that exact commit, with no protected or escalated path and no claim of changed results; a migration needs a human commit. One exception: the judge merges its own scoreboard pull request. It never runs a deploy |
 | 10 | **Measured by merged PRs.** | The scoreboard tracks time to pull request, share of runs needing no human, and pull requests merged per week |
 | 11 | **Small by rule.** | A new component must remove a measured failure |
 | 12 | **Buy before build.** | Check for an existing open-source tool first |

@@ -18,13 +18,20 @@ place is a bug in this page or in the product. Task 5.4 of the site's plan is to
 record exactly where people stop.
 </Status>
 
+**Prefer to hand it over?** [Agent scripts](agents/index.mdx) are plain briefs
+you give your own coding agent. It says what it will change before it changes
+anything. The manual steps follow.
+
 In this quickstart one machine is both the controller (`durin`, where you sit)
 and the only host. Later you can add hosts; see
 [Controller and hosts](setup/controller-and-hosts.mdx).
 
 ## Before you start
 
-- A Mac, signed in, that you can leave running for the length of one run.
+- Early access. Join the [waiting list](https://tokdio.com/sindri/); the release
+  binary comes with access.
+- A Mac, signed in, that you can leave running for the length of one run. A
+  Linux binary is released too, with one real run on Linux so far, on our test repository.
 - A Forgejo you administer, with Actions enabled and at least one runner, at
   `https://forge.example.com` in the examples below. Use your own address.
 - A repository on it, `you/app`, with CI that **passes on its base branch**. A
@@ -45,25 +52,19 @@ cd ~/path/to/any/repo && env -i HOME=$HOME PATH=/usr/bin:/bin \
 
 ## 1. Install sindri from a release
 
-Hosts install only a release binary: download it, check its sha256 against
-`SHA256SUMS.txt` beside it, and put it at
-`~/.local/state/sindri/bin/sindri`.
+Hosts install only a release binary. Take it from the release that comes with
+your early access, check its sha256 against `SHA256SUMS.txt` beside it, and put
+it at `~/.local/state/sindri/bin/sindri`.
 
 ```bash
 mkdir -p ~/.local/state/sindri/bin
 cd ~/.local/state/sindri/bin
-# Download sindri-<version>-universal-apple-darwin.tar.gz and SHA256SUMS.txt
-# from your release source, then:
+# Put sindri-<version>-universal-apple-darwin.tar.gz and SHA256SUMS.txt here, then:
 shasum -a 256 -c --ignore-missing SHA256SUMS.txt
 tar -xzf sindri-*-universal-apple-darwin.tar.gz
 ```
 
-<Status level="unbuilt">
-Where public releases are published is not decided yet, so this page cannot
-say where to download from. Until it does, a stranger gets the binary from
-whoever gave them access. After the first install, `sindri self-update` keeps
-the host current.
-</Status>
+After this first install, `sindri self-update` keeps the host current.
 
 ## 2. Run the setup wizard
 
@@ -82,6 +83,7 @@ list, and writes only after you say yes. Its steps:
 | `identity` | How the factory signs its work | `identity` |
 | `bots` | The bot login for the host | the credential on the host |
 | `hosts` | The host's ssh alias, or none for this machine | the estate file |
+| `tick` | Nothing | The scheduler entry that runs `sindri inbox` every minute, where none runs |
 | `people` | Who may ask for work, for which repositories | `inbox.toml` and `autonomy.toml` as a pull request on your policy repository |
 
 With no terminal, give every answer in a file: `sindri setup --from answers.toml`.
@@ -94,7 +96,8 @@ sindri doctor
 sindri status --all
 ```
 
-`doctor` runs every check of setup with no question and no write, and exits 1
+`tick` is 🟡 unit-tested and not yet run on a host; `sindri tick status` shows
+what it wrote. `doctor` runs every check of setup with no question and no write, and exits 1
 on a failure. `status --all` reads each host in `estate.toml` and reports its
 version, its state and the open records.
 
