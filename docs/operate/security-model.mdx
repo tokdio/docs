@@ -55,8 +55,7 @@ Known limits, as built:
 - ⚠️ The agent holds its bot's token. Marks the agent writes (for example a
   roadmap ledger) are claims and are read again before they count.
 - ⚠️ Containment limits what the agent's process can read on the host. It is on
-  by default on macOS hosts. 🟡 On Linux it is built with `bwrap`, with no real
-  run yet. A host that is not contained says so loudly, and
+  by default on macOS hosts. 🟡 On Linux it is built with `bwrap`, with one real run on Linux so far, on our test repository. A host that is not contained says so loudly, and
   `~/.config/sindri/contain-off` turns it off. `sindri reach` reports what a turn
   can read.
 

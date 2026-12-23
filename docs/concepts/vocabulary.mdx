@@ -21,15 +21,12 @@ takes the job and works it in a **workspace** started from the **base**;
 | workspace | common noun | Where one job runs: isolated, one job, thrown away afterwards. Today it is the run's fresh clone under `~/.local/state/sindri/work/<id>/` and the containers it starts on a host |
 | base | common noun | What a workspace starts from. Today the host's toolchain (language runtimes, the container runtime, the agent, `sindri`) and container images it has pulled. The app itself is **not** set up in advance: every run clones fresh and installs its dependencies |
 | `brokk` | a name, a role | The patrol: checks that every dwarf is alive and reports. It never stops or time-caps a run |
-| `mimir` | a name, a role | An optional chat desk that relays forge notifications to a person's chat and turns a reply into a comment or an issue. It is not part of sindri |
 | `uru` | a name, reserved | A built base image per repository, with dependencies already installed. Reserved for a future change |
 
 <Status level="unbuilt">
 `uru` is a reserved name. Building it would change the rule that every run starts
 clean, so it needs a decision and a measured cost first.
 </Status>
-
-`mimir` is outside sindri.
 
 One machine can be `durin`, a host and its dwarf at once. Code and configuration
 keep their own words (`controller`, `host`, `work/<id>`, slots) until a change

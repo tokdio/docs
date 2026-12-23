@@ -12,6 +12,7 @@ Some upgrades pass every test and still change speed, size or output. Add the lo
 
 ## Rules
 
+- `sindri` below means `~/.local/state/sindri/bin/sindri`; it is not on PATH by default.
 - The policy repository already has the three loops. If not, run the "Start with three loops" script first.
 - Change only `factory/`. Show the diff and wait for a yes before you commit or push.
 - Never merge and never post a `sindri:` comment.
@@ -94,4 +95,4 @@ Good: exit 0 and four loops. Show the diff, and after a yes push and give the pu
 
 ## Report
 
-The diff, the `show` output, the pull request link and how to use it: a listed person adds the label `loop:measured-upgrade` to the upgrade issue and assigns it. A "Behaviour changes" section other than "none" sends the pull request to a person, even at L3. The factory reads three revisions or wrong plans at most.
+The diff, the `show` output, the pull request link and how to use it: a listed person adds the label `loop:measured-upgrade` to the upgrade issue and assigns it. A "Behaviour changes" section other than "none" sends the pull request to a person, even at L3 (unit-tested, and not yet seen on a real pull request). The factory reads three revisions or wrong plans at most.

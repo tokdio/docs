@@ -12,6 +12,7 @@ Give the person numbers to decide whether to keep going, widen or stop, from the
 
 ## Rules
 
+- `sindri` below means `~/.local/state/sindri/bin/sindri`; it is not on PATH by default.
 - Read only. Write scripts and data only to a scratch directory.
 - Never invent or estimate a number. Say how many records each figure rests on.
 - Count failures. A run that delivered nothing stays in the totals.

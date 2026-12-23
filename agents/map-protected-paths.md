@@ -10,7 +10,9 @@ order: 3
 
 Propose two lists of regular expressions from this repository's real file tree:
 `protected_paths` and `escalate_paths`. A pull request that touches a match goes
-to a person, whatever CI says. The file also works as a CODEOWNERS starting point.
+to a person, whatever CI says. `escalate_paths` is unit-tested and not yet
+seen on a real pull request: tell the person, and put what must never merge
+alone in `protected_paths`. The file also works as a CODEOWNERS starting point.
 
 ## Rules
 

@@ -14,6 +14,7 @@ The automatic start is tested against fakes and not yet seen on a factory host. 
 
 ## Rules
 
+- `sindri` below means `~/.local/state/sindri/bin/sindri`; it is not on PATH by default.
 - A person always merges these, whatever the repository's level. Do not try to change that.
 - The tracker's bot is its own forge account. Never use a person's or a host's bot account.
 - Change only the policy repository, on a branch. Show the diff and wait for a yes before pushing.

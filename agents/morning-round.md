@@ -12,7 +12,8 @@ In a few minutes the person knows what happened overnight and what to do first.
 
 ## Rules
 
-- Read only. Do not run `sindri reconcile`, `resume` or `merge`: they write.
+- `sindri` below means `~/.local/state/sindri/bin/sindri`; it is not on PATH by default.
+- Read only. Do not run `sindri reconcile`, `resume` or `review`: they write, and `review` can merge.
 - Report every time in the person's zone.
 - Never print a token.
 

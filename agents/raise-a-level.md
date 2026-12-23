@@ -12,6 +12,7 @@ Decide with evidence whether a repository may have more autonomy. L2 adds one CI
 
 ## Rules
 
+- `sindri` below means `~/.local/state/sindri/bin/sindri`; it is not on PATH by default.
 - One repository and one level at a time.
 - Never merge the policy change and never change branch protection or bot permissions yourself.
 - L3 merges read CI and paths, not what the code does. Say this before recommending it.
@@ -33,8 +34,11 @@ A warning about an unreadable repository, or a host on an older version, is fixe
 3. Preconditions for L2 and L3, on each host:
 
 ```sh
+ssh host-a .local/state/sindri/bin/sindri autonomy check-push
 ssh host-a .local/state/sindri/bin/sindri autonomy check-push you/app
 ```
+
+Good: the first prints `push=false` (the bot cannot change the policy) and the second `push=true` (the bot can push its branches to the app).
 
 4. More for L3, each shown by a read or confirmed by the person:
 
@@ -48,7 +52,7 @@ ssh host-a .local/state/sindri/bin/sindri autonomy check-push you/app
 
 Ask whether a merge to the base deploys something through the repository's own CI. If so, L3 ships code.
 
-5. For money, sign-in, permission or data code, propose `escalate_paths` entries in the review policy so those files always go to a person:
+5. For money, sign-in, permission or data code, propose `escalate_paths` entries in the review policy so those files go to a person. Say that this rule is unit-tested and not yet seen on a real pull request; `protected_paths` is the stronger guard:
 
 ```json
 { "escalate_paths": ["app/models/payroll/.*", "app/policies/.*"] }

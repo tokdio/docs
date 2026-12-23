@@ -12,6 +12,7 @@ A run ended without finishing. Say what happened, who has to act and what the ch
 
 ## Rules
 
+- `sindri` below means `~/.local/state/sindri/bin/sindri`; it is not on PATH by default.
 - Read only. Do not resume, abort, surrender, reconcile or comment without a yes, and never post a `sindri:` comment yourself.
 - Never finish the work by hand. If the factory failed, the factory gets fixed and the signal is sent again.
 - Never print a token or a whole log; quote the lines that matter.

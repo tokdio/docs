@@ -23,7 +23,7 @@ Three files that bound the factory, merged by the person.
 1. Run `~/.local/state/sindri/bin/sindri --version` and read `... reference --json`.
 2. Clone the policy repository. If setup already opened a pull request, add to it.
 3. Explain the levels, then ask per repository:
-   L0 report only; L1 opens a pull request and runs CI fix rounds; L2 also waits
+   L0 opens a pull request and reports, with no fix rounds and no merge; L1 also runs CI fix rounds; L2 also waits
    out outages and re-runs flaky CI once; L3 also merges its own green pull
    request. A protected path goes to a person at every level. The factory never
    deploys.

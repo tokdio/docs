@@ -9,7 +9,7 @@ order: 2
 ## Goal
 
 A Linux host where an agent turn runs contained. Tell the person first: Linux is
-the least proven host. The binary is released, but treat your setup as a trial
+the least proven host. The binary is released, with one real run on Linux so far, on our test repository. Treat your setup as a trial
 and use a Mac for work you depend on.
 
 ## Rules

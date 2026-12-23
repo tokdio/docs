@@ -22,6 +22,7 @@ limits before starting:
 
 ## Rules
 
+- `sindri` below means `~/.local/state/sindri/bin/sindri`; it is not on PATH by default.
 - The person creates the App and downloads its key. Never print or paste the key.
 - Show every change and wait for a yes. Start on a sandbox repository.
 

@@ -24,11 +24,9 @@ Stated from the as-built documents. A full data-flow review has not been done.
 
 The `sindri` binary has no call home: its only network peers are the forges, the release source and the agent. ⚠️ The agent and its extensions are separate programs with their own settings. The factory sets trace attributes for an OpenTelemetry extension where a host has one, so check what yours exports.
 
-A run starts in a fresh clone with no personal credentials. By rule 5 the only
-credentials it holds are the bot's token and its SSH key. On macOS hosts the
+A run starts in a fresh clone with no personal credentials. By rule 5 it holds no personal credentials: the factory's are the bot's token and its SSH key, and the agent also has the model's. On macOS hosts the
 agent's turn runs contained by default, which limits what its process can read of
-the host's credentials and the factory's state. 🟡 Containment on Linux is built,
-with no real run yet. `sindri reach` reports, per path, what a turn can read or
+the host's credentials and the factory's state. 🟡 Containment on Linux is built, with one real run on Linux so far, on our test repository. `sindri reach` reports, per path, what a turn can read or
 write, never the content.
 
 Next: [Operate](../operate/updates-and-releases.mdx).
