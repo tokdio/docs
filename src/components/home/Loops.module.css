@@ -28,3 +28,4 @@
 .yaml { margin: 0; padding: 1.25rem 0; border-radius: 6px; background: var(--ink); color: #b9a994; font: 400 0.875rem/1.85 var(--mono); overflow-x: auto; box-shadow: none; }
 .yaml span { display: block; min-width: max-content; padding-inline: 1.25rem; transition: background-color 160ms ease-out, color 160ms ease-out; }
 .yaml .lit { background: #45321f; color: #ffe3ad; }
+.path > a { display: inline-block; padding-block: 0.6rem; }
