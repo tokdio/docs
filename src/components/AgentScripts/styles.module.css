@@ -25,7 +25,7 @@
 .agents .on { border-color: #ffbb68; color: #fff; }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; }
 .actions button, .actions a { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0.4rem 1rem; border: 1px solid #8f7f6e; border-radius: 6px; background: none; color: #f6f0e5; font: 600 0.9375rem/1.5 var(--sans); cursor: pointer; text-decoration: none; }
-.actions a { border-color: transparent; text-decoration: underline; text-underline-offset: 0.2em; }
+.actions .file { color: #f6f0e5; border-color: transparent; text-decoration: underline; text-underline-offset: 0.2em; }
 .actions button:hover { background: #30271f; }
 .actions .primary { border-color: #ffbb68; background: #ffbb68; color: #171411; }
 .actions .primary:hover { background: #ffd39b; }

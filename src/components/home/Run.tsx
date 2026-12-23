@@ -5,6 +5,11 @@ import styles from './Run.module.css';
 
 const index = (id: string) => SEGMENTS.findIndex((s) => s.id === id);
 const LAST = SEGMENTS.length - 1;
+const pct = (m: number) => `${((m / TOTAL) * 100).toFixed(2)}%`;
+// The light the hot stretches throw on what is around them.
+const GLOW = `linear-gradient(90deg, ${SEGMENTS.slice(0, LAST)
+  .map((s) => `${s.kind === 'work' ? '#ff9a3c' : 'transparent'} ${pct(s.from)} ${pct(s.to)}`)
+  .join(', ')})`;
 
 function Missing({ok}: {ok: boolean}) {
   return <td className={ok ? styles.has : styles.gap}>{ok ? 'yes' : 'missing'}</td>;
@@ -176,13 +181,25 @@ export default function Run(): ReactNode {
         <h2 id="run-title">One real run, drawn to scale</h2>
         <p>
           25 minutes on 23 December 2026, on our test repository. The metal glows where the
-          agent worked. The two pale cuts are all the time a person spent.
+          agent worked. The two pale cuts are where it waited for a person&rsquo;s answer.
         </p>
+        <div className={styles.controls}>
+          {at === LAST ? (
+            <button type="button" className={styles.primary} onClick={() => go(0, true)}>Run it again</button>
+          ) : gate ? (
+            <p>The run is waiting for you. Answer it below.</p>
+          ) : (
+            <button type="button" className={styles.primary} onClick={() => setPlaying(!playing)}>
+              {playing ? 'Pause' : at === 0 ? 'Start the run' : 'Continue'}
+            </button>
+          )}
+        </div>
       </div>
 
-      <div className={styles.barWrap}>
+      <div ref={bar} className={styles.barWrap}>
+        <div className={clsx(styles.glow, started && styles.travel)} style={{background: GLOW}} aria-hidden="true" />
         <canvas ref={canvas} className={styles.sparks} aria-hidden="true" />
-        <div ref={bar} className={styles.bar} role="img" aria-label="Timeline of 25 minutes: planning 4 minutes, a person decides, waiting 6, planning 2, a person approves, waiting 7, building 4.">
+        <div className={styles.bar} role="img" aria-label="Timeline of 25 minutes: planning 4 minutes, a person decides, waiting 6, planning 2, a person approves, waiting 7, building 4.">
           {SEGMENTS.slice(0, LAST).map((s, i) => (
             <span
               key={s.id}
@@ -300,17 +317,6 @@ export default function Run(): ReactNode {
         </div>
       </div>
 
-      <div className={styles.controls}>
-        {at === LAST ? (
-          <button type="button" className={styles.primary} onClick={() => go(0, true)}>Run it again</button>
-        ) : gate ? (
-          <p>The run is waiting for you. Pick an answer above.</p>
-        ) : (
-          <button type="button" className={styles.primary} onClick={() => setPlaying(!playing)}>
-            {playing ? 'Pause' : at === 0 ? 'Start the run' : 'Continue'}
-          </button>
-        )}
-      </div>
     </section>
   );
 }

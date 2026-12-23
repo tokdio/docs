@@ -61,7 +61,7 @@ export default function AgentScripts(): ReactNode {
           <div className={styles.actions}>
             <button type="button" className={styles.primary} onClick={() => copy('command', command)}>{copyLabel(copied, 'command', 'Copy command')}</button>
             <button type="button" onClick={() => copy('script', at.body)}>{copyLabel(copied, 'script', 'Copy whole script')}</button>
-            <a href={`/agents/${at.slug}.md`} target="_blank" rel="noopener">Open as a file</a>
+            <a className={styles.file} href={`/agents/${at.slug}.md`} target="_blank" rel="noopener">Open as a file</a>
           </div>
           <span className="sr-only" role="status">{copied && !copied.startsWith('failed') ? 'Copied' : ''}</span>
         </div>

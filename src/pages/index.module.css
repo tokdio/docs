@@ -11,10 +11,11 @@
 .dark > section, .light > section { padding-block: clamp(4rem, 8vw, 7rem); }
 .light a:not([class]) { color: var(--rust); text-decoration: underline; text-underline-offset: 0.2em; }
 
-.hero { display: grid; gap: 2rem 4rem; align-items: end; padding-top: clamp(3rem, 7vw, 6rem); }
-.hero h1 { margin: 0; font-size: clamp(3rem, 8.2vw, 7rem); line-height: 0.94; letter-spacing: -0.025em; }
+.hero { display: grid; gap: clamp(1.75rem, 3vw, 2.75rem); padding-top: clamp(2.5rem, 4vw, 3.75rem); }
+.hero h1 { margin: 0; font-size: clamp(3rem, 9.4vw, 8.6rem); line-height: 0.9; letter-spacing: -0.025em; }
+.hero h1 span { display: block; }
 .hero > div > p { max-width: 46ch; margin: 0 0 1.5rem; color: #dccfbe; font-size: clamp(1.1rem, 1.5vw, 1.25rem); }
-@media (min-width: 62rem) { .hero { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); } }
+@media (min-width: 62rem) { .hero > div { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 4rem; align-items: center; } .hero > div > p { margin: 0; } }
 .ask { padding: 1.25rem; border-radius: 8px; background: #2a231c; }
 .ask p { margin: 0 0 0.5rem; }
 .ask code { display: block; padding: 0; border: 0; background: none; color: #ffd9a3; font: 400 0.9375rem/1.6 var(--mono); overflow-wrap: anywhere; }

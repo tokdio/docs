@@ -26,7 +26,7 @@ export default function Home(): ReactNode {
         <div className={styles.dark}>
           <div className={styles.wrap}>
             <header className={styles.hero}>
-              <h1>Assign the issue. Get back a pull request.</h1>
+              <h1><span>Assign the issue.</span> <span>Get back a pull request.</span></h1>
               <div>
                 <p>
                   sindri is a software factory that runs on your own machines. It plans the

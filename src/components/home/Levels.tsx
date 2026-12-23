@@ -3,8 +3,8 @@ import clsx from 'clsx';
 import styles from './Levels.module.css';
 
 const LEVELS = [
-  {id: 'L0', name: 'Watch', line: 'It runs, reports what it finds, and fixes nothing further when CI goes red.'},
-  {id: 'L1', name: 'Prepare', line: 'It opens a pull request and gets two tries at repairing a red CI. You merge.'},
+  {id: 'L0', name: 'Report', line: 'It opens a pull request and reports. It repairs nothing when CI goes red. You merge.'},
+  {id: 'L1', name: 'Repair', line: 'It also gets two tries at repairing a red CI. You merge.'},
   {id: 'L2', name: 'Persevere', line: 'It also waits out a model or forge outage and picks the work up again. You merge.'},
   {id: 'L3', name: 'Merge', line: 'It also merges its own pull request, once your required checks pass on that exact commit.'},
 ];
