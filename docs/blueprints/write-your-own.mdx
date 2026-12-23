@@ -1,8 +1,336 @@
 ---
 id: write-your-own
 title: "Write your own loop"
+description: A complete blueprint you can copy, a fourth loop added to it, and how to check both.
 feature: blueprint profile
 status_source: docs/factory/blueprints.md
 ---
 
-Stub.
+import Status from '@site/src/components/Status';
+
+**At the end you will have a checked blueprint with four loops, one of them your own.**
+
+Your work has kinds that ours does not. Dependency upgrades are a good example:
+the tests pass, and the bundle is twice the size. A loop that measures first and
+asks you before building handles that.
+
+## The layout
+
+```text
+inbox.toml                      who may ask, and which sources file issues
+factory/
+  factory.yaml                  the loops and their stages
+  stages/<name>.md              what the agent is told at a stage
+  workers/<name>/worker.md      who does a stage
+  automations/<name>/automation.md   which issues take a loop on their own
+```
+
+This lives in your policy repository. Any other file or key is refused, by file
+and path. A file holds at most 64 KiB, and the tree at most 512 KiB and 100 files.
+
+## The tree
+
+It has the three loops from the previous pages and a fourth, `measured-upgrade`.
+Replace `you/app`, `alex` and `provider/model`. Keep only the `inbox.toml` lines
+you need. A real one has more.
+
+`factory/factory.yaml`:
+
+```yaml
+schemaVersion: "0.2.0"
+name: acme
+repositories:
+  - { owner: you, name: app }
+workerDefaults:
+  model: provider/model
+x-sindri:
+  profile: "0.1"
+  default: direct-fix
+blueprint:
+  worker: durin
+  start:
+    to:
+      - stage: build
+        when: A small, clear fix.
+        x-sindri: { loop: direct-fix }
+      - stage: hotfix
+        when: A person marked the bug urgent.
+        x-sindri: { loop: urgent-bug }
+      - stage: plan
+        when: The cause or the fix needs research first.
+        x-sindri: { loop: researched-fix }
+      - stage: measure
+        when: A dependency upgrade whose effect the tests do not show.
+        x-sindri: { loop: measured-upgrade }
+  stages:
+    build:
+      displayName: Build
+      worker: dwarf
+      prompt: { file: stages/build.md }
+      outputs: A pull request, or a measured no-change report.
+      x-sindri: { kind: build }
+      to: end
+    hotfix:
+      displayName: Urgent fix
+      worker: dwarf
+      prompt: { file: stages/hotfix.md }
+      outputs: A pull request with the smallest fix.
+      x-sindri: { kind: build }
+      to: end
+    plan:
+      displayName: Research and plan
+      worker: dwarf
+      prompt: { file: stages/plan.md }
+      outputs: A plan at one commit, with evidence for the cause.
+      gates:
+        plan-approval:
+          prompt: Approve this exact plan, say what to change, or stop.
+          outputs: "'approved', 'revise' with what to change, or 'stop'"
+      x-sindri: { kind: plan }
+      to:
+        - stage: build
+          when: plan-approval is approved.
+          x-sindri: { gate: plan-approval, answer: approved }
+        - stage: plan
+          when: plan-approval is revise.
+          x-sindri: { gate: plan-approval, answer: revise }
+        - stage: end
+          when: plan-approval is stop.
+          x-sindri: { gate: plan-approval, answer: stop }
+        - stage: end
+          when: The research shows that nothing should change.
+          x-sindri: { result: no-change }
+    measure:
+      displayName: Measure the upgrade
+      worker: dwarf
+      prompt: { file: stages/measure.md }
+      outputs: A plan with numbers from before and after the upgrade.
+      gates:
+        upgrade-approval:
+          prompt: Approve this upgrade on these numbers, say what to change, or stop.
+          outputs: "'approved', 'revise' with what to change, or 'stop'"
+      x-sindri: { kind: plan }
+      to:
+        - stage: upgrade
+          when: upgrade-approval is approved.
+          x-sindri: { gate: upgrade-approval, answer: approved }
+        - stage: measure
+          when: upgrade-approval is revise.
+          x-sindri: { gate: upgrade-approval, answer: revise }
+        - stage: end
+          when: upgrade-approval is stop.
+          x-sindri: { gate: upgrade-approval, answer: stop }
+        - stage: end
+          when: The measurements show no reason to upgrade.
+          x-sindri: { result: no-change }
+    upgrade:
+      displayName: Upgrade
+      worker: dwarf
+      prompt: { file: stages/upgrade.md }
+      outputs: A pull request with the upgrade and the measurements repeated.
+      x-sindri: { kind: build }
+      to: end
+```
+
+<Status level="unbuilt">
+The models named in a tree are not used yet. The run takes its model from your policy and the issue.
+</Status>
+
+### Stage prompts
+
+`factory/stages/build.md`:
+
+```markdown
+Make the smallest change that fixes the cause, with a test that fails without
+it. Follow the approved plan when there is one.
+```
+
+`factory/stages/hotfix.md`:
+
+```markdown
+Read the code and the last deploy. Make the smallest fix that stops the
+failure, with a test, and say what is left for later.
+```
+
+`factory/stages/plan.md`:
+
+```markdown
+Reproduce the problem, or say why you could not. Give the cause with evidence,
+what will change and what will not, the risks, how it will be checked and what
+you read. Change no code.
+```
+
+`factory/stages/measure.md`:
+
+```markdown
+Measure what the tests do not show: build time, bundle or image size, memory,
+start-up time. Measure on the current version, then on the new one in a scratch
+copy. Put the numbers under "How it will be checked". Change no tracked file.
+```
+
+`factory/stages/upgrade.md`:
+
+```markdown
+Make the upgrade the approved plan describes and nothing else. Repeat the
+plan's measurements and put old and new numbers in the pull request.
+```
+
+### Workers
+
+One worker has `workerRole: foreman`. It is named by `blueprint.worker`, staffs
+no stage and is never run as a model.
+
+`factory/workers/durin/worker.md`:
+
+```markdown
+---
+workerRole: foreman
+---
+The format asks for one foreman. It is never run as a model: sindri's code
+chooses each next stage.
+```
+
+`factory/workers/dwarf/worker.md`:
+
+```markdown
+---
+workerRole: implement
+---
+Do the stage you are given, and nothing beyond it.
+```
+
+## The fourth loop
+
+`measured-upgrade` is four additions:
+
+1. A start edge: `x-sindri: { loop: measured-upgrade }` leading to `measure`.
+2. A plan stage, `measure`, with a gate whose answers are `approved`, `revise` and `stop`.
+3. A build stage, `upgrade`, reached only by `approved`.
+4. The two prompt files.
+
+A plan stage delivers the same seven headings as any
+[plan](researched-fix.mdx), so your prompt says where your numbers go. Spell the
+approval answer `approved`: the check accepts another word, and the loop is then
+refused when an issue chooses it.
+
+When a run stops with `Needs a plan:`, it goes to the first planning loop listed
+under `start`. Here that is `researched-fix`.
+
+<Status level="unbuilt">
+The three loops above have run on factory hosts. `measured-upgrade` has passed the check only; it has not run.
+</Status>
+
+## Automations
+
+An automation gives a loop to issues by their author and labels, so nobody has to
+label them. Its `author` must be a `[source.<login>]` in `inbox.toml`. Its
+`stage` must be the first stage of its loop. A source can file issues and cannot
+give orders.
+
+`factory/automations/production-errors/automation.md`:
+
+```markdown
+---
+displayName: Production errors
+stage: build
+triggers:
+  - provider: glitchtip
+    event: issue_created
+    filter:
+      repos: [you/app]
+x-sindri: { loop: direct-fix, author: glitchtip }
+---
+Fix the cause of the error the issue reports.
+```
+
+`factory/automations/dependency-upgrades/automation.md`:
+
+```markdown
+---
+displayName: Dependency upgrades
+stage: measure
+triggers:
+  - provider: scanner
+    event: issue_created
+    filter:
+      repos: [you/app]
+      labels: { in: [dependencies] }
+x-sindri: { loop: measured-upgrade, author: scanner }
+---
+Measure the upgrade the issue asks for.
+```
+
+`inbox.toml`:
+
+```toml
+[user.alex]
+repos = ["you/app"]
+
+[source.glitchtip]
+repos = ["you/app"]
+
+[source.scanner]
+repos = ["you/app"]
+```
+
+The trigger's `provider` and `event` must be filled in, but sindri does not
+compare them. The author, the repositories and the labels are what match.
+Schedules are not supported.
+
+<Status level="partial">
+Automations are tested in unit and scenario tests. We have not yet seen one choose a loop on a factory host.
+</Status>
+
+## Check it
+
+Run these from the directory that holds `factory/` and `inbox.toml`:
+
+```bash
+sindri blueprint check --dir factory
+sindri blueprint show --dir factory
+```
+
+For the tree above, `check` prints:
+
+```text
+blueprint: valid (factory): loops direct-fix, urgent-bug, researched-fix, measured-upgrade
+```
+
+`show` lists each loop's first stage, every edge and gate, and the automations.
+With no `inbox.toml` beside the directory, both say that no author was checked.
+Without `--dir`, they read your policy repository. Exit status is 0 for a valid,
+absent or switched-off tree, 1 for an invalid one, and 64 for wrong usage.
+
+## The rules the check enforces
+
+- One foreman, which is `blueprint.worker`.
+- Every stage, worker and gate named exists.
+- Every conditional edge has one `x-sindri` condition. `when` is shown to people and never evaluated.
+- No two edges of a stage can both match.
+- `end` is reachable from every stage, and every loop reaches a `build` stage.
+- A way back to an earlier stage passes a gate.
+- An automation enters its loop's first stage, and its repositories are listed in `factory.yaml`.
+
+## Common refusals
+
+| Message | Cure |
+|---|---|
+| `x-sindri.default: there is no loop` `quick` | Name a loop that a start edge declares |
+| `blueprint.stages.build.extends is not part of the sindri profile` | Remove the key. Extends, imports and hooks are not supported |
+| `schemaVersion is "0.1", and sindri reads only "0.2.0"` | Set `schemaVersion: "0.2.0"` |
+| `notes.md: is not part of the sindri profile` | Remove the file from `factory/` |
+| `x-sindri.author: inbox.toml has no [source.scanner]` | Add the source to `inbox.toml`, or fix the author |
+| `stage is` `upgrade`, `and the loop` `measured-upgrade` `starts at` `measure` | Point the automation at the first stage |
+| `-> hotfix has no x-sindri` | Add the condition to the edge |
+| `the stage has no gate` `nope` | Use a gate that the stage declares |
+| `the loop` `urgent-bug` `reaches no` `build` `stage` | Set a stage's `kind: build` |
+| `displayName is not part of the sindri profile` | Remove it from the worker file |
+| `filter.repos: you/app is not in factory.yaml's repositories` | List the repository in `factory.yaml` |
+
+Passing the check does not mean every loop can run. Today a loop is one build
+stage with no gate, or one plan stage with one gate leading to one build stage.
+Any other shape is refused when an issue chooses it.
+
+The full list of keys is in the [reference](../reference/index.mdx).
+
+Next: [The loop catalogue](catalogue.mdx)

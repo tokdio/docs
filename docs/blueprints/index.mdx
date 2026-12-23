@@ -1,8 +1,96 @@
 ---
 id: index
-title: "Blueprints"
+title: "Blueprints: a path for each kind of work"
+description: Name the path each kind of work takes, in files you own. sindri's code follows them.
 feature: blueprints
 status_source: docs/factory/blueprints.md
 ---
 
-Stub.
+import Status from '@site/src/components/Status';
+
+**At the end you will know which loop a task takes, what it can never skip, and how to turn blueprints on.**
+
+A typo, a production failure and a gap nobody has measured are different jobs.
+One path for all of them makes the small fix slow and the unclear one a guess.
+
+A **blueprint** is a set of named paths, called **loops**. A loop says what
+starts it, what the agent is asked to do at each stage, and whether a person
+approves a plan first. You write it in files you own. sindri's code reads them
+and chooses each next stage. The model never does.
+
+That matters for trust. A sentence in a diagram can be argued with. A condition
+in code cannot.
+
+## Three loops
+
+| Loop | Starts from | What it does | Who approves | Use it for |
+|---|---|---|---|---|
+| [Direct fix](direct-fix.mdx) | The default, a `loop:direct-fix` label, or an automation | Fix, test, pull request | No plan. Your level decides who merges | A clear, bounded change |
+| [Urgent bug](urgent-bug.mdx) | An `urgent` or `loop:urgent-bug` label | The smallest fix, with alerts to people | No plan. Your level decides who merges | Something is broken now |
+| [Researched fix](researched-fix.mdx) | A `loop:researched-fix` label | Research, post a plan, wait, build that plan | A listed person approves the plan | The cause or the fix is unclear |
+
+<Status level="proven">
+All three loops ran end to end on factory hosts on 23 December 2026, on our test repository.
+</Status>
+
+## How a loop is chosen
+
+sindri picks a loop once, when the signal starts. The first match wins.
+
+1. A `loop:<name>` label added by a person your `inbox.toml` lists for the repository.
+2. An `urgent` label added by such a person, when your blueprint has `urgent-bug`.
+3. An enabled automation whose author wrote the issue and whose filter matches.
+4. The blueprint's default loop.
+
+Labels added by a bot or by someone not listed choose nothing. Add the label
+before you assign the issue.
+
+These are refused, with a comment on the issue: two `loop:` labels, a label that
+names no loop, a `loop:` label on a repository your blueprint does not list, and
+an issue that cannot be read while the blueprint is valid.
+
+The record says which loop was taken and why. A later resume or instruction
+round uses the same loop at the same commit, even if you have edited the files.
+
+No loop applies to a repository the blueprint does not list, an issue written by
+a factory bot, a signal that did not come from an issue, or a repository on a
+forge other than your home Forgejo.
+
+## What no blueprint can weaken
+
+- CI is the only judge.
+- Protected paths always go to a person.
+- The [autonomy level](../concepts/autonomy-levels.mdx) and its caps still apply.
+- The agent still runs contained, and every signal still gets its [record](../concepts/record-and-judge.mdx).
+- A stage prompt is added under the factory's rules, with a line that says they win.
+- An agent can ask for a more careful loop. It cannot ask for a less careful one.
+
+## Turn it on
+
+Put a `factory/` directory in your policy repository, next to `inbox.toml`.
+[Write your own loop](write-your-own.mdx) has a complete one you can copy.
+
+```bash
+sindri blueprint check   # is the tree in the policy repository valid?
+sindri blueprint show    # loops, stages, gates, automations
+```
+
+The bots must not be able to push to the policy repository. If one can, sindri
+reads the blueprint as off, because an agent could then rewrite its own path.
+With no `factory/`, everything runs as before. `sindri doctor` has one
+`blueprint` line.
+
+If the tree is invalid, issues run without it and the fault is said on the
+issue. An issue that asked for a loop by label is refused.
+
+The files use the [Open Factory Spec](https://github.com/warpdotdev/open-factory-spec)
+v0.2.0 file format, in the "sindri profile". No conformance is claimed.
+
+<Status level="partial">
+Two loop shapes run today: one build stage, or a plan stage with one approval
+gate that leads to one build stage. Any other shape is refused when it is chosen.
+</Status>
+
+More loops are planned: see the [catalogue](catalogue.mdx).
+
+Next: [Direct fix](direct-fix.mdx)

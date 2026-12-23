@@ -1,8 +1,101 @@
 ---
 id: urgent-bug
 title: "Urgent bug"
+description: Ahead of the queue, smallest fix, and people told at once.
 feature: urgent-bug loop
 status_source: docs/factory/blueprints.md
 ---
 
-Stub.
+import Status from '@site/src/components/Status';
+
+**At the end you will be able to mark a bug urgent and be told when it starts and when it needs you.**
+
+When production is broken, you do not want your issue behind a tidy-up, and you
+do not want to keep refreshing a page. This loop goes first and tells you.
+
+## When to use it
+
+Something is failing now and the smallest fix that stops it is the right one.
+The longer cleanup can be its own issue later.
+
+## How to trigger it
+
+A person listed in `inbox.toml` for the repository adds one of these labels,
+then assigns the issue to a host's bot:
+
+- `urgent`
+- `loop:urgent-bug`
+
+`urgent` also puts the issue ahead of others waiting for a host. It does not stop
+a run that is already going. A label added by a bot or an unlisted person counts
+for nothing.
+
+## What happens
+
+1. The run starts, and the owner of the run is alerted.
+2. The agent reads the code and the last deploy, makes the smallest fix with a test, and says what is left for later.
+3. CI judges the pull request.
+4. When a green pull request is waiting for a person, you are alerted again.
+5. If the run stops for any reason other than a person's own action, you are alerted.
+
+The person whose label chose the loop is named in the same alerts, when that is
+not the run's owner.
+
+<Status level="proven">
+This loop ran end to end on factory hosts on 23 December 2026, on our test repository.
+</Status>
+
+<Status level="partial">
+Naming the labeller is tested for the start, the hand-off and a no-change stop,
+not after a resume or in an instruction round. Late alerts from the cleanup step
+name only the owner.
+</Status>
+
+## What you see and type
+
+You see the start alert, then either a pull request to review or a reason it
+stopped. There is nothing to approve first. To change the result, comment an
+[instruction](../use/instruct.mdx) on the pull request.
+
+## Urgent does not mean unchecked
+
+CI, protected paths, your level, the caps and containment are the same as for any
+run. If your level lets the factory merge, it can merge an urgent fix too. If it
+does not, the pull request waits for you.
+
+The factory does not deploy.
+
+## The loop
+
+```yaml
+      - stage: hotfix
+        when: A person marked the bug urgent.
+        x-sindri: { loop: urgent-bug }
+```
+
+```yaml
+    hotfix:
+      displayName: Urgent fix
+      worker: dwarf
+      prompt: { file: stages/hotfix.md }
+      outputs: A pull request with the smallest fix.
+      x-sindri: { kind: build }
+      to: end
+```
+
+`stages/hotfix.md`:
+
+```markdown
+Read the code and the last deploy. Make the smallest fix that stops the
+failure, with a test, and say what is left for later.
+```
+
+The complete tree is in [Write your own loop](write-your-own.mdx).
+
+## Limits
+
+- The loop must be named `urgent-bug` for the `urgent` label to choose it.
+- Only a person marks work urgent. There is no severity rule yet.
+- The example fix is small on purpose. If it needs a plan, the run may stop with `Needs a plan:`.
+
+Next: [Researched fix](researched-fix.mdx)
