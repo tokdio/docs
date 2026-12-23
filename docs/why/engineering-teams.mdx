@@ -1,8 +1,73 @@
 ---
 id: engineering-teams
 title: "For engineering teams"
+description: "The objections an engineer should raise, answered with mechanisms and their limits."
 feature: overview
 status_source: README.md
 ---
 
-Stub.
+import Status from '@site/src/components/Status';
+
+**At the end you will know what protects your repository, and where that protection stops.**
+
+## Can it merge something bad?
+
+It merges only its own pull request, only in a repository you set to L3, and only after every check passed on the exact head commit. The base branch must be protected with a required status check. Protected paths go to a person at every level. See [Autonomy levels](../concepts/autonomy-levels.mdx).
+
+A change your tests do not catch can still merge at L3. Start at L1 and earn your own confidence in the tests.
+
+<Status level="caution">
+A bot with write access can post a success status that the merge gates count. The extra L3 checks (your escalation paths, claimed changes in results, migrations with no human commit) have unit tests and have not been seen on a real pull request.
+</Status>
+
+## Can it weaken tests or CI?
+
+When it fixes a red CI, a fix that deletes a test file, adds a skip or focus marker, or edits a CI workflow the pull request did not already change is thrown away, and the pull request goes to you.
+
+That guard covers fix rounds. The first round of work is an ordinary pull request and can change tests. List your CI, build and test configuration as [protected paths](../setup/people-and-levels.mdx), and review test changes as you would a colleague's.
+
+## What credentials does the agent see?
+
+The factory acts as a bot with access to the repositories you give it, and read only access to your policy repository. On macOS the agent's turn runs contained: in our checks it could not read the bot's token. It can read the model's credential, because it has to call the model.
+
+<Status level="partial">
+Containment limits files and leaves the network open. A turn that has Docker can reach the work of other runs on the same host, so give factory hosts nothing you could not lose.
+</Status>
+
+## Where does our code go?
+
+The code the agent reads goes to the model provider you configured. Branches, pull requests and records go to your forge. The `sindri` binary does not call home. The agent and its extensions are separate programs with their own settings, so check those. See [What leaves your machines](../concepts/what-leaves-your-machines.mdx).
+
+## What if it loops or fails?
+
+Red CI gets at most two fix rounds. A signal is resumed at most twice after a model or forge outage. Plan revisions are capped at three. A run has no time cap: you stop it with `sindri surrender`, which keeps the work, or `sindri abort`, which discards it. See [Stop or take over](../use/stop-or-take-over.mdx).
+
+A failure is loud. The run stops with its reason on the record.
+
+## What does it leave behind?
+
+A branch, a pull request, a record issue and cached container images. Every run starts from a fresh clone.
+
+## Are we locked to a model?
+
+The model is a setting, per repository, in your policy file, with an optional fallback. The agent that drives it today is Pi.
+
+## What does it demand of our repository?
+
+- CI that passes on the base branch and runs on pull requests. A repository whose CI runs on push only never reaches approval.
+- For L3, branch protection with a required check, and a bot that is an administrator so it can read that rule. An administrator may be able to merge past protection, so grant it only there.
+- A dev container is optional.
+
+## How do we leave?
+
+Your code is ordinary commits on your forge, and your records are ordinary issues. Remove the schedule (`sindri tick remove`), revoke the bot's token and SSH key, and delete `~/.config/sindri` and `~/.local/state/sindri` on each host.
+
+<Status level="partial">
+`sindri tick remove` has unit tests and no proof on a host. It removes only what `sindri tick install` wrote, so remove any schedule you added by hand yourself.
+</Status>
+
+## Limits to know first
+
+Forgejo is proven. GitHub is partly proven, at L2 at most, beside a home Forgejo. GitLab is unit-tested only. macOS is the proven host platform; Linux is early.
+
+Next: [Results](results.mdx).

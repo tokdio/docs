@@ -1,8 +1,53 @@
 ---
 id: questions-to-ask
 title: "Questions to ask any software factory"
+description: "Ten questions to put to any software factory or agent platform before you trust it, with sindri's answers."
 feature: overview
 status_source: README.md
 ---
 
-Stub.
+**At the end you will have ten questions to put to any tool, and sindri's answer to each.**
+
+## 1. Who decides that the work is done?
+
+An agent's own report is the easiest thing to produce. **sindri:** your repository's CI, on the pull request. [The rules](../concepts/rules.mdx).
+
+## 2. Can it give itself more permission?
+
+A limit the tool can edit is a suggestion. **sindri:** levels live in a policy repository the bots cannot push to. If they could, every repository drops to L0. [Autonomy levels](../concepts/autonomy-levels.mdx).
+
+## 3. What can it merge without a person?
+
+**sindri:** only its own pull request, at L3, with checks passed on that exact commit, and never on a protected path. It runs no deploys. [Gates](../concepts/autonomy-levels.mdx).
+
+## 4. Can it weaken the checks to pass them?
+
+**sindri:** a CI fix that deletes a test file, adds a skip, or newly edits a workflow is not pushed. The first round of work can change tests, so protect what matters. [Details](engineering-teams.mdx).
+
+## 5. What can the agent read on the machine?
+
+**sindri:** on macOS its turn is contained away from the host's credentials. It keeps network access and the model's credential. [Security model](../operate/security-model.mdx).
+
+## 6. Where does our code go?
+
+**sindri:** to the model provider you configured and to your forge. Ask about every add-on the agent loads. [What leaves your machines](../concepts/what-leaves-your-machines.mdx).
+
+## 7. What happens when it fails?
+
+Silent retries and hand-finished runs hide the real rate. **sindri:** the run stops with its reason. Nobody finishes it by hand, except taking over a surrendered run, which counts as needing a person. [A hand-off](../use/hand-off.mdx).
+
+## 8. Can we see afterwards what happened and why?
+
+**sindri:** one record issue per signal, with a comment per step, on your forge. [Read a record](../use/read-a-record.mdx).
+
+## 9. Do the numbers count failures?
+
+Ask how many attempts there were, and what counts as a person's help. **sindri:** the scoreboard, once the judge is on, records every attempt. [What needs a human](../concepts/needs-a-human.mdx).
+
+## 10. What do we keep if we stop?
+
+**sindri:** ordinary commits, pull requests and issues on your forge. The model is a setting you can change. [Leaving](engineering-teams.mdx).
+
+Ask for a recorded run as well as a demonstration. [Ours](results.mdx) includes one that failed.
+
+Next: [Quickstart](../quickstart.mdx).
