@@ -1,0 +1,80 @@
+---
+id: who-it-fits
+title: "Who sindri fits"
+description: "For companies and solo developers who already get good work out of coding agents and want it to run without them."
+feature: overview
+status_source: README.md, docs/factory/forge.md, docs/factory/autonomy-levels.md
+---
+
+import Status from '@site/src/components/Status';
+
+**At the end you will know whether sindri is your next step, and what to read first if it is not yet.**
+
+sindri is for people who are building their AI shed. David Heinemeier Hansson [describes it](https://x.com/dhh/status/2106755814421565495) as an always-on machine on your own network, where most of your agents run. [Building My AI Shed](https://www.sharmaprakash.com.np/homelab/my-homelab-10g-minisforum-upgrade/) shows ours.
+
+The shed gives your agents a place to run. sindri gives them a way to finish: an issue goes in, a pull request that passed your CI comes out.
+
+## You have outgrown the chair
+
+You already get good work from a coding agent. What limits you now is that you have to be there. You start the session, notice when it stalls, paste back the CI failure and ask again.
+
+Most of these should sound like you:
+
+| You have already | If not yet, read |
+|---|---|
+| Used a coding agent daily, until your own attention was the limit | [The Agentic Developer's Field Guide](https://www.sharmaprakash.com.np/ai/agentic-developer-field-guide/) |
+| Written repository documents that agents follow | [Writing CLAUDE.md That Agents Actually Follow](https://www.sharmaprakash.com.np/ai/writing-claude-md-agents-follow/) |
+| Made your own skills | [Skills: The User-Facing Workflow Layer](https://www.sharmaprakash.com.np/ai/skills-the-user-facing-workflow-layer/) |
+| Made hooks that enforce your rules | [Hooks That Pay for Themselves](https://www.sharmaprakash.com.np/ai/hooks-that-pay-for-themselves/) |
+| Planned work in detail before any code, with OpenSpec or OpenGSD | [OpenSpec: Write the Contract Before the Code](https://www.sharmaprakash.com.np/ai/openspec-contract-before-code/), [OpenGSD Getting Started](https://www.sharmaprakash.com.np/ai/opengsd-getting-started/) |
+| Had long sessions finish on their own, such as with `/goal` in Claude Code | [Keep Claude working toward a goal](https://code.claude.com/docs/en/goal) |
+
+Most of that work carries over. A run starts from a fresh clone, so the agent reads the `AGENTS.md` you committed, and it is given the skills in `.agents/skills`. Hooks belong to the tool you wrote them for, so move the rules that matter into CI, where they bind every agent.
+
+The last step is the one sindri takes over. [Discipline Is What Makes a Software Factory Finish](https://www.sharmaprakash.com.np/ai/how-i-ended-up-with-a-software-factory/) tells how we got there from the same place.
+
+## For a company, or for you alone
+
+| | A company | A solo developer |
+|---|---|---|
+| Who gives work | The people you list | You |
+| How far to let it go | [L0 to L3](../concepts/autonomy-levels.mdx), per repository | Up to L2 |
+| Who reviews | A teammate, or your CI alone where you allow L3 | You, every pull request |
+| Who merges | A person, or sindri at L3 | You |
+| Machines | One host, or several | One is enough |
+
+**If you work alone, stop at L2.** sindri still builds the change, repairs a red CI and resumes after an outage. You read each pull request and merge it. At L3 it could merge with nobody having read it, and you have no teammate to notice. Set it with `ceiling = "L2"` in your policy; see [People and levels](../setup/people-and-levels.mdx).
+
+## It works with what you run
+
+| You use | What works today |
+|---|---|
+| Forgejo | Everything, at every level. It is also where sindri keeps its records and policy, so every setup has one |
+| GitHub | sindri opens pull requests on your GitHub repositories, up to L2, beside that Forgejo |
+| GitLab | You can connect it, and setup and `doctor` check it. Runs on GitLab repositories are not switched on yet |
+| Hermes | Ask for work and answer questions from chat. Hermes writes to Forgejo as you, and sindri acts on that. We work this way; the connection is yours to set up |
+
+See [Git providers](../setup/git-providers.mdx) for each one in detail.
+
+## What you need on the day
+
+- Automated tests in CI that pass on your base branch. CI is the only judge.
+- A machine that stays on. Macs are the proven hosts. Linux is early, with one real run so far.
+- A Forgejo server. A small one is enough.
+- An account for the model your agent uses.
+
+Not sure about the first one? [Check a repository is ready](../agents/index.mdx) runs in the coding agent you have now, without sindri.
+
+## Wait for now if
+
+- your tests do not pass today, or you have none;
+- your agents still need you every few minutes. Start with the reading above, and come back;
+- you want a hosted service. sindri runs on your machines.
+
+<Status level="partial">
+Nobody outside our team has set sindri up yet. Access opens through the [waiting list](https://tokdio.com/sindri/) and comes with the release binary.
+</Status>
+
+The licence is [PolyForm Shield 1.0.0](https://polyformproject.org/licenses/shield/1.0.0/). Use it and change it, for yourself or in your company. You may not use it to offer a product that competes with it, or with a product we offer using it.
+
+Next: [Quickstart](../quickstart.mdx).

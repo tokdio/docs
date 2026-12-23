@@ -104,7 +104,7 @@ export default function Home(): ReactNode {
 
         <div className={styles.heat}>
           <section className={styles.wrap} aria-labelledby="next">
-            <h2 id="next">Bring the question your team will ask first</h2>
+            <h2 id="next">Start with the question you would ask first</h2>
             <div className={styles.readers}>
               <div>
                 <h3>You own the product</h3>
@@ -122,9 +122,19 @@ export default function Home(): ReactNode {
                   <li><Link to="/sindri/quickstart">How do I run it on one machine?</Link></li>
                 </ul>
               </div>
+              <div>
+                <h3>You work alone</h3>
+                <ul>
+                  <li><Link to="/sindri/why/who-it-fits">Am I ready for a factory?</Link></li>
+                  <li><Link to="/sindri/why/who-it-fits#for-a-company-or-for-you-alone">How far should I let it go?</Link></li>
+                  <li><Link to="/sindri/agents">Can my own agent set it up?</Link></li>
+                </ul>
+              </div>
               <p>
-                sindri is shared through early access, and a place comes with the release binary.
-                Tell us the job nobody on your team has had time for.
+                <span>
+                  sindri is shared through early access, and a place comes with the release binary.
+                  Tell us the job nobody has had time for.
+                </span>
                 <Link className={styles.cta} href={ACCESS}>Get early access</Link>
               </p>
             </div>

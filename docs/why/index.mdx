@@ -32,20 +32,28 @@ You assign an issue to a bot. sindri works on your machines and brings back a pu
 
 **5. It runs where you choose.** Your machines, your forge, your model provider. Each run starts from a fresh clone, and the factory never runs a deploy. See [what leaves your machines](../concepts/what-leaves-your-machines.mdx).
 
-## Who it fits today
+## Who it fits
 
-It fits a team that has automated tests in CI, a Forgejo server or a willingness to run one, a Mac that can stay on, and someone who likes running their own tools. The licence is PolyForm Shield 1.0.0: run it and change it; do not sell it or a service built on it.
+sindri is for people building their [AI shed](https://www.sharmaprakash.com.np/homelab/my-homelab-10g-minisforum-upgrade/): machines that stay on, where their agents work. It fits a company, and it fits one developer working alone.
+
+You are ready when you have outgrown sitting beside a coding agent. You have written skills, hooks and repository documents for it. You plan in detail with a tool such as OpenSpec or OpenGSD. You have seen long sessions finish on their own, such as with [`/goal` in Claude Code](https://code.claude.com/docs/en/goal).
+
+- **A company** chooses a level for each repository, up to letting sindri merge its own work at L3.
+- **A solo developer** stops at L2: sindri builds and repairs, and you review and merge every pull request.
+
+It opens pull requests on Forgejo and GitHub, and you can ask for work from chat through Hermes. [Who sindri fits](who-it-fits.mdx) has the full list, with something to read for each step you have not reached.
 
 ## Who should wait
 
 <Status level="partial">
-Nobody outside our team has set it up yet. Forgejo is proven. GitHub is partly proven, goes to L2 at most and needs a home Forgejo beside it. GitLab has an adapter that no run uses yet.
+Nobody outside our team has set it up yet. Forgejo is proven, and every setup has one. GitHub is partly proven and goes to L2 at most. GitLab can be connected, but no run uses it yet.
 </Status>
 
 Wait if your checks do not pass today, if you need a hosted service, or if you need Linux hosts you can rely on. The Linux binary is released, with one real run on Linux so far, on our test repository. Access is not public. It opens through the [waiting list](https://tokdio.com/sindri/) and comes with the release binary.
 
 ## Where to go
 
+- You want to know if it is for you: [Who sindri fits](who-it-fits.mdx).
 - You own a product: [For product owners](product-owners.mdx).
 - You must trust it: [For engineering teams](engineering-teams.mdx).
 - You want numbers: [Results](results.mdx).

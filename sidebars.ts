@@ -8,6 +8,7 @@ const sidebars: SidebarsConfig = {
       label: 'Why sindri',
       link: {type: 'doc', id: 'why/index'},
       items: [
+        'why/who-it-fits',
         'why/product-owners',
         'why/engineering-teams',
         'why/results',

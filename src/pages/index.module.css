@@ -46,6 +46,6 @@
 .readers ul { margin: 0; padding: 0; list-style: none; }
 .readers li a { display: block; padding: 0.7rem 0; border-top: 1px solid #a8702f; color: var(--ink); text-decoration: none; }
 .readers li a:hover { text-decoration: underline; text-underline-offset: 0.2em; }
-.readers p { margin: 0; }
-.cta { display: flex; width: fit-content; margin-top: 1.25rem; background: var(--ink); color: var(--paper); }
+.readers p { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.25rem 2rem; margin: 0; }
+.cta { display: flex; width: fit-content; background: var(--ink); color: var(--paper); }
 .cta:hover { background: #3a2d22; color: var(--paper); text-decoration: none; }
