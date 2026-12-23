@@ -10,8 +10,8 @@ import Status, {Badge} from '@site/src/components/Status';
 **At the end you will know whether your provider is supported and how to register it.**
 
 <Status level="partial">
-Forgejo is proven. GitHub is partly proven and capped at level L2. GitLab is
-not built. This page does not claim more than the table below. What each
+Forgejo is proven. GitHub is partly proven and capped at level L2. GitLab has
+an adapter that no factory run uses yet. This page does not claim more than the table below. What each
 adapter declares it can do is in [Forge support](../reference/forge-support.mdx),
 generated from the binary.
 </Status>
@@ -23,7 +23,7 @@ is one adapter.
 |---|---|---|
 | Forgejo | <Badge level="proven"/> | Intake, records, pull requests, CI reading, merges at L3, releases |
 | GitHub | <Badge level="partial"/> | Works beside a home Forgejo, at L2 at most. The factory authenticates as a GitHub App, so an issue cannot be assigned to it, and it refuses a change to `.github/workflows` before pushing. Intake, surrender, abort, resume and the review gate are unseen there |
-| GitLab | <Badge level="unbuilt"/> | Not built. `estate.toml` refuses `kind = "gitlab"` |
+| GitLab | <Badge level="partial"/> | The adapter, setup and doctor are built and unit-tested on canned replies. A run that names a GitLab repository is refused |
 
 A **home forge** holds the records, scoreboard and policy repositories. It is
 Forgejo today; "an estate with no Forgejo" is not built.
@@ -71,6 +71,14 @@ does not define, or a token written into it is an error that names the key.
 Token files must be mode 0600. With no `ca` the system's trusted roots are used.
 
 The [estate file reference](../reference/estate-toml.mdx) lists every key.
+
+## Adding GitLab
+
+You can add a GitLab forge beside your home Forgejo: `sindri setup --only forges`
+takes its token and `sindri doctor` checks the token, its scopes and its expiry.
+The token needs the scopes `api` and `write_repository`. The estate file takes
+`person` or `bot-per-host` identity for it. No signal, inbox pass or run uses
+GitLab yet.
 
 ## A repository on another forge
 

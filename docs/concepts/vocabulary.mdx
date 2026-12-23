@@ -25,10 +25,11 @@ takes the job and works it in a **workspace** started from the **base**;
 | `uru` | a name, reserved | A built base image per repository, with dependencies already installed. Reserved for a future change |
 
 <Status level="unbuilt">
-`brokk` has a design and no code. `uru` is a reserved name, and building it would
-change the rule that every run starts clean, so it needs a decision and a
-measured cost first. `mimir` is outside this repository.
+`uru` is a reserved name. Building it would change the rule that every run starts
+clean, so it needs a decision and a measured cost first.
 </Status>
+
+`mimir` is outside sindri.
 
 One machine can be `durin`, a host and its dwarf at once. Code and configuration
 keep their own words (`controller`, `host`, `work/<id>`, slots) until a change
@@ -40,6 +41,11 @@ renames them on purpose.
 |---|---|
 | **signal** | A request for work: an issue assigned to a bot, or `sindri signal` |
 | **run** | One agent session on a host. A signal may take several runs |
+| **blueprint** | The files under `factory/` in your policy repository that describe your loops |
+| **loop** | A named path a piece of work takes: what starts it, its stages, who approves, who merges |
+| **stage** | One step of a loop, such as plan or build. Code picks the next stage, never the model |
+| **gate** | A point where a loop waits for a person's answer |
+| **plan** | The written proposal a plan stage posts. The build starts from the approved text |
 | **attempt** | One start of a run. A resume or an instruction round is a new attempt |
 | **record** | The issue that carries a signal's events |
 | **estate** | Everything one owner runs: controller, hosts, forge, repositories |

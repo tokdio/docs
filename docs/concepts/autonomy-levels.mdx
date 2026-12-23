@@ -10,10 +10,10 @@ import Status from '@site/src/components/Status';
 **At the end you will understand how the factory decides what it may do in a repository, and the gates before a merge.**
 
 <Status level="partial">
-Built and proven in part. L3 merges are seen on real runs; the three L3 review
-rules (`escalate_paths`, results claimed changed, no human commit on a migration)
-are unit-tested and not seen on a real pull request. Earning and demotion of
-levels is not built.
+Built and proven in part. L3 merges are seen on real runs, and a pull request
+that reported changed results went to the owner. The other two L3 review rules
+(`escalate_paths`, no human commit on a migration) are not seen on a real pull
+request. Earning and demotion of levels is not built.
 </Status>
 
 A **level** is how far the factory may go in one repository. You set it in
@@ -41,8 +41,8 @@ The review rules, in order:
 1. **Protected path.** The change touches a path your review policy lists. It
    goes to you at every level, whatever CI says.
 2. **The three L3 rules.** `escalate_paths` matched, the pull request body
-   reports changed results, or a migration or recorded-results file has no human
-   commit. Each goes to you.
+   reports changed results, or a migration (in a `db/migrate/` or `migrations/`
+   folder) or recorded-results file has no human commit. Each goes to you.
 3. **Draft or unmergeable, CI failed, CI not finished, author.**
 
 Then, for the merge itself:
