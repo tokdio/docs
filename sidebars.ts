@@ -3,7 +3,31 @@ import type {SidebarsConfig} from '@docusaurus/plugin-content-docs';
 const sidebars: SidebarsConfig = {
   docs: [
     'index',
+    {
+      type: 'category',
+      label: 'Why sindri',
+      link: {type: 'doc', id: 'why/index'},
+      items: [
+        'why/product-owners',
+        'why/engineering-teams',
+        'why/results',
+        'why/questions-to-ask',
+      ],
+    },
     'quickstart',
+    'agents/index',
+    {
+      type: 'category',
+      label: 'Blueprints',
+      link: {type: 'doc', id: 'blueprints/index'},
+      items: [
+        'blueprints/direct-fix',
+        'blueprints/urgent-bug',
+        'blueprints/researched-fix',
+        'blueprints/write-your-own',
+        'blueprints/catalogue',
+      ],
+    },
     {
       type: 'category',
       label: 'Set up',

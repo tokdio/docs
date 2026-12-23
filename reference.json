@@ -99,6 +99,21 @@
       "usage": "sindri doctor [--hosts] [--json]"
     },
     {
+      "about": "the scheduler entry that runs this host's inbox pass every minute: show it, write one where none runs, or remove the one it wrote",
+      "name": "tick",
+      "options": [
+        {
+          "about": "print the answer as JSON",
+          "flag": "--json"
+        },
+        {
+          "about": "print what would happen and write nothing",
+          "flag": "--dry-run"
+        }
+      ],
+      "usage": "sindri tick status [--json] | install [--dry-run] | remove"
+    },
+    {
       "about": "run the forge port's contract against a real sandbox repository",
       "name": "forge-check",
       "options": [
@@ -170,10 +185,88 @@
       "usage": "sindri host-ci-rerun <run-id> <owner/repo> <pr> <head-sha>"
     },
     {
+      "about": "(on the host) print the digest of the earlier attempts that attempt <n> (default: the next) would get; read-only",
+      "name": "seance",
+      "options": [
+        {
+          "about": "the attempt the digest is written for",
+          "flag": "--attempt"
+        },
+        {
+          "about": "counts only: per later session, its calls over the run directory's evidence and its verbatim repeats",
+          "flag": "--stats"
+        }
+      ],
+      "usage": "sindri seance <run-id> [--attempt <n>] [--stats]"
+    },
+    {
       "about": "(on the host) is the host lock held, or a run awaiting its resume holding it? exit 3 and the holder if so",
       "name": "host-busy",
       "options": [],
       "usage": "sindri host-busy"
+    },
+    {
+      "about": "(in a devcontainer run's agent turn) run a command in this run's own dev container, at the same place in the clone; its output and exit code come back",
+      "name": "dev",
+      "options": [],
+      "usage": "sindri dev -- <command>..."
+    },
+    {
+      "about": "(on the host) each slot, free or its holder, a devcontainer run waiting for memory, and the cache volumes with their sizes",
+      "name": "host-slots",
+      "options": [
+        {
+          "about": "print the answer as JSON",
+          "flag": "--json"
+        }
+      ],
+      "usage": "sindri host-slots [--json]"
+    },
+    {
+      "about": "what a clone's .devcontainer would be refused for, its declared memory, its verify and its services; starts nothing; exit 1 when refused",
+      "name": "dev-check",
+      "options": [],
+      "usage": "sindri dev-check <clone>"
+    },
+    {
+      "about": "hold the factory for estate work: nothing new starts in scope, live runs finish; --wait blocks until none is live",
+      "name": "maintenance",
+      "options": [
+        {
+          "about": "why; the record and every refused start say it",
+          "flag": "--reason"
+        },
+        {
+          "about": "estate (default), host:<name> or model:<litellm model>",
+          "flag": "--scope"
+        },
+        {
+          "about": "end by itself after this long (like 2h); none: until off",
+          "flag": "--for"
+        },
+        {
+          "about": "block until no live run is in scope, at most <limit> (default 1h)",
+          "flag": "--wait"
+        }
+      ],
+      "usage": "sindri maintenance on --reason <text> [--scope <scope>] [--for <duration>] [--wait [<limit>]]"
+    },
+    {
+      "about": "end the maintenance window of that scope (estate by default)",
+      "name": "maintenance",
+      "options": [
+        {
+          "about": "the scope the window was opened with",
+          "flag": "--scope"
+        }
+      ],
+      "usage": "sindri maintenance off [--scope <scope>]"
+    },
+    {
+      "about": "list the open maintenance windows, and say so while one has no end",
+      "name": "maintenance",
+      "options": [],
+      "usage": "sindri maintenance status"
     },
     {
       "about": "(on the host) remove the run's hold on this host's binary (the loop runs it at every end)",
@@ -199,9 +292,13 @@
         {
           "about": "probe inside a turn's container image",
           "flag": "--docker"
+        },
+        {
+          "about": "probe in a devcontainer turn's profile, and count each docker socket it can reach",
+          "flag": "--dev"
         }
       ],
-      "usage": "sindri reach [--docker <image>]"
+      "usage": "sindri reach [--docker <image>] [--dev]"
     },
     {
       "about": "(internal) the probe `reach` starts in a turn's environment",
@@ -210,9 +307,19 @@
         {
           "about": "the container image the turn runs in",
           "flag": "--docker"
+        },
+        {
+          "about": "docker sockets to try to connect to",
+          "flag": "--sockets"
         }
       ],
-      "usage": "sindri reach-inside [--docker <image>]"
+      "usage": "sindri reach-inside [--docker <image>] [--sockets <path>...]"
+    },
+    {
+      "about": "(internal) in a container: give a run's files back to the factory's account",
+      "name": "own-inside",
+      "options": [],
+      "usage": "sindri own-inside"
     },
     {
       "about": "install the latest (or the named) release of SINDRI_RELEASE_REPO on this host; it also runs at the start of every signal, and by the host itself, with --tag, when a remote signal, run or resume launches there; --json adds the result as a last line",
@@ -253,6 +360,53 @@
       "usage": "sindri evals <owner/repo#N>..."
     },
     {
+      "about": "on the operator's machine, as replay-grader: make the task's replay/<task> branch at its base and check/<task>/base and check/<task>/gold with the held-out tests, wait for CI on both, delete both check branches (they hold the gold commit and the held-out tests), and print the `admitted` line when base is red and gold green; writes nothing to the suite repository; exit 0 admitted, 1 not admitted or failed",
+      "name": "replay",
+      "options": [],
+      "usage": "sindri replay check <task>"
+    },
+    {
+      "about": "on a controller, as its bot: k trials (default 3) of each admitted task of the suite, one at a time, each a `signal --again` on the task's replay/<task> branch with the replay records repository and the configuration's model, its record titled `replay <L> <task> t<n>:`, then the host's `replay scan`; a trial with such a record is skipped; a task not admitted or whose branch is not at its base is refused; exit 1 when a task was refused or a signal opened no record",
+      "name": "replay",
+      "options": [
+        {
+          "about": "the suite's [config.<name>] whose model the trials use",
+          "flag": "--config"
+        },
+        {
+          "about": "trials per task (default 3)",
+          "flag": "--trials"
+        },
+        {
+          "about": "one word naming this run in record titles and the report",
+          "flag": "--label"
+        },
+        {
+          "about": "the host every trial runs on",
+          "flag": "--host"
+        }
+      ],
+      "usage": "sindri replay run <suite> --config <name> [--trials <k>] --label <L> --host <h>"
+    },
+    {
+      "about": "on the host after a replay trial, as its bot (`replay run` starts it): look for the task's contaminants and any `check/` or `grade/` branch name, case-insensitive, in the run's agent.jsonl and session/ (and each attempt's) and in its clone's reflog when the clone is still there, and post replay.scanned on the record with the first match's file and line, never its text; no session is `cannot scan`",
+      "name": "replay",
+      "options": [],
+      "usage": "sindri replay scan <run-id> <owner/repo#N> <task>"
+    },
+    {
+      "about": "on the operator's machine, as replay-grader (refused with a token inbox.toml lists as a bot, before any write): grade each record of label L at rest by CI alone, never a model: no pull request fail: no-pr, a contaminated scan void, no scan or one that could not run cannot-evaluate, red PR CI fail: ci, green PR CI then grade/<record> (its head plus the held-out tests) green pass or red fail: held-out, a CI that did not finish or disagrees cannot-evaluate; delete grade/<record> once its CI is read; post one replay.graded per record and head, and close the pull request with a comment; deletes no other branch; exit 1 when a record could not be graded",
+      "name": "replay",
+      "options": [],
+      "usage": "sindri replay grade <L>"
+    },
+    {
+      "about": "pass^k and pass@1 with 95% Wilson intervals for each label, from the newest replay.graded on each record (none written by a bot), the void and cannot-evaluate trials counted and left out, the median signal to PR and fix rounds, tokens, stops by class and the sindri releases from the bots' events, and with two or more labels one row per task marking where they differ; read-only",
+      "name": "replay",
+      "options": [],
+      "usage": "sindri replay report <L>..."
+    },
+    {
       "about": "on this host, as its bot: grade each merged change of the named epics, once per head and rubric, with grade.toml's model; never a gate",
       "name": "grade",
       "options": [
@@ -288,6 +442,17 @@
         }
       ],
       "usage": "sindri patrol [--dry-run]"
+    },
+    {
+      "about": "one round on this host: read the tip of each base red-base.toml lists for it, and file one issue per stretch of red push CI, which intake then fixes; off until red-base.toml in the autonomy repo turns it on (it prints `red-base: off (<why>)` and writes nothing); --dry-run prints one line per repository and writes nothing; exit 0 after a round or when off, 1 a read failed, 2 usage; the inbox starts it when it is due",
+      "name": "red-base",
+      "options": [
+        {
+          "about": "print what would happen and write nothing",
+          "flag": "--dry-run"
+        }
+      ],
+      "usage": "sindri red-base [--dry-run]"
     },
     {
       "about": "the factory's self-improvement round, on the host improve.toml names: the count of recurring failures and heal fixes, one proposal issue per recurring fingerprint, a brief tuning the owner asked for; off until improve.toml in the autonomy repo turns it on; --dry-run prints the round and posts nothing; the inbox starts it when it is due",
@@ -328,10 +493,22 @@
       "usage": "sindri roadmap-check <owner/repo#N>"
     },
     {
+      "about": "what the fleet step would do for one `fleet:` issue, as this host's bot, writing nothing: every entry, base, level and child text; exit 0 to go or wait, 3 to refuse, 1 when a read failed",
+      "name": "fleet-check",
+      "options": [],
+      "usage": "sindri fleet-check <owner/repo#N>"
+    },
+    {
       "about": "settle open escalate-owner/pending/cannot-evaluate records whose PR the owner merged or closed, and stopped records that opened no PR",
       "name": "reconcile",
       "options": [],
       "usage": "sindri reconcile"
+    },
+    {
+      "about": "count the signals of each loop from the records: started, merged, no change, stopped; read-only",
+      "name": "usage",
+      "options": [],
+      "usage": "sindri usage"
     },
     {
       "about": "read every named host in one go: its version, its state (running, held, idle, unknown) and the open records; --json answers as one object",
@@ -373,6 +550,28 @@
       "usage": "sindri claude-retry <claude args>..."
     },
     {
+      "about": "check the loops in factory/ of the autonomy repo, or a local tree (read-only); exit 0 valid, absent or off, 1 invalid or unreadable, 64 usage",
+      "name": "blueprint",
+      "options": [
+        {
+          "about": "check the tree in this directory instead",
+          "flag": "--dir"
+        }
+      ],
+      "usage": "sindri blueprint check [--dir <path>]"
+    },
+    {
+      "about": "print the loops, stages, gates and automations of the same tree",
+      "name": "blueprint",
+      "options": [
+        {
+          "about": "read the tree in this directory instead",
+          "flag": "--dir"
+        }
+      ],
+      "usage": "sindri blueprint show [--dir <path>]"
+    },
+    {
       "about": "print every command, estate.toml and policy key, environment variable, record event and forge capability of this binary as one JSON document",
       "name": "reference",
       "options": [
@@ -408,6 +607,11 @@
       "set": "estate-name"
     },
     {
+      "about": "Passed between sindri's own processes: `L1` or `L2` on a run a source's issue started by itself, kept with the run; it caps the run's level, and a person merges it.",
+      "name": "SINDRI_AUTO_CAP",
+      "set": "internal"
+    },
+    {
       "about": "Passed between sindri's own processes: the repository whose run holds the host.",
       "name": "SINDRI_BUSY_REPO",
       "set": "internal"
@@ -418,8 +622,18 @@
       "set": "internal"
     },
     {
+      "about": "Set by the runner for a dev container's compose file: the repository's one cache volume, kept across runs (add-counted-slots D9, OD-92).",
+      "name": "SINDRI_CACHE_VOLUME",
+      "set": "internal"
+    },
+    {
       "about": "Passed between sindri's own processes: a signal's capability file for an instruction round.",
       "name": "SINDRI_CAPABILITIES",
+      "set": "internal"
+    },
+    {
+      "about": "Set by the runner for a dev container's compose file: the forge's CA file, copied into the run's work directory (add-counted-slots D9).",
+      "name": "SINDRI_CA_FILE",
       "set": "internal"
     },
     {
@@ -435,6 +649,11 @@
     {
       "about": "How often a plain run polls CI, in seconds (60).",
       "name": "SINDRI_CI_POLL_SECONDS",
+      "set": "run-setting"
+    },
+    {
+      "about": "How long a plain run watches a head no check reports on before it pushes an empty commit to start CI, in minutes (10).",
+      "name": "SINDRI_CI_START_MINUTES",
       "set": "run-setting"
     },
     {
@@ -464,7 +683,12 @@
       "set": "estate-name"
     },
     {
-      "about": "The Docker context a contained turn uses (colima-sindri, colima or desktop-linux, the first that exists).",
+      "about": "Set by the runner in a devcontainer run's agent turn: the socket `sindri dev` reaches the run's own dev container through (add-counted-slots D5).",
+      "name": "SINDRI_DEV_SOCKET",
+      "set": "internal"
+    },
+    {
+      "about": "The Docker context a contained turn uses (colima-sindri, on Linux sindri, colima or desktop-linux, the first that exists).",
       "name": "SINDRI_DOCKER_CONTEXT",
       "set": "run-setting"
     },
@@ -494,6 +718,11 @@
       "about": "Resume in a new agent session instead of the last one.",
       "name": "SINDRI_FRESH_SESSION",
       "set": "run-setting"
+    },
+    {
+      "about": "Passed between sindri's own processes: set by the inbox on a signal it starts, which has already been through the provider gate and does not ask again.",
+      "name": "SINDRI_GATE_CHECKED",
+      "set": "internal"
     },
     {
       "about": "Passed between sindri's own processes: the commit a continuing heal binary must contain.",
@@ -536,6 +765,11 @@
       "about": "Tags sent with the agent's model calls, for the gateway to route and count by.",
       "name": "SINDRI_LITELLM_TAGS",
       "set": "run-setting"
+    },
+    {
+      "about": "Passed between sindri's own processes: `<loop>@<commit>`, the loop a signal was given and the commit of its tree, kept with the run.",
+      "name": "SINDRI_LOOP",
+      "set": "internal"
     },
     {
       "about": "Overrides the model in autonomy.toml; empty means that, else the agent's own.",
@@ -597,6 +831,11 @@
       "set": "run-setting"
     },
     {
+      "about": "Passed between sindri's own processes: `1` on a run the red-base exception started, kept with the run; such a run's fix is merged by a person at every level.",
+      "name": "SINDRI_RED_BASE",
+      "set": "internal"
+    },
+    {
       "about": "How many times claude-retry asks again after a refusal.",
       "name": "SINDRI_REFUSAL_RETRIES",
       "set": "run-setting"
@@ -629,6 +868,11 @@
       "set": "estate-name"
     },
     {
+      "about": "1 (default) or 0: whether a new session of a resumed run gets a digest of the earlier attempts.",
+      "name": "SINDRI_SEANCE",
+      "set": "run-setting"
+    },
+    {
       "about": "A test knob: makes self-check fail as named.",
       "name": "SINDRI_SELF_CHECK_FAIL",
       "set": "run-setting"
@@ -643,6 +887,11 @@
       "estate_key": "[release].source",
       "name": "SINDRI_SOURCE",
       "set": "estate-name"
+    },
+    {
+      "about": "Passed between sindri's own processes: whether a run of a loop with a plan gate plans or builds, the revisions so far, and the approved plan's link, base and approver.",
+      "name": "SINDRI_STAGE",
+      "set": "internal"
     },
     {
       "about": "After how many minutes without output a run is called stalled.",
@@ -754,7 +1003,7 @@
         "about": "One git forge.",
         "keys": [
           {
-            "about": "forgejo or github. gitlab is named in the file's format but refused: it is not supported yet.",
+            "about": "forgejo, github or gitlab; a gitlab forge is read by `sindri forge-check` and `sindri doctor` only, no run uses it yet.",
             "default": null,
             "key": "kind",
             "required": true,
@@ -880,7 +1129,7 @@
             "type": "string"
           },
           {
-            "about": "The repository that holds autonomy.toml, inbox.toml, follow.toml and judge.toml.",
+            "about": "The repository that holds autonomy.toml, inbox.toml, follow.toml, judge.toml and factory/.",
             "default": null,
             "key": "policy",
             "required": true,
@@ -1011,6 +1260,13 @@
             "key": "bots",
             "required": false,
             "type": "table"
+          },
+          {
+            "about": "true: a person's machine that works only on a signal; it has no inbox tick and doctor expects none (OD-86).",
+            "default": "false",
+            "key": "on_demand",
+            "required": false,
+            "type": "boolean"
           }
         ],
         "keys_are_chosen": false,
@@ -1168,11 +1424,24 @@
         }
       },
       {
-        "capabilities": null,
+        "capabilities": {
+          "actor_history": true,
+          "assign_bot": true,
+          "hidden_marks": true,
+          "hold": {
+            "how": "title-draft",
+            "prefix": "Draft: "
+          },
+          "required_checks": false,
+          "rerun": "one-job",
+          "shared_numbers": false,
+          "thread_reply": true,
+          "update": []
+        },
         "kind": "gitlab",
         "status": {
-          "mark": "❌",
-          "text": "GitLab unbuilt"
+          "mark": "🟡",
+          "text": "GitLab adapter: ✅ sandbox check, no factory run"
         }
       }
     ]
@@ -1289,6 +1558,13 @@
               "key": "model_fallback_after",
               "required": false,
               "type": "string"
+            },
+            {
+              "about": "Agent rounds after a failed .devcontainer/verify before the push; 0 runs no verify. None at L0.",
+              "default": "0",
+              "key": "verify_rounds",
+              "required": false,
+              "type": "integer"
             }
           ],
           "keys_are_chosen": false,
@@ -1331,6 +1607,13 @@
               "key": "model_fallback_after",
               "required": false,
               "type": "string"
+            },
+            {
+              "about": "Agent rounds after a failed .devcontainer/verify before the push; 0 runs no verify. None at L0.",
+              "default": "0",
+              "key": "verify_rounds",
+              "required": false,
+              "type": "integer"
             },
             {
               "about": "Marks a repository the factory may close its own unmerged pull requests in. Only here, never in [default] or [factory].",
@@ -1444,6 +1727,13 @@
               "type": "table of tables"
             },
             {
+              "about": "One table per program that files issues, named by its login.",
+              "default": null,
+              "key": "source",
+              "required": false,
+              "type": "table of tables"
+            },
+            {
               "about": "One table per repository, named owner/name.",
               "default": null,
               "key": "repo",
@@ -1488,6 +1778,41 @@
           ],
           "keys_are_chosen": false,
           "path": "[user.<login>]"
+        },
+        {
+          "about": "A program that files issues. It may only write an issue; with `bot` set, that bot's host starts it without a person.",
+          "keys": [
+            {
+              "about": "The repositories the program may file issues in: owner/name. No *.",
+              "default": null,
+              "key": "repos",
+              "required": true,
+              "type": "list of strings"
+            },
+            {
+              "about": "Turns the automatic start on: the factory bot, listed in bots, whose host assigns the program's new issues to itself.",
+              "default": null,
+              "key": "bot",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "about": "The most automatic starts a day for one repository, 1 to 20. Required with bot.",
+              "default": null,
+              "key": "daily",
+              "required": false,
+              "type": "integer"
+            },
+            {
+              "about": "The highest level of an automatically started run, L1 or L2. A person merges it at any level.",
+              "default": "L1",
+              "key": "cap",
+              "required": false,
+              "type": "string"
+            }
+          ],
+          "keys_are_chosen": false,
+          "path": "[source.<login>]"
         },
         {
           "about": "A repository's settings for the inbox.",
@@ -1635,6 +1960,507 @@
           "path": "(top level)"
         }
       ]
+    },
+    {
+      "about": "The loops, in the Open Factory Spec v0.2.0 file format, sindri profile. Anything outside the profile refuses the tree. No run uses it yet.",
+      "file": "factory/factory.yaml",
+      "tables": [
+        {
+          "about": "The root of the tree.",
+          "keys": [
+            {
+              "about": "The Open Factory Spec version; only 0.2.0 is read.",
+              "default": null,
+              "key": "schemaVersion",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "about": "The name of this factory.",
+              "default": null,
+              "key": "name",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "about": "The repositories in scope.",
+              "default": null,
+              "key": "repositories",
+              "required": true,
+              "type": "list of tables"
+            },
+            {
+              "about": "What every worker inherits.",
+              "default": null,
+              "key": "workerDefaults",
+              "required": true,
+              "type": "table"
+            },
+            {
+              "about": "The profile and the default loop.",
+              "default": null,
+              "key": "x-sindri",
+              "required": true,
+              "type": "table"
+            },
+            {
+              "about": "The graph of stages.",
+              "default": null,
+              "key": "blueprint",
+              "required": true,
+              "type": "table"
+            }
+          ],
+          "keys_are_chosen": false,
+          "path": "(top level)"
+        },
+        {
+          "about": "One repository.",
+          "keys": [
+            {
+              "about": "The owner of the repository.",
+              "default": null,
+              "key": "owner",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "about": "The name of the repository.",
+              "default": null,
+              "key": "name",
+              "required": true,
+              "type": "string"
+            }
+          ],
+          "keys_are_chosen": false,
+          "path": "repositories[]"
+        },
+        {
+          "about": "What every worker inherits.",
+          "keys": [
+            {
+              "about": "The model of a worker that names none.",
+              "default": null,
+              "key": "model",
+              "required": false,
+              "type": "string"
+            }
+          ],
+          "keys_are_chosen": false,
+          "path": "workerDefaults"
+        },
+        {
+          "about": "What sindri adds at the root.",
+          "keys": [
+            {
+              "about": "The sindri profile; only 0.1 is read.",
+              "default": null,
+              "key": "profile",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "about": "The loop used when nothing chooses one.",
+              "default": null,
+              "key": "default",
+              "required": true,
+              "type": "string"
+            }
+          ],
+          "keys_are_chosen": false,
+          "path": "x-sindri"
+        },
+        {
+          "about": "The graph of stages.",
+          "keys": [
+            {
+              "about": "The foreman; declared and never run as a model.",
+              "default": null,
+              "key": "worker",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "about": "The entry edges.",
+              "default": null,
+              "key": "start",
+              "required": true,
+              "type": "table"
+            },
+            {
+              "about": "The stages by name.",
+              "default": null,
+              "key": "stages",
+              "required": true,
+              "type": "table of tables"
+            }
+          ],
+          "keys_are_chosen": false,
+          "path": "blueprint"
+        },
+        {
+          "about": "The entry edges.",
+          "keys": [
+            {
+              "about": "One edge per entry, each naming its loops.",
+              "default": null,
+              "key": "to",
+              "required": true,
+              "type": "list of tables"
+            }
+          ],
+          "keys_are_chosen": false,
+          "path": "blueprint.start"
+        },
+        {
+          "about": "One stage.",
+          "keys": [
+            {
+              "about": "A label shown to people.",
+              "default": null,
+              "key": "displayName",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "about": "A summary shown to people.",
+              "default": null,
+              "key": "description",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "about": "The worker that staffs the stage.",
+              "default": null,
+              "key": "worker",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "about": "What the stage expects, in prose.",
+              "default": null,
+              "key": "inputs",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "about": "What the stage returns, in prose.",
+              "default": null,
+              "key": "outputs",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "about": "The procedure: text, or a file of the tree.",
+              "default": null,
+              "key": "prompt",
+              "required": true,
+              "type": "string or table"
+            },
+            {
+              "about": "Where a person answers before the stage is left.",
+              "default": null,
+              "key": "gates",
+              "required": false,
+              "type": "table of tables"
+            },
+            {
+              "about": "The next stages; a plain string only as end.",
+              "default": null,
+              "key": "to",
+              "required": true,
+              "type": "string or list of tables"
+            },
+            {
+              "about": "The kind of the stage.",
+              "default": null,
+              "key": "x-sindri",
+              "required": true,
+              "type": "table"
+            }
+          ],
+          "keys_are_chosen": false,
+          "path": "blueprint.stages.<name>"
+        },
+        {
+          "about": "A prompt kept in a file.",
+          "keys": [
+            {
+              "about": "A path inside the tree.",
+              "default": null,
+              "key": "file",
+              "required": true,
+              "type": "string"
+            }
+          ],
+          "keys_are_chosen": false,
+          "path": "blueprint.stages.<name>.prompt"
+        },
+        {
+          "about": "One gate.",
+          "keys": [
+            {
+              "about": "What the person is asked.",
+              "default": null,
+              "key": "prompt",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "about": "The answers expected.",
+              "default": null,
+              "key": "outputs",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "about": "When the gate opens, shown to people.",
+              "default": null,
+              "key": "when",
+              "required": false,
+              "type": "string"
+            }
+          ],
+          "keys_are_chosen": false,
+          "path": "blueprint.stages.<name>.gates.<gate>"
+        },
+        {
+          "about": "What sindri adds to a stage.",
+          "keys": [
+            {
+              "about": "plan or build.",
+              "default": null,
+              "key": "kind",
+              "required": true,
+              "type": "string"
+            }
+          ],
+          "keys_are_chosen": false,
+          "path": "blueprint.stages.<name>.x-sindri"
+        },
+        {
+          "about": "One conditional edge.",
+          "keys": [
+            {
+              "about": "The target stage, or end.",
+              "default": null,
+              "key": "stage",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "about": "The condition in words; shown, never evaluated.",
+              "default": null,
+              "key": "when",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "about": "The condition code evaluates.",
+              "default": null,
+              "key": "x-sindri",
+              "required": true,
+              "type": "table"
+            }
+          ],
+          "keys_are_chosen": false,
+          "path": "to[]"
+        },
+        {
+          "about": "Exactly one condition.",
+          "keys": [
+            {
+              "about": "On a start edge: the loops that enter here.",
+              "default": null,
+              "key": "loop",
+              "required": false,
+              "type": "string or list"
+            },
+            {
+              "about": "planned or no-change.",
+              "default": null,
+              "key": "result",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "about": "A gate of the stage, with answer.",
+              "default": null,
+              "key": "gate",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "about": "The answer to that gate, with gate.",
+              "default": null,
+              "key": "answer",
+              "required": false,
+              "type": "string"
+            }
+          ],
+          "keys_are_chosen": false,
+          "path": "to[].x-sindri"
+        }
+      ]
+    },
+    {
+      "about": "One worker of the loops.",
+      "file": "factory/workers/<name>/worker.md",
+      "tables": [
+        {
+          "about": "The settings of one worker; the body is its prompt.",
+          "keys": [
+            {
+              "about": "A role of the spec; exactly one worker is the foreman.",
+              "default": "custom",
+              "key": "workerRole",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "about": "The model of this worker.",
+              "default": null,
+              "key": "model",
+              "required": false,
+              "type": "string"
+            }
+          ],
+          "keys_are_chosen": false,
+          "path": "(frontmatter)"
+        }
+      ]
+    },
+    {
+      "about": "What chooses a loop for work that is already allowed.",
+      "file": "factory/automations/<name>/automation.md",
+      "tables": [
+        {
+          "about": "One automation; the body is its run prompt.",
+          "keys": [
+            {
+              "about": "A label shown to people.",
+              "default": null,
+              "key": "displayName",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "about": "Whether it chooses loops.",
+              "default": "true",
+              "key": "enabled",
+              "required": false,
+              "type": "boolean"
+            },
+            {
+              "about": "The stage it enters, the start of its loop.",
+              "default": null,
+              "key": "stage",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "about": "The events it matches.",
+              "default": null,
+              "key": "triggers",
+              "required": true,
+              "type": "list of tables"
+            },
+            {
+              "about": "The loop and the author.",
+              "default": null,
+              "key": "x-sindri",
+              "required": true,
+              "type": "table"
+            }
+          ],
+          "keys_are_chosen": false,
+          "path": "(frontmatter)"
+        },
+        {
+          "about": "One trigger.",
+          "keys": [
+            {
+              "about": "Where the event comes from.",
+              "default": null,
+              "key": "provider",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "about": "The kind of event; a schedule is refused.",
+              "default": null,
+              "key": "event",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "about": "What narrows the match.",
+              "default": null,
+              "key": "filter",
+              "required": false,
+              "type": "table"
+            }
+          ],
+          "keys_are_chosen": false,
+          "path": "triggers[]"
+        },
+        {
+          "about": "The filter of a trigger.",
+          "keys": [
+            {
+              "about": "Repositories of factory.yaml.",
+              "default": null,
+              "key": "repos",
+              "required": false,
+              "type": "list of strings"
+            },
+            {
+              "about": "Labels that match.",
+              "default": null,
+              "key": "labels",
+              "required": false,
+              "type": "table"
+            }
+          ],
+          "keys_are_chosen": false,
+          "path": "triggers[].filter"
+        },
+        {
+          "about": "The labels of a filter.",
+          "keys": [
+            {
+              "about": "Any of these labels.",
+              "default": null,
+              "key": "in",
+              "required": true,
+              "type": "list of strings"
+            }
+          ],
+          "keys_are_chosen": false,
+          "path": "triggers[].filter.labels"
+        },
+        {
+          "about": "What sindri adds to an automation.",
+          "keys": [
+            {
+              "about": "The loop it chooses.",
+              "default": null,
+              "key": "loop",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "about": "A [source.<login>] of inbox.toml.",
+              "default": null,
+              "key": "author",
+              "required": true,
+              "type": "string"
+            }
+          ],
+          "keys_are_chosen": false,
+          "path": "x-sindri"
+        }
+      ]
     }
   ],
   "record": {
@@ -1690,6 +2516,11 @@
         "name": "run.no-change"
       },
       {
+        "about": "A run of a plan stage delivered its plan.",
+        "family": "run",
+        "name": "run.planned"
+      },
+      {
         "about": "A run produced no output for too long.",
         "family": "run",
         "name": "run.stalled"
@@ -1708,6 +2539,16 @@
         "about": "A run moved to its fallback model.",
         "family": "run",
         "name": "run.fallback"
+      },
+      {
+        "about": "A run is holding its slot until its model answers, before the agent starts.",
+        "family": "run",
+        "name": "run.model-waiting"
+      },
+      {
+        "about": "The model answered; the agent starts.",
+        "family": "run",
+        "name": "run.model-ready"
       },
       {
         "about": "The loop is waiting for CI.",
@@ -1783,6 +2624,16 @@
         "about": "A host refused a launch because its estate differs from the controller's.",
         "family": "host",
         "name": "host.refused"
+      },
+      {
+        "about": "The operator opened a maintenance window: nothing new starts in its scope.",
+        "family": "maintenance",
+        "name": "maintenance.on"
+      },
+      {
+        "about": "A maintenance window ended, by the operator or because its end time passed.",
+        "family": "maintenance",
+        "name": "maintenance.off"
       },
       {
         "about": "The pull request was handed over marked as work in progress.",
@@ -1893,6 +2744,26 @@
         "about": "The self-improvement round opened a brief-tuning issue the owner asked for.",
         "family": "improve",
         "name": "improve.tuning"
+      },
+      {
+        "about": "A replay trial's session was scanned for its task's contaminants.",
+        "family": "replay",
+        "name": "replay.scanned"
+      },
+      {
+        "about": "A replay trial was graded by CI.",
+        "family": "replay",
+        "name": "replay.graded"
+      },
+      {
+        "about": "The loop of the blueprint the signal was given: the loop, the reason, the tree's commit and the stages.",
+        "family": "loop",
+        "name": "loop.chosen"
+      },
+      {
+        "about": "The pull request of an urgent bug is ready and its person is alerted.",
+        "family": "loop",
+        "name": "loop.alert"
       }
     ],
     "header": [
@@ -2022,7 +2893,7 @@
         "key": "class"
       },
       {
-        "about": "run.started: the model SINDRI_MODEL gave.",
+        "about": "run.started: the model the run uses (SINDRI_MODEL, else the policy's).",
         "always": false,
         "key": "model"
       },
@@ -2076,7 +2947,7 @@
   },
   "schema": 1,
   "sindri": {
-    "commit": "5980eb62e457",
-    "version": "0.1.161"
+    "commit": "e13c5aa2ac63",
+    "version": "0.1.205"
   }
 }

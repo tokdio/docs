@@ -14,15 +14,19 @@
     "write-heading-ids": "docusaurus write-heading-ids",
     "typecheck": "tsc",
     "reference": "node scripts/render-reference.mjs",
-    "test": "node --test scripts/reference/*.test.mjs",
-    "prestart": "pnpm reference",
-    "prebuild": "pnpm reference"
+    "agents": "node scripts/build-agents.mjs",
+    "test": "node --test scripts/reference/*.test.mjs scripts/agents/*.test.mjs",
+    "prestart": "pnpm reference && pnpm agents",
+    "prebuild": "pnpm reference && pnpm agents"
   },
   "dependencies": {
     "@docusaurus/core": "3.10.2",
     "@docusaurus/faster": "3.10.2",
     "@docusaurus/preset-classic": "3.10.2",
     "@easyops-cn/docusaurus-search-local": "^0.55.3",
+    "@fontsource-variable/instrument-sans": "^5.3.1",
+    "@fontsource/ibm-plex-mono": "^5.3.2",
+    "@fontsource/instrument-serif": "^5.3.1",
     "@mdx-js/react": "^3.0.0",
     "clsx": "^2.0.0",
     "prism-react-renderer": "^2.3.0",
