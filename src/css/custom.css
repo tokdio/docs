@@ -44,9 +44,17 @@
 
 .footer--dark { --ifm-footer-background-color: #171411; --ifm-footer-link-hover-color: #ffbb68; border-top: 1px solid #3a3027; }
 
+.footer__bottom { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 2rem; margin-top: 2rem; padding-top: 2rem; border-top: 1px solid #3a3027; text-align: left !important; }
+.footer__bottom > .margin-bottom--sm { margin-bottom: 0 !important; }
+.footer__logo { display: block; margin: 0; opacity: 1; }
+.footer__link-item[href^='mailto:'] svg { display: none; }
+.footer__copyright { flex: 1 1 20rem; color: #b9a994; font-size: 0.875rem; }
+
 /* The bar is dark in both themes, as on tokdio.com. */
 .navbar { color: #f6f0e5; }
 .navbar__title { color: #f6f0e5; }
+.navbar__logo { height: 2.5rem; }
+.navbar__logo img { width: auto; height: 100%; }
 .navbar .navbar__toggle, .navbar [class*='toggleButton'] { color: #e9deca; }
 .navbar__search-input { background-color: #2f2720; color: #f6f0e5; }
 .navbar__search-input::placeholder { color: #b9a994; }

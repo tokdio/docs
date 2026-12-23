@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="sindri">
-  <rect width="64" height="64" rx="12" fill="#b45309"/>
-  <path d="M14 38h36v6H14z" fill="#fff"/>
-  <path d="M20 30h24l4 8H16z" fill="#fff"/>
-  <path d="M26 44h12v8H26z" fill="#fff"/>
-  <path d="M32 10l5 9h-3v7h-4v-7h-3z" fill="#fde68a"/>
-</svg>

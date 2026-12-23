@@ -5,7 +5,11 @@ import type * as Preset from '@docusaurus/preset-classic';
 const config: Config = {
   title: 'sindri',
   tagline: 'A message comes in, a pull request comes out',
-  favicon: 'img/favicon.ico',
+  favicon: 'img/favicon.svg',
+  headTags: [
+    {tagName: 'link', attributes: {rel: 'icon', href: '/favicon.ico', sizes: '48x48'}},
+    {tagName: 'link', attributes: {rel: 'apple-touch-icon', href: '/img/apple-touch-icon.png'}},
+  ],
 
   future: {
     v4: true,
@@ -63,8 +67,10 @@ const config: Config = {
     navbar: {
       title: 'docs',
       logo: {
-        alt: 'sindri',
-        src: 'img/logo.svg',
+        alt: 'Tokdio',
+        src: 'img/tokdio-lockup-white.svg',
+        width: 117,
+        height: 41,
       },
       items: [
         {to: '/sindri/why', label: 'Why sindri', position: 'left'},
@@ -84,6 +90,13 @@ const config: Config = {
     },
     footer: {
       style: 'dark',
+      logo: {
+        alt: 'Tokdio home',
+        src: 'img/tokdio-lockup-white.svg',
+        href: 'https://tokdio.com/',
+        width: 160,
+        height: 56,
+      },
       links: [
         {
           title: 'Decide',
@@ -113,12 +126,15 @@ const config: Config = {
         {
           title: 'Tokdio',
           items: [
-            {label: 'Early access', href: 'https://tokdio.com/sindri/'},
+            {label: 'Tokdio home', href: 'https://tokdio.com/'},
+            {label: 'Early access to sindri', href: 'https://tokdio.com/sindri/'},
+            {label: 'How sindri works', href: 'https://tokdio.com/blog/how-sindri-works/'},
             {label: 'Blog', href: 'https://tokdio.com/blog/'},
+            {label: 'mission@tokdio.com', href: 'mailto:mission@tokdio.com'},
           ],
         },
       ],
-      copyright: `Copyright © ${new Date().getFullYear()} tokdio.com. All rights reserved. sindri itself is licensed under PolyForm Shield 1.0.0.`,
+      copyright: `Humans set direction. Crews keep it moving.<br />Copyright © ${new Date().getFullYear()} tokdio.com. All rights reserved. sindri itself is licensed under PolyForm Shield 1.0.0.`,
     },
     prism: {
       theme: prismThemes.github,
