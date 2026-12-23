@@ -30,8 +30,8 @@ added later with "connect-github".
 3. The person creates each bot user (Site administration, User accounts), signs
    in as it and creates a token with `write:repository`, `write:issue`,
    `read:user`, `write:user` and `read:notification`. They save it:
-   `mkdir -p ~/.config/sindri/setup-secrets && install -m 600 /dev/stdin ~/.config/sindri/setup-secrets/<bot>.token`
-   then paste into that terminal and press Ctrl-D.
+   `mkdir -p -m 700 ~/.config/sindri/setup-secrets && (umask 077; cat > ~/.config/sindri/setup-secrets/<bot>.token)`
+   then paste into their own terminal and press Ctrl-D.
 4. On each host: `ssh-keygen -t ed25519 -N '' -f ~/.ssh/id_sindri_home`
    (`home` is the name you will give this forge in setup). Never overwrite a key.
    The person adds the `.pub` line to the bot's SSH keys.
@@ -47,8 +47,8 @@ added later with "connect-github".
 6. Check each token without showing it:
 
 ```sh
-curl -s -H "Authorization: token $(cat ~/.config/sindri/setup-secrets/<bot>.token)" \
-  <forgejo>/api/v1/repos/<owner>/sindri-policy
+printf 'Authorization: token %s\n' "$(cat ~/.config/sindri/setup-secrets/<bot>.token)" |
+  curl -fsS -H @- <forgejo>/api/v1/repos/<owner>/sindri-policy
 ```
 
    Good: `"push": false` and `"pull": true` under `permissions`.

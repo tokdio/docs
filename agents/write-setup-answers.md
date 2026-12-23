@@ -62,7 +62,8 @@ repos = "you/app"
 
    For a private CA add `ca_file = "<pem path>"` under `[forge.home]`. Add
    `token = "person.token"` under `[people]` so setup can open the policy pull request.
-   The person writes `person.token` themselves, mode 600.
+   The person writes `person.token` themselves, in their own terminal:
+   `mkdir -p -m 700 ~/.config/sindri/setup-secrets && (umask 077; cat > ~/.config/sindri/setup-secrets/person.token)`, paste, Ctrl-D.
 4. Run `$S setup --from ~/.config/sindri/setup-secrets/answers.toml`.
    With `apply = false` it stops with "nothing was written" after the plan.
    Good: every check line is `ok`. A refused check ends the command: fix that

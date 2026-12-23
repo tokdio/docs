@@ -12,6 +12,7 @@ Make each stage prompt say what a good change looks like in this repository, usi
 
 ## Rules
 
+- `sindri` below means `~/.local/state/sindri/bin/sindri`; it is not on PATH by default.
 - Read the app repository; write only `factory/stages/*.md` in the policy repository.
 - Every line you add cites a file, a commit or a pull request review in your report. No line from general habit.
 - The factory's own rules win over a prompt. Do not write a line that relaxes tests, CI or protected paths.

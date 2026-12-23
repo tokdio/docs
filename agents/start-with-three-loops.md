@@ -12,6 +12,7 @@ Give the person's factory three named loops: a direct fix, an urgent fix and a r
 
 ## Rules
 
+- `sindri` below means `~/.local/state/sindri/bin/sindri`; it is not on PATH by default.
 - Write only inside a clone of the policy repository. Never put `factory/` in an app repository.
 - Show every file and wait for a yes before you commit or push.
 - Never merge, post a `sindri:` comment, change `autonomy.toml` or print a token.

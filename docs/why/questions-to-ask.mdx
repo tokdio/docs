@@ -18,7 +18,7 @@ A limit the tool can edit is a suggestion. **sindri:** levels live in a policy r
 
 ## 3. What can it merge without a person?
 
-**sindri:** only its own pull request, at L3, with checks passed on that exact commit, and never on a protected path. It runs no deploys. [Gates](../concepts/autonomy-levels.mdx).
+**sindri:** only its own pull request, at L3, with checks passed on that exact commit, and never on a protected path. With the judge on, it also merges its own scoreboard pull request. It runs no deploys. [Gates](../concepts/autonomy-levels.mdx).
 
 ## 4. Can it weaken the checks to pass them?
 
@@ -34,7 +34,7 @@ A limit the tool can edit is a suggestion. **sindri:** levels live in a policy r
 
 ## 7. What happens when it fails?
 
-Silent retries and hand-finished runs hide the real rate. **sindri:** the run stops with its reason. Nobody finishes it by hand, except taking over a surrendered run, which counts as needing a person. [A hand-off](../use/hand-off.mdx).
+Silent retries and hand-finished runs hide the real rate. **sindri:** the run stops with its reason, and any retry the factory made is on the record. Our rule is that nobody finishes it by hand, except taking over a surrendered run, which counts as needing a person. [A hand-off](../use/hand-off.mdx).
 
 ## 8. Can we see afterwards what happened and why?
 

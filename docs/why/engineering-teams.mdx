@@ -12,7 +12,7 @@ import Status from '@site/src/components/Status';
 
 ## Can it merge something bad?
 
-It merges only its own pull request, only in a repository you set to L3, and only after every check passed on the exact head commit. The base branch must be protected with a required status check. Protected paths go to a person at every level. See [Autonomy levels](../concepts/autonomy-levels.mdx).
+It merges only its own pull request, only in a repository you set to L3, and only after every check passed on the exact head commit. The base branch must be protected with a required status check. Protected paths go to a person at every level. The one other merge is the factory's own bookkeeping: with the judge on, it merges its scoreboard pull request. See [Autonomy levels](../concepts/autonomy-levels.mdx).
 
 A change your tests do not catch can still merge at L3. Start at L1 and earn your own confidence in the tests.
 
@@ -40,7 +40,7 @@ The code the agent reads goes to the model provider you configured. Branches, pu
 
 ## What if it loops or fails?
 
-Red CI gets at most two fix rounds. A signal is resumed at most twice after a model or forge outage. Plan revisions are capped at three. A run has no time cap: you stop it with `sindri surrender`, which keeps the work, or `sindri abort`, which discards it. See [Stop or take over](../use/stop-or-take-over.mdx).
+Red CI gets at most two fix rounds. At L2 and above, a signal is resumed at most twice after a model or forge outage. Plan revisions are capped at three. A run has no time cap: you stop it with `sindri surrender`, which keeps the work, or `sindri abort`, which discards it. See [Stop or take over](../use/stop-or-take-over.mdx).
 
 A failure is loud. The run stops with its reason on the record.
 
@@ -68,6 +68,6 @@ Your code is ordinary commits on your forge, and your records are ordinary issue
 
 ## Limits to know first
 
-Forgejo is proven. GitHub is partly proven, at L2 at most, beside a home Forgejo. GitLab is unit-tested only. macOS is the proven host platform; Linux is early.
+Forgejo is proven. GitHub is partly proven, at L2 at most, beside a home Forgejo. GitLab has an adapter that no run uses yet. macOS is the proven host platform. There has been one real run on Linux so far, on our test repository.
 
 Next: [Results](results.mdx).

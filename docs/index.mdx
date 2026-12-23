@@ -52,7 +52,7 @@ policy repository. Code picks each next stage.
 | Loop | How it starts | What happens | A person |
 |---|---|---|---|
 | [Direct fix](blueprints/direct-fix.mdx) | The default loop, or the label `loop:direct-fix` | Build, then CI | Reads the pull request |
-| [Urgent bug](blueprints/urgent-bug.mdx) | The label `urgent` | Goes ahead of queued work, builds the smallest fix, alerts you | Told at once, and merges |
+| [Urgent bug](blueprints/urgent-bug.mdx) | The label `urgent` | Goes ahead of queued work, builds the smallest fix, alerts you | Told at once. Your level decides who merges |
 | [Researched fix](blueprints/researched-fix.mdx) | The label `loop:researched-fix` | Researches, posts a plan, builds that exact plan | Approves, revises or stops the plan |
 
 Each of the three has run end to end on our factory hosts, on a test
@@ -65,7 +65,7 @@ and had a green pull request 25 minutes after asking.
 | You need | Why |
 |---|---|
 | A git forge you control, with CI that passes on your base branch | CI is the only judge. Forgejo is proven. GitHub is partly proven. GitLab has an adapter that no run uses yet. See [Git providers](setup/git-providers.mdx) |
-| One Mac you can leave running, or several | The factory host. A Linux binary is released, with no real run on Linux yet |
+| One Mac you can leave running, or several | The factory host. A Linux binary is released, with one real run on Linux so far, on our test repository |
 | A coding agent that answers headless, and a container runtime | The agent builds and tests your app in containers |
 | An account for the model the agent calls | The factory does not supply one |
 | Early access | The release is not public. Ask on the [waiting list](https://tokdio.com/sindri/) and the binary comes with access |

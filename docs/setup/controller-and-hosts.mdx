@@ -12,7 +12,7 @@ import Status from '@site/src/components/Status';
 
 <Status level="partial">
 A one-machine estate and a several-host estate of Macs both work. A Linux
-x86_64 binary is released, with no real run on Linux yet.
+x86_64 binary is released, with one real run on Linux so far, on our test repository.
 </Status>
 
 ## Roles
@@ -43,7 +43,7 @@ ssh = "host-b"   # an alias of ~/.ssh/config, never user@host
 
 | Thing | Requirement |
 |---|---|
-| Machine | A Mac you can leave running, or a Linux x86_64 machine (🟡 no real run yet; it needs `/usr/bin/bwrap`, or agent turns run uncontained), reachable over SSH |
+| Machine | A Mac you can leave running, or a Linux x86_64 machine (🟡 one real run on Linux so far, on our test repository; it needs `/usr/bin/bwrap`, or agent turns run uncontained), reachable over SSH |
 | Agent | `pi` at `~/.local/bin/pi`, answering with no terminal, with a login for its model |
 | Containers | `docker` with a context named `colima-sindri`, `sindri` (Linux only, and everything in it is removed before each run), `colima` or `desktop-linux` (the first that exists), or the one you name in `SINDRI_DOCKER_CONTEXT` |
 | Tools | `git` on the path a non-interactive shell has |
