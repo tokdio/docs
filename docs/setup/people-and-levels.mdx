@@ -91,6 +91,13 @@ The review policy file names paths the factory must never merge on its own:
 
 Add your deploy and secret configuration. A pull request that touches a
 protected path always goes to you, at every level. Two optional keys,
-`escalate_paths` and `evidence_paths`, are unit-tested only.
+`escalate_paths` and `evidence_paths`, are unit-tested only. A database
+migration in a `db/migrate/` or `migrations/` folder needs a human commit before
+a merge, without any key (🟡 not yet seen on a real pull request).
+
+## Loops
+
+To choose how each kind of work runs, add a `factory/` folder to the same
+repository. See [Blueprints](../blueprints/index.mdx).
 
 Next: [Doctor](doctor.mdx).

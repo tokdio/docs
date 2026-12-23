@@ -1,6 +1,7 @@
 These live in your **policy repository**, which the factory's bots may only read.
 
-A missing or unparsable `inbox.toml` means nobody may ask. Turning the judge on or off can take up to fifteen minutes to be noticed.
+Loops live beside these files, in `factory/`; see
+[Blueprints](../blueprints/index.mdx). A missing or unparsable `inbox.toml` means nobody may ask. Turning the judge on or off can take up to fifteen minutes to be noticed.
 
 ### The review policy (JSON)
 

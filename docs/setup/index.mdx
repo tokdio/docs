@@ -28,7 +28,12 @@ in a repository of yours.
 | 4 | [People and levels](people-and-levels.mdx) | Who may ask, and how far the factory may go per repository |
 | 5 | [Doctor](doctor.mdx) | Whether the result is sound |
 
-`sindri setup` does all of it as one wizard. These guides explain what it asks
+Before you start, get the binary through early access
+(the [waiting list](https://tokdio.com/sindri/)). Your coding agent can walk the
+setup with you: see [Agent scripts](../agents/index.mdx).
+
+`sindri setup` does all of it as one wizard. Its `tick` step installs the
+scheduler that runs the inbox on each always-on host. These guides explain what it asks
 and what it writes, and they are what you read when you do a step by hand.
 
 ## The repositories
@@ -38,7 +43,7 @@ and what it writes, and they are what you read when you do a step by hand.
 | Records | One issue per signal, one comment per event | The factory's bots |
 | Conversations | One issue per question thread that no run owns | The factory's bots |
 | Scoreboard | `scoreboard.md`, one row per attempt | The factory's judge, through pull requests |
-| Policy | `autonomy.toml`, `inbox.toml`, `judge.toml` | **You only.** If a bot can push here, every repository drops to the lowest level |
+| Policy | `autonomy.toml`, `inbox.toml`, `judge.toml`, and your [loops](../blueprints/index.mdx) under `factory/` | **You only.** If a bot can push here, every repository drops to the lowest level |
 | Review policy | A file naming the paths only a person may merge | You |
 
 The records repository can be your copy of sindri itself, which is also where

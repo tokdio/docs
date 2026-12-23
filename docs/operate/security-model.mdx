@@ -26,6 +26,9 @@ Caution; no independent security review has been done.
 - Act on an edited comment, an issue retitled after assignment, or text holding
   an HTML comment opener.
 
+A repository your policy marks `disposable` is for tests: the factory never
+merges there.
+
 ## What a bot can do
 
 A bot has Write on the repositories you give it. It can push `sindri/<run>`
@@ -51,7 +54,10 @@ Known limits, as built:
   cannot be seen through the forge's API.
 - ⚠️ The agent holds its bot's token. Marks the agent writes (for example a
   roadmap ledger) are claims and are read again before they count.
-- 🟡 Contained turns, which limit what the agent's process can read on the host,
-  are off by default. `sindri reach` reports what a turn can read.
+- ⚠️ Containment limits what the agent's process can read on the host. It is on
+  by default on macOS hosts. 🟡 On Linux it is built with `bwrap`, with no real
+  run yet. A host that is not contained says so loudly, and
+  `~/.config/sindri/contain-off` turns it off. `sindri reach` reports what a turn
+  can read.
 
 Next: [Reference](../reference/index.mdx).

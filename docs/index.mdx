@@ -1,71 +1,89 @@
 ---
 id: index
 title: What sindri is
+description: A self-hosted software factory. You assign an issue, and a pull request comes back with your CI as the judge.
 slug: /
 feature: overview
-status_source: README.md "Status" (first estate)
+status_source: README.md "Status", docs/factory/blueprints.md
 ---
 
 import Status from '@site/src/components/Status';
 
-**At the end of this page you will know what sindri does, what it needs, and whether to try it.**
+**At the end of this page you will know what sindri does, what it needs, and where to read next.**
 
-sindri is a small, self-hosted software factory. A message comes in, a pull
-request comes out, and nobody attends the run.
+Small work waits. A bug has a clear cause, an upgrade is overdue, a test is
+missing, and each one needs a person to sit down, hold the context and finish
+it. A coding agent can write the change. Someone still has to start it, watch it
+and check what it claims.
 
-You say what you want, by assigning an issue to the factory or by sending a
-signal from a command line. A coding agent on one of your machines clones your
-repository fresh, makes the change, opens a pull request, and waits for your
-repository's own CI. The factory records every step on one issue per signal, and
-it stops and tells you when it cannot go on. You review and merge, unless you
-have chosen to let the factory merge its own green pull requests in a
-repository.
+sindri does that part. It is a self-hosted software factory. You say what you
+want, and a pull request comes back. Nobody attends the run. Your repository's
+own CI decides whether the work counts.
 
 <Status level="partial">
-sindri runs unattended on a small estate of Macs and is still being proven piece
-by piece. **Nobody but its author has set it up from scratch.** Every page here
-says what is proven; where a piece is partly proven or not built it carries a
-badge at the top, and the [roadmap](roadmap.mdx) lists what is open.
+sindri runs unattended on our own machines and is still being proven piece by
+piece. Nobody outside our team has set it up yet. Where a part is partly proven
+or not built, the page says so.
 </Status>
 
 ## How a signal becomes a pull request
 
-1. **A signal arrives.** An allowed person assigns an issue to the factory's bot
-   user, or runs `sindri signal` by hand.
-2. **A record opens.** One issue in your records repository carries every event
-   of this signal, one comment each.
-3. **A dwarf takes the job.** On a host (a machine you leave running), a coding
-   agent works in a fresh clone of your repository, with no personal
-   credentials.
+1. **You ask.** An allowed person assigns an issue to the factory's bot user, or
+   runs `sindri signal`.
+2. **A record opens.** One issue in your records repository holds every event of
+   this signal, one comment each.
+3. **A worker takes it.** On a host (a machine you leave running), a coding
+   agent works in a fresh clone of your repository, without your personal
+   credentials. On macOS hosts the agent's turn runs contained.
 4. **A pull request opens**, marked as work in progress until the factory is
    done with it.
-5. **Your CI judges it.** Only your repository's own checks count; the agent's
-   report of its own success does not.
-6. **The factory hands it to you**, or, in a repository you set to level L3
-   and only when every gate passes, merges it.
+5. **Your CI judges it.** The agent's own report of success does not count.
+6. **You get it**, with what CI showed. In a repository you set to level L3, the
+   factory merges it when every gate passes.
 
-The words in bold in later pages (controller, host, dwarf, workspace, base) are
-defined in [Vocabulary](concepts/vocabulary.mdx).
+When the factory cannot go on, it stops and says why. It never deploys, and a
+change to a protected path always goes to a person.
+
+## Three loops, chosen by you
+
+A loop is the path a piece of work takes. You describe loops in files in your
+policy repository. Code picks each next stage.
+
+| Loop | How it starts | What happens | A person |
+|---|---|---|---|
+| [Direct fix](blueprints/direct-fix.mdx) | The default loop, or the label `loop:direct-fix` | Build, then CI | Reads the pull request |
+| [Urgent bug](blueprints/urgent-bug.mdx) | The label `urgent` | Goes ahead of queued work, builds the smallest fix, alerts you | Told at once, and merges |
+| [Researched fix](blueprints/researched-fix.mdx) | The label `loop:researched-fix` | Researches, posts a plan, builds that exact plan | Approves, revises or stops the plan |
+
+Each of the three has run end to end on our factory hosts, on a test
+repository. In the recorded researched fix, a person wrote two short comments
+and had a green pull request 25 minutes after asking.
+[All loops](blueprints/index.mdx).
 
 ## What you need
 
 | You need | Why |
 |---|---|
-| A git forge you control, with CI that passes on your base branch | CI is the only judge. Forgejo is proven; GitHub is partly proven; GitLab is not built. See [Git providers](setup/git-providers.mdx) |
-| One Mac you can leave running, or several | The factory host. Linux hosts are untried |
+| A git forge you control, with CI that passes on your base branch | CI is the only judge. Forgejo is proven. GitHub is partly proven. GitLab has an adapter that no run uses yet. See [Git providers](setup/git-providers.mdx) |
+| One Mac you can leave running, or several | The factory host. A Linux binary is released, with no real run on Linux yet |
 | A coding agent that answers headless, and a container runtime | The agent builds and tests your app in containers |
 | An account for the model the agent calls | The factory does not supply one |
-
-## Licence
-
-sindri is released under the [PolyForm Shield License 1.0.0](https://polyformproject.org/licenses/shield/1.0.0/)
-(the `LICENSE` file in the sindri repository). It lets you use and modify it,
-but not to compete with it. This documentation's own licence is not decided yet.
+| Early access | The release is not public. Ask on the [waiting list](https://tokdio.com/sindri/) and the binary comes with access |
 
 ## Where to go next
 
-- Try it on one machine: [Quickstart](quickstart.mdx).
-- Understand it first: [Vocabulary](concepts/vocabulary.mdx) and [the rules](concepts/rules.mdx).
-- Look something up: [Reference](reference/index.mdx).
+- **Deciding whether to try it:** [Why teams choose sindri](why/index.mdx).
+- **Ready to try it:** [Quickstart](quickstart.mdx), one machine to a first pull
+  request.
+- **Shaping how work flows:** [Blueprints](blueprints/index.mdx).
+- **Letting your coding agent do the setup:** [Agent scripts](agents/index.mdx).
+- **Checking the details:** [the rules](concepts/rules.mdx), the
+  [security model](operate/security-model.mdx) and the [Reference](reference/index.mdx).
+
+## Licence
+
+sindri is released under the [PolyForm Shield License 1.0.0](https://polyformproject.org/licenses/shield/1.0.0/).
+You can run it and change it. You cannot sell it or a service built on it. This
+documentation is copyright tokdio.com, all rights reserved.
 
 Next: [Quickstart](quickstart.mdx).

@@ -44,7 +44,8 @@ a host that already took it stays on it until the next release.
 ## Cutting releases
 
 The first estate's CI cuts a release on every push to the main branch that
-changes code, building a universal macOS binary and `SHA256SUMS.txt`.
+changes code, building a universal macOS binary, a static Linux x86_64 binary
+(🟡 no real run on Linux yet) and `SHA256SUMS.txt`.
 
 <Status level="caution">
 That workflow is written for the first estate: its runner label, certificate
@@ -54,7 +55,10 @@ releases writes its own. Nothing publishes to GitHub or GitLab releases.
 
 ## Keep the inbox ticking
 
-`sindri inbox` makes one pass and exits. Run it every minute on each host. Where
+`sindri inbox` makes one pass and exits. Run it every minute on each host.
+`sindri tick install` writes the scheduler entry, `sindri tick status` shows it
+and `sindri tick remove` takes it away (🟡 unit-tested, not yet proven on a
+host). Setup's `tick` step runs it for you. By hand: where
 the host user is logged in at the screen, use a LaunchAgent; where another
 account holds the screen a LaunchAgent does not load, so use the user's
 crontab.

@@ -21,6 +21,10 @@ sindri doctor --json     # machine-readable
 sindri status --all      # each host: version, state, open records
 ```
 
+`doctor` also checks the inbox scheduler entry, each GitLab forge you added, and
+whether your `factory/` loops are valid (🟡 the last three are not yet seen on a
+host). `sindri blueprint check` checks the loops alone.
+
 `doctor` exits 1 on a failure. It warns, for example, when your release source
 names no clone of sindri, because a release is then verified by its checksum
 file alone and nothing says its commit was on a protected branch.
