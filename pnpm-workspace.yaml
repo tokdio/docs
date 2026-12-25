@@ -1,3 +1,6 @@
 allowBuilds:
   '@swc/core': true
   core-js: true
+overrides:
+  # CVE-2026-104848, CVE-2026-104849: @docusaurus/core 3.10.2 still asks for tinypool ^1
+  '@docusaurus/core>tinypool': 2.1.2
