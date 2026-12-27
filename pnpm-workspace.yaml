@@ -12,3 +12,5 @@ overrides:
   'parse5@<8.1.1': ^8.1.1
   # sockjs asks for ^8, which excludes the patched 11.x line.
   'uuid@<11.1.1': ^11.1.1
+  # @docusaurus/core asks for tinypool ^1, which excludes the patched 2.x line.
+  'tinypool@<2.1.2': ^2.1.2
