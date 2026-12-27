@@ -26,7 +26,7 @@ The `sindri` binary has no call home: its only network peers are the forges, the
 
 A run starts in a fresh clone with no personal credentials. By rule 5 it holds no personal credentials: the factory's are the bot's token and its SSH key, and the agent also has the model's. On macOS hosts the
 agent's turn runs contained by default, which limits what its process can read of
-the host's credentials and the factory's state. 🟡 Containment on Linux is built, with one real run on Linux so far, on our test repository. `sindri reach` reports, per path, what a turn can read or
+the host's credentials and the factory's state. 🟡 Containment on Linux is built. The factory takes real work on one Linux host since 25 December 2026, all of it in one repository. `sindri reach` reports, per path, what a turn can read or
 write, never the content.
 
 Next: [Operate](../operate/updates-and-releases.mdx).
