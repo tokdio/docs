@@ -19,7 +19,7 @@ pnpm typecheck
 pnpm agents       # check agents/*.md, write static/agents/ and static/llms.txt
 ```
 
-Node 20 or newer; pnpm from mise.
+Node 20.19 or newer; pnpm from mise.
 
 ## Rules for a page
 
