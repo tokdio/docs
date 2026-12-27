@@ -52,6 +52,8 @@ const sidebars: SidebarsConfig = {
         'use/instruct',
         'use/stop-or-take-over',
         'use/roadmap',
+        'use/red-base',
+        'use/fleet',
       ],
     },
     {
