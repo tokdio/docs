@@ -55,8 +55,9 @@ policy repository. Code picks each next stage.
 | [Urgent bug](blueprints/urgent-bug.mdx) | The label `urgent` | Goes ahead of queued work, builds the smallest fix, alerts you | Told at once. Your level decides who merges |
 | [Researched fix](blueprints/researched-fix.mdx) | The label `loop:researched-fix` | Researches, posts a plan, builds that exact plan | Approves, revises or stops the plan |
 
-Each of the three has run end to end on our factory hosts, on a test
-repository. In the recorded researched fix, a person wrote two short comments
+All three have run on our factory hosts, on a test repository. Direct fix and
+researched fix ran end to end. Urgent bug reached a pull request with green
+checks, and no real urgent bug has been merged yet. In the recorded researched fix, a person wrote two short comments
 and had a green pull request 25 minutes after asking.
 [All loops](blueprints/index.mdx).
 

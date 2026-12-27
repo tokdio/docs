@@ -27,12 +27,31 @@ dates. A loop is built when we have a failure it would remove.
 | [Red base](../use/red-base.mdx) | CI red on a listed branch | No | A person | <Badge level="partial" /> |
 | Dependency update | n/a | n/a | n/a | **Dropped** on 27 December 2026. We will not build it |
 | Vulnerability | A scanner finding | When there is no plain upgrade | A person | <Badge level="unbuilt" /> |
-| Flaky test | A test that fails and passes on one commit | No | A person | <Badge level="unbuilt" /> |
+| Flaky test | A check that fails and passes on one commit | No | A person | **Planned, not working yet** |
 | [Fleet change](../use/fleet.mdx) | A `fleet:` issue over several repositories | No | The level | <Badge level="partial" /> |
-| Cleanup | A schedule: dead code, old flags | Yes, the list | The level | <Badge level="unbuilt" /> |
-| Documentation drift | A schedule, or a merge that touches documented code | No | The level | <Badge level="unbuilt" /> |
-| Review follow-up | Findings on the factory's pull request | No | A person | <Badge level="partial" /> A person's comment starts a round. Findings from a review bot: <Badge level="unbuilt" /> |
-| Deploy watch | A new error soon after a deploy | No | A person | <Badge level="unbuilt" /> |
+| Cleanup | A schedule: unused code | Yes, the list | A person | **Planned, not working yet** |
+| Documentation drift | A schedule | No | A person | **Planned, not working yet** |
+| Review follow-up | Findings on the factory's pull request | No | A person | <Badge level="partial" /> A person's comment starts a round. Rounds for a review bot's comments: **Planned, not working yet** |
+| Deploy watch | A new production error | No | A person | **Planned, not working yet** |
+
+## Planned, not working yet
+
+None of these has run.
+
+- **Flaky test:** when one check has been seen to fail and then pass on two
+  commits, you will get one issue for it and a pull request that fixes the
+  cause, for you to merge.
+- **Cleanup:** you will get a list of unused code with the evidence for each
+  item, and after you approve it, a pull request that deletes only what is
+  listed.
+- **Documentation drift:** you will get a pull request that corrects documents
+  on setup, commands and settings where they disagree with the code.
+- **Deploy watch:** not a loop of its own. An issue for a production error will
+  carry a paragraph that asks the run to look first at what was merged just
+  before the error appeared.
+- **Review rounds:** when a review bot you named comments on lines of the
+  factory's pull request, one round will fix or decline each comment and say
+  which, and you will merge.
 
 At level L1 and above, repairing the factory's own failing pull request is a step inside every loop.
 

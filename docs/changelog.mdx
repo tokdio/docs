@@ -1,16 +1,27 @@
 ---
 id: changelog
 title: Changelog
-description: What changed for a person who uses sindri, from v0.1.161 to v0.1.243.
+description: What changed for a person who uses sindri, from v0.1.161 to v0.1.244.
 feature: releases
 status_source: docs/factory/releases.md
 ---
 
-**At the end you will know what changed from v0.1.161 to v0.1.243, 20 to 27 December 2026.**
+**At the end you will know what changed from v0.1.161 to v0.1.244, 20 to 27 December 2026.**
 
 Releases come with [early access](https://tokdio.com/sindri/). `sindri --version`
 says which release a host runs, and `sindri status --all` says it for every host.
 Items marked 🟡 are built and not yet proven on a real run.
+
+## v0.1.244
+
+27 December 2026.
+
+- 🟡 A run that was cut off because its host was down or asleep is recorded as a
+  host fault, not as a factory bug.
+- 🟡 The patrol alerts you when a host cannot run containers, and a passing
+  `sindri doctor` clears the fault.
+- 🟡 If the patrol cannot close a full daily issue, it no longer opens a new one
+  every round.
 
 ## v0.1.206 to v0.1.243
 
@@ -88,8 +99,9 @@ Items marked 🟡 are built and not yet proven on a real run.
 ### Shaping work
 
 - Loops: describe how each kind of work runs in `factory/` in your policy
-  repository. Direct fix, urgent bug and researched fix ran end to end on a test
-  repository.
+  repository. Direct fix and researched fix ran end to end on a test
+  repository. Urgent bug reached a green pull request there; no real urgent bug
+  has been merged yet.
 - Plan gates: a loop can post a plan and wait for `sindri: a`, `sindri: b` or
   `sindri: revise <what>`. The build starts from the approved text.
 - `sindri blueprint check` and `show`, and `sindri usage` to count signals per
