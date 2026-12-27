@@ -14,3 +14,7 @@ overrides:
   'uuid@<11.1.1': ^11.1.1
   # @docusaurus/core asks for tinypool ^1, which excludes the patched 2.x line.
   'tinypool@<2.1.2': ^2.1.2
+  # css-select, htmlparser2, cheerio and others ask for ^2 or ^3, which exclude the patched 4.x line.
+  'domutils@<4.1.0': ^4.1.0
+patchedDependencies:
+  domutils@4.1.2: patches/domutils@4.1.2.patch
