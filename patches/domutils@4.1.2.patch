@@ -1,0 +1,11 @@
+diff --git a/dist/index.js b/dist/index.js
+index 6ad123e0a01223041414bdc70c94fc6e0815e1c2..51927dbfca388325245f52563e87fa3253275fc4 100644
+--- a/dist/index.js
++++ b/dist/index.js
+@@ -5,4 +5,6 @@ export * from "./manipulation.js";
+ export * from "./querying.js";
+ export * from "./stringify.js";
+ export * from "./traversal.js";
++// Removed in 4.x; css-select and cheerio-select still call these on domutils.
++export { hasChildren, isCDATA, isComment, isDocument, isTag, isText, } from "domhandler";
+ //# sourceMappingURL=index.js.map
