@@ -6,7 +6,7 @@ feature: blueprints
 status_source: docs/factory/blueprints.md
 ---
 
-import Status from '@site/src/components/Status';
+import Status, {Badge} from '@site/src/components/Status';
 
 **At the end you will know which loop a task takes, what it can never skip, and how to turn blueprints on.**
 
@@ -29,9 +29,13 @@ in code cannot.
 | [Urgent bug](urgent-bug.mdx) | An `urgent` or `loop:urgent-bug` label | The smallest fix, with alerts to people | No plan. Your level decides who merges | Something is broken now |
 | [Researched fix](researched-fix.mdx) | A `loop:researched-fix` label | Research, post a plan, wait, build that plan | A listed person approves the plan | The cause or the fix is unclear |
 
-<Status level="proven">
-All three loops ran on factory hosts on 23 December 2026, on our test repository, up to a pull request with green checks. The urgent bug loop has not had a real bug merged yet.
-</Status>
+What has been seen of each, on factory hosts on 23 and 24 December 2026:
+
+| Loop | Mark | Seen |
+|---|---|---|
+| Direct fix | <Badge level="proven" /> | A real issue's pull request, merged by a person |
+| Urgent bug | <Badge level="partial" /> | Chosen by a person's `urgent` label, with its start alert, up to a pull request with green checks on our test repository. It was closed, not merged. No real urgent bug has been merged |
+| Researched fix | <Badge level="proven" /> | A plan revised once and approved, then built. A planned change has been merged |
 
 ## How a loop is chosen
 

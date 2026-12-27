@@ -1,16 +1,43 @@
 ---
 id: changelog
 title: Changelog
-description: What changed for a person who uses sindri, from v0.1.161 to v0.1.245.
+description: What changed for a person who uses sindri, from v0.1.161 to v0.1.247.
 feature: releases
 status_source: docs/factory/releases.md
 ---
 
-**At the end you will know what changed from v0.1.161 to v0.1.245, 20 to 27 December 2026.**
+**At the end you will know what changed from v0.1.161 to v0.1.247, 20 to 27 December 2026.**
 
 Releases come with [early access](https://tokdio.com/sindri/). `sindri --version`
 says which release a host runs, and `sindri status --all` says it for every host.
 Items marked 🟡 are built and not yet proven on a real run.
+
+## v0.1.247
+
+27 December 2026.
+
+- 🟡 At L3, when a check starts again because the factory takes the
+  work-in-progress mark off the pull request's title, the factory waits for it
+  and then judges again. Before, it handed the pull request to you.
+- 🟡 A pull request whose base branch changes during that wait is not merged.
+- 🟡 A host can be allowed to take new work on battery: `work_on_battery = true`
+  under `[this]` in its estate file. The patrol still alerts you that it is on
+  battery.
+
+## v0.1.246
+
+27 December 2026.
+
+- 🟡 The factory re-runs a failed CI run on a branch once per commit. It marks
+  the commit with a status named `sindri/rerun by ...`, so another part of the
+  factory does not run it again.
+- 🟡 On Forgejo, a re-run starts only the failed jobs and the jobs that depend
+  on them, so a deploy that passed is left alone. The whole run starts again in
+  a few cases, for example when a later job needs the run's artifacts.
+- 🟡 A [red base](use/red-base.mdx) whose issue could not be filed or assigned
+  is taken up again on the next round.
+- 🟡 Your abort wins over the resume that follows a maintenance window.
+- 🟡 `sindri doctor --hosts` reads the machine it runs on without SSH.
 
 ## v0.1.245
 
