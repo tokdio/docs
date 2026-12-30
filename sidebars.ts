@@ -38,6 +38,7 @@ const sidebars: SidebarsConfig = {
         'setup/git-providers',
         'setup/identity',
         'setup/people-and-levels',
+        'setup/choose-a-model',
         'setup/doctor',
       ],
     },
