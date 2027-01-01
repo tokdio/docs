@@ -1,7 +1,7 @@
 ---
 id: catalogue
 title: "The loop catalogue"
-description: Fifteen kinds of work, the path for each, and how far each one is.
+description: Sixteen kinds of work, the path for each, and how far each one is.
 feature: loop catalogue
 status_source: docs/design/blueprints.md
 ---
@@ -11,7 +11,8 @@ import {Badge} from '@site/src/components/Status';
 **At the end you will know which kinds of work have a path today and which are still a plan.**
 
 This is our plan for the factory's loops, with the state of each. There are no
-dates. A loop is built when we have a failure it would remove.
+dates. A new loop normally needs a failure we have measured. The planned loop
+below is the owner's exception.
 
 "Who merges" is the most a loop is meant to allow. Your repository's
 [level](../concepts/autonomy-levels.mdx) can always lower it.
@@ -19,26 +20,38 @@ dates. A loop is built when we have a failure it would remove.
 | Loop | Starts from | Plan approved by a person | Who merges | State |
 |---|---|---|---|---|
 | [Direct fix](direct-fix.mdx) | An issue or an error report | No | The level. A person for an error | <Badge level="proven" /> for issues. Error reports: <Badge level="partial" /> |
-| [Urgent bug](urgent-bug.mdx) | A person's `urgent` label | No | The level | <Badge level="proven" /> for the label. A severity rule: <Badge level="unbuilt" /> |
+| [Urgent bug](urgent-bug.mdx) | A person's `urgent` label | No | The level | <Badge level="partial" /> No real urgent bug merged yet. A severity rule: <Badge level="unbuilt" /> |
 | [Researched fix](researched-fix.mdx) | A label, or a direct fix that is unclear | Yes | The level | <Badge level="proven" /> |
-| Support ticket | A ticket with an error or steps to reproduce | When behaviour changes | A person | <Badge level="unbuilt" /> |
+| Support ticket | A ticket with an error or steps to reproduce | When behaviour changes | A person | <Badge level="partial" /> Built in the policy and the support job; no brief filed and no run yet |
 | Feature | A short request, shaped into a written proposal | Yes, by merging the proposal | The level | <Badge level="partial" /> |
-| [Roadmap](../use/roadmap.mdx) | A `roadmap:` issue | Already given | The level | <Badge level="partial" /> |
-| Red base | CI red on a listed branch | No | A person | <Badge level="partial" /> |
-| Dependency update | A failing dependency pull request | For a major version | The level | <Badge level="unbuilt" /> |
-| Vulnerability | A scanner finding | When there is no plain upgrade | A person | <Badge level="unbuilt" /> |
-| Flaky test | A test that fails and passes on one commit | No | A person | <Badge level="unbuilt" /> |
-| Fleet change | A `fleet:` issue over several repositories | Yes, on the first repository | The level | <Badge level="partial" /> |
-| Cleanup | A schedule: dead code, old flags | Yes, the list | The level | <Badge level="unbuilt" /> |
-| Documentation drift | A schedule, or a merge that touches documented code | No | The level | <Badge level="unbuilt" /> |
-| Review follow-up | Findings on the factory's pull request | No | A person | <Badge level="partial" /> |
-| Deploy watch | A new error soon after a deploy | No | A person | <Badge level="unbuilt" /> |
+| [Roadmap](../use/roadmap.mdx) | A `roadmap:` issue | Already given | The level | <Badge level="proven" /> Two changes at once is built, not yet seen on a host |
+| [Red base](../use/red-base.mdx) | CI red on a listed branch | No | A person | <Badge level="partial" /> On for several repositories; no base healed yet |
+| Dependency update | A weekly finding: outdated, near its end, or pins that disagree | Yes, for a breaking change | The level for a routine batch, otherwise a person | **Planned, not running yet.** One report was made by hand on 1 January 2027; nothing is scheduled or filed |
+| Vulnerability | A scanner finding | When there is no plain upgrade | A person | <Badge level="partial" /> A plain upgrade runs as a direct fix. The plan loop for a finding with no fixed version is set up; none filed yet |
+| Flaky test | A check that fails and passes on one commit | No | A person | <Badge level="partial" /> A no-change report was produced; no fix yet. Off until you set it |
+| [Fleet change](../use/fleet.mdx) | A `fleet:` issue over several repositories | No | The level | <Badge level="partial" /> |
+| Cleanup | A schedule: unused code | Yes, the list | The level | <Badge level="proven" /> From a hand-filed issue through an approved list to a merge. The scheduled run has not been seen |
+| Documentation drift | A schedule | No | The level | <Badge level="proven" /> From a hand-filed issue to a merge. The scheduled run has not been seen |
+| Tests that check nothing | A person's `loop:tests` label | No | The level | <Badge level="partial" /> A proving-ground pull request repaired tests and was closed unmerged. No merged run yet. Do not use the label on a repository at L3 |
+| Review follow-up | Findings on the factory's pull request | No | A person | <Badge level="partial" /> A person's comment starts a round. A named reviewer's comments start one round; seen to run, no fix pushed yet |
+| Deploy watch | A new production error | No | A person | <Badge level="proven" /> Runs as a direct fix. Two real errors read the releases before them |
+
+## Planned, not running yet
+
+- **Dependency update:** planned again on 28 December 2026. A weekly finding
+  will name outdated packages, a package or runtime near its end, or pins that
+  disagree. A breaking change gets an OpenSpec change that you merge; a routine
+  batch follows the repository's level. One report was made by hand on
+  1 January 2027; nothing is scheduled or filed.
 
 At level L1 and above, repairing the factory's own failing pull request is a step inside every loop.
 
-The first three rows are blueprint loops you can write today. Roadmap, red base,
-fleet change and review follow-up work through their own paths, outside the
-blueprint files. A person can already send a review comment back as an
-[instruction](../use/instruct.mdx).
+Direct fix, urgent bug, researched fix, cleanup, documentation drift and tests
+that check nothing are loops in your blueprint tree. Flaky test takes a loop
+named `flaky-test` when your blueprint has one. Roadmap, fleet change and review
+follow-up work through their own paths, outside the blueprint files. So does
+red base, though its run also takes a loop named `red-base` when your blueprint
+has one (🟡 not yet seen on a host). A person can already send a review comment
+back as an [instruction](../use/instruct.mdx).
 
 Next: [Write your own loop](write-your-own.mdx)

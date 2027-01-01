@@ -1,0 +1,80 @@
+---
+id: red-base
+title: Fix a red base branch
+feature: red base
+status_source: docs/factory/red-base.md
+---
+
+import Status from '@site/src/components/Status';
+
+**At the end you will have told the factory which branches to watch, so that a red one gets a fix for you to merge.**
+
+<Status level="partial">
+Built and tested against stand-ins. On 27 December 2026 a factory host saw our
+test repository red, filed an issue and started a run. That failure was there on
+purpose and the run changed nothing. We have not yet seen a fix merged.
+</Status>
+
+When CI on a main branch turns red, every pull request on top of it inherits the
+failure. With this turned on, the factory notices, files an issue and prepares a
+fix. A person merges it.
+
+## Turn it on
+
+Add `red-base.toml` to your policy repository:
+
+```toml
+every = "10m"                  # how often to look; at least 5m
+
+[repo."alex/app"]
+host = "host-a"                # the one host that watches it
+branch = "main"                # required
+ignore = ["Deploy *"]          # optional: check names that do not count
+```
+
+- `host` must be a host in your `estate.toml`. That host must run
+  `sindri inbox`, which starts the round when it is due.
+- For several branches, use `branches = ["develop", "main"]` in place of
+  `branch`. While an earlier one is red, a later one files nothing.
+- The repository's [level](../concepts/autonomy-levels.mdx) must be L1 or above.
+  At L0 the round only says what it would file.
+- The bots must not be able to push to the policy repository. A missing file, an
+  unknown key or a wrong value turns the whole file off. There is no key that
+  merges or sets a level.
+
+To see what a round would do without writing anything, run this on the host:
+
+```bash
+sindri red-base --dry-run
+```
+
+## What happens
+
+1. The host reads push CI on the tip of each listed branch. Pull request checks
+   do not count.
+2. A failure must show on two rounds of the same commit. At L2 and above the
+   failed runs are then re-run once. If they pass, it is noted as flaky and
+   nothing is filed.
+3. The host files one issue for each stretch of red, titled
+   `red base: <branch> at <sha>: <first failed check>`, and assigns it to its
+   own bot.
+4. A run starts. Its task is written by the factory from the failed checks and
+   their logs. Text typed into the issue does not reach the agent.
+5. The pull request waits for you. The factory never merges it, at any level.
+
+While a [roadmap](roadmap.mdx) in the repository is still working, nothing is
+filed.
+
+## What you can do
+
+- **Merge the fix.** Nothing more is filed until the branch has been green again.
+- **Fix it yourself.** If the branch turns green before a run starts, the factory
+  closes its issue with a comment.
+- **Close the issue.** The factory comments once, then leaves the branch alone
+  until it has been green again.
+
+If your [blueprint](../blueprints/index.mdx) has a loop named `red-base`, the run
+takes it, and its stage prompt is added to the task. A `loop:red-base` label on
+an issue is refused.
+
+Next: [One change across repositories](fleet.mdx).

@@ -10,7 +10,7 @@ import Status, {Badge} from '@site/src/components/Status';
 **At the end you will know what is not built, not yet proven, or not decided.**
 
 <Status level="partial">
-Read from the project's open-work list as of 2026-12-23. Nothing here is a
+Read from the project's open-work list as of 2026-12-27. Nothing here is a
 promise or a date.
 </Status>
 
@@ -21,25 +21,38 @@ promise or a date.
 | A person outside our team sets sindri up | <Badge level="unbuilt"/> Nobody has. The setup wizard ran against a throwaway Forgejo, and no signal there ended in a pull request |
 | Public releases | <Badge level="unbuilt"/> Access is early access, through the [waiting list](https://tokdio.com/sindri/) |
 | GitHub | <Badge level="partial"/> Capped at L2. Surrender, abort, resume, the review gate and intake from an issue are unseen |
-| GitLab | <Badge level="partial"/> Adapter built and unit-tested. No run uses it |
-| Linux hosts | <Badge level="partial"/> A binary is released, with one real run on Linux so far, on our test repository |
+| GitLab | <Badge level="partial"/> The adapter is built and passes its check on gitlab.com. No run uses it |
+| Linux hosts | <Badge level="partial"/> A binary is released. The factory takes real work on one Linux host since 25 December 2026, all of it in one repository |
 | An estate with no Forgejo | <Badge level="unbuilt"/> Not built |
 
 ## Built, proven only in part
 
-- **Loops beyond the first three.** Twelve more are planned, from support tickets
-  to dependency updates. The first three ran end to end on a test repository.
+- **Loops beyond the first three.** Eleven more are planned or built in part,
+  from support tickets to a watch after deploys. Of the first three, direct fix
+  and researched fix have each had a change merged. Urgent bug has reached a
+  green pull request on our test repository, and none has been merged. See the
+  [catalogue](blueprints/catalogue.mdx).
 - **OpenSpec roadmaps** (one change per signal, with the factory merging at L3):
-  a retry, a stale step, the end of an epic and a revival are not yet seen.
-- **One change across repositories** (fleet), **the red base** and **replay**:
-  built, not proven on a host.
-- **Healing a failed run at F1**: the main paths are seen. Merging its own heal
-  fix (F2) is not built.
+  a retry, the end of an epic and a revival are seen. A stale or orphaned step
+  and a version refusal are not.
+- **One change across repositories** (fleet): seen once on a real host, with two
+  repositories.
+- **The red base:** on for real repositories. A host has filed one issue and run
+  it. No red branch has been fixed by it yet.
+- **Replay:** run on real hosts. The first comparison of two models was stopped
+  part way and supports no result.
+- **Healing a failed run at F1**: the main paths are seen. The stops for a
+  repeated failure and a spent budget are not. Merging its own heal fix (F2) is
+  not built.
 - **Questions and alerts**: some questions seen on real records; most alerts are
   unit-tested only.
-- **Outage handling** and **the local verify**: built in part.
-- **L3 review rules**: a changed result went to the owner; the other rules are not
-  seen on a real pull request.
+- **Outage handling:** built in part. A real forge outage in the factory's later
+  finishing step is not seen.
+- **The local verify:** built in part, and on for the factory's own repository
+  only.
+- **L3 review rules:** a changed result and a database migration have each sent
+  a pull request to a person. The optional list of paths that always do is not
+  seen.
 - **Earning and demotion of levels**, and `host_failover` at L2: not built.
 
 ## Ideas read from other factories

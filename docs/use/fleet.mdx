@@ -1,0 +1,77 @@
+---
+id: fleet
+title: One change across repositories
+feature: fleet change
+status_source: docs/factory/fleet.md
+---
+
+import Status from '@site/src/components/Status';
+
+**At the end you will have asked for the same change in several repositories with one issue.**
+
+<Status level="partial">
+Seen once on a real host, on 27 December 2026: one issue, two repositories, and
+one small pull request with green CI in each. Neither was merged by the factory.
+More repositories and a larger change have not been tried.
+</Status>
+
+A **fleet** is one issue that holds a task and a list of repositories. The
+factory makes one pull request per repository, one at a time, and keeps one table
+of how each ended.
+
+## Write the issue
+
+Title it `fleet: <name>`. In the body, put the task first, then a line that says
+`Repositories:`, then one line per repository:
+
+```markdown
+Add an .editorconfig to {repo}, matching the style the code already has.
+
+Repositories:
+- alex/app
+- alex/site
+- alex/tools @ develop
+```
+
+- List 2 to 20 repositories on your home Forgejo, all served by the same host.
+- `@ <branch>` names the base. Without it, the base is the one `inbox.toml`
+  gives, else the repository's default branch.
+- `{repo}` and `{base}` in the task are filled in for each entry.
+
+Assign the issue to a host's bot and one allowed person. You, as author, and the
+person who assigns it must each be allowed for the issue's own repository and for
+every listed one. If one entry fails, the whole fleet is refused and the reply
+names each problem.
+
+To check an issue before you assign the bot, run this on the host:
+
+```bash
+sindri fleet-check alex/ops#12
+```
+
+It writes nothing.
+
+## What happens
+
+1. The bot answers once with every entry, its base and its
+   [level](../concepts/autonomy-levels.mdx). Nothing starts in that pass.
+2. It starts one signal at a time. The next starts when the one before has
+   ended, however it ended, and whether or not you have merged it.
+3. Each pull request follows its own repository's level. There is no plan to
+   approve.
+4. Each entry ends as delivered, no change or stopped. When all have ended, the
+   issue gets a table.
+5. The issue is closed when every entry is merged or needed no change.
+   Otherwise it stays open and names what needs you.
+
+## While it runs
+
+- `sindri: status` on the fleet issue answers with the table.
+- To stop it, unassign the bot or close the issue. No further entry starts. A run
+  already going carries on; stop it on its own record.
+- `sindri: resume`, `merge`, `surrender` and `abort` on the fleet issue do
+  nothing but point you to each entry's record. Use them there.
+- Editing the issue after the first answer pauses the fleet until you restore the
+  text.
+
+Next: [Concepts](../concepts/vocabulary.mdx).

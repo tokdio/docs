@@ -1,22 +1,255 @@
 ---
 id: changelog
 title: Changelog
-description: What changed for a person who uses sindri, from v0.1.161 to v0.1.205.
+description: What changed for a person who uses sindri, from v0.1.161 to v0.1.284.
 feature: releases
 status_source: docs/factory/releases.md
 ---
 
-**At the end you will know what changed from v0.1.161 to v0.1.205, 20 to 23 December 2026.**
+**At the end you will know what changed from v0.1.161 to v0.1.284, 20 December 2026 to 1 January 2027.**
 
 Releases come with [early access](https://tokdio.com/sindri/). `sindri --version`
 says which release a host runs, and `sindri status --all` says it for every host.
 Items marked 🟡 are built and not yet proven on a real run.
 
-## Shaping work
+## v0.1.284
+
+1 January 2027.
+
+- 🟡 Release notes list each change once, and the public mirror's notes carry
+  no private links.
+
+## v0.1.280 to v0.1.283
+
+31 December 2026.
+
+- 🟡 A delivered pull request whose checks fail gets one automatic fix round.
+  It reads the failed check names and log excerpts, changes only that pull
+  request's files, and a person still merges.
+- 🟡 Red base reads a red base behind a commit with no check on it, names the
+  failed examples and when they failed in the fix request, and keeps an open
+  red-base issue from starting a second fix through a roadmap.
+- 🟡 A roadmap holds only the branch it builds on.
+
+## v0.1.269 to v0.1.279
+
+29 to 30 December 2026.
+
+- 🟡 Picture uploads take only pictures named in the pull request text from the
+  run folder or its scratch folder, not the clone or certificate.
+- 🟡 Self-update reads a public release repository without a token file. A
+  release can be mirrored to a public repository, and a host checks its
+  checksums.
+- 🟡 Release files are smaller and strip local paths.
+- Roadmap reads `base_blocks_outdated` from `autonomy.toml` when the forge
+  cannot say whether a base blocks outdated branches.
+- 🟡 A fix round is judged against the commit the branch starts from.
+
+## v0.1.254 to v0.1.268
+
+28 December 2026.
+
+- `sindri index fill` builds the host's rebuildable copy of the records in
+  SQLite. Nothing reads it yet.
+- 🟡 With `self_review_rounds` above 0, a fresh read-only reviewer reads the
+  change before the push and gives its findings to the builder. It stops no
+  push and no merge.
+- 🟡 A loop can set its highest autonomy level (`ceiling`), and a run in a
+  repository above it waits for a person. A plan gate keeps the same level for
+  its later stage.
+- 🟡 Shared skills in `factory/skills/<name>/` of the policy repository reach
+  every turn that has tools. A repository's own skill of the same name wins, a
+  mistake in one skill leaves only that skill out, and two skills ship for
+  unattended runs: `prove-a-test-can-fail` and `find-the-cause-first`.
+- 🟡 The judge asks you once per record when a weakened check left a question,
+  removes its own waiting label when every key has a verdict, and waits when
+  its own CI result is red and it could not read the branch head.
+- 🟡 The judge decides by fixed rules in code where the facts are clear. The
+  factory does not suggest again what you declined. Runs stopped by an outage
+  start again by themselves.
+- 🟡 A run restarted after an outage keeps the model that was checked, and a
+  resume keeps its chosen fallback model.
+- 🟡 When a model provider's limit stops a run and names no time to try again,
+  the factory waits an hour, then twice as long after each failed try, up to a
+  day.
+- 🟡 A conflicting pull request says once that it waits for a free slot.
+- 🟡 Every resume after a wait asks first whether the run is wanted, and a run
+  nobody wants does not start again after an outage. A close you made on a
+  reverted fix stands.
+- 🟡 A reply away from your home forge carries no host, bot, repository or
+  record name of your estate.
+- 🟡 An instruction on a quoted comment starts no extra round, a comment whose
+  round started starts no second one, and an instruction that found the host
+  busy starts later.
+- 🟡 An inbox pass reads closed pull requests once instead of once per record.
+- 🟡 A person's start or resume is told apart from the factory's own.
+- Release notes are written for a person who runs the factory. A long body or
+  fence cannot hold them up, and a change with no note stands by its title.
+
+## v0.1.248 to v0.1.253
+
+27 December 2026.
+
+- 🟡 Flaky test: when a check fails and then passes on two commits inside
+  `flaky_days`, the factory files one issue per repository and check, and a
+  person merges. A first turn that deletes or skips a test is not pushed. A
+  filing that failed part way is taken up again.
+- 🟡 Review rounds: a repository that names a reviewer in `follow.toml` gets
+  one round that answers each line comment and posts one summary. The factory
+  does not merge over a named reviewer's finding; a run with a review round is
+  merged by a person at every level.
+- 🟡 Red base can end as no change and says what that leaves: the issue stays
+  open and holds later reds of its branch until you close it. A close you make
+  on a green tip ends the stretch, and an open issue's tip is read again so the
+  next red is filed. A newer red tip gets its own issue only when it shares a
+  red check, and a failed fix no longer holds later branches.
+- 🟡 At L3 the factory reads a named reviewer's findings again just before the
+  merge.
+- 🟡 An environment override that differs from the estate file stops the
+  command and names the key and the cure. An equal one only warns.
+- 🟡 A roadmap can build two ready changes at once, with a stop and a resume
+  for each change. A second start waits until the base blocks outdated branches.
+- 🟡 A roadmap line can say what it needs: `needs:<a>,<b>` or `needs:none`.
+  A line without it needs the one before, and the ledger is kept by change
+  name.
+- 🟡 The estate file is the only source of estate names. A machine with no
+  estate file is told to run `sindri setup`.
+- 🟡 Roadmap reads whether a base blocks outdated branches; `roadmap-check`
+  prints it, and nothing acts on it yet.
+- 🟡 A bot token made by `sindri setup` can read its notifications, so the
+  inbox works.
+- 🟡 Patrol reads a replay trial's pause from its own record repository and runs
+  one round at a time.
+- 🟡 Setup, the README and the usage text name the documentation site.
+- 🟡 A change you revived is treated as yours, and one finished elsewhere is
+  counted when its turn comes. A person's resume is watched by the signal loop.
+
+## v0.1.247
+
+27 December 2026.
+
+- 🟡 At L3, when a check starts again because the factory takes the
+  work-in-progress mark off the pull request's title, the factory waits for it
+  and then judges again. Before, it handed the pull request to you.
+- 🟡 A pull request whose base branch changes during that wait is not merged.
+- 🟡 A host can be allowed to take new work on battery: `work_on_battery = true`
+  under `[this]` in its estate file. The patrol still alerts you that it is on
+  battery.
+
+## v0.1.246
+
+27 December 2026.
+
+- 🟡 The factory re-runs a failed CI run on a branch once per commit. It marks
+  the commit with a status named `sindri/rerun by ...`, so another part of the
+  factory does not run it again.
+- 🟡 On Forgejo, a re-run starts only the failed jobs and the jobs that depend
+  on them, so a deploy that passed is left alone. The whole run starts again in
+  a few cases, for example when a later job needs the run's artifacts.
+- 🟡 A [red base](use/red-base.mdx) whose issue could not be filed or assigned
+  is taken up again on the next round.
+- 🟡 Your abort wins over the resume that follows a maintenance window.
+- 🟡 `sindri doctor --hosts` reads the machine it runs on without SSH.
+
+## v0.1.245
+
+27 December 2026.
+
+- 🟡 A run that changed nothing and wrote its reason in the pull request text is
+  read as a no-change answer, not as a factory fault.
+- 🟡 A run that its host took down is resumed once by that host, at
+  [level](concepts/autonomy-levels.mdx) L2 and above.
+
+## v0.1.244
+
+27 December 2026.
+
+- 🟡 A run that was cut off because its host was down or asleep is recorded as a
+  host fault, not as a factory bug.
+- 🟡 The patrol alerts you when a host cannot run containers, and a passing
+  `sindri doctor` clears the fault.
+- 🟡 If the patrol cannot close a full daily issue, it no longer opens a new one
+  every round.
+
+## v0.1.206 to v0.1.243
+
+23 to 27 December 2026.
+
+### Across several hosts
+
+- A busy host hands a waiting issue to a free one. 🟡 A free host also takes over
+  from a host that has gone silent.
+- 🟡 Each host publishes what it serves and whether it is free; `sindri board`
+  shows it.
+- 🟡 `sindri pace <0-100>` limits how much of your capacity starts new work.
+- A host updates itself while its runs go on.
+- 🟡 A host on battery starts no new work and says so.
+- A Linux binary is published beside the macOS one, and a Linux host has
+  installed it.
+
+### Asking for work
+
+- 🟡 A roadmap line can name its model (`model:<alias>`).
+- 🟡 `red-base.toml` can list several branches for a repository, and a red base
+  can take a `red-base` loop from your blueprint.
+- 🟡 A revived roadmap change is sent again without being refused as a repeat.
+- 🟡 When a run asks for a plan and one is queued, its record closes quietly in
+  place of alerting you.
+
+### What the factory follows
+
+- 🟡 The factory follows a repository's own pull request standard
+  (`pr-standard.json` and its template). It uploads the pictures the standard
+  asks for, and a screen change without them goes to you.
+- You can set how old a package version must be (`packages.toml`). The agent is
+  told, and the runner checks lockfiles before it pushes. 🟡 A merge you ask for
+  by hand respects the same check.
+- 🟡 Rebasing a branch no longer counts as the person's commit that a database
+  migration needs before a merge.
+
+### Notes and alerts
+
+- 🟡 Each person chooses what mentions them (`notify.toml`), and can ask for a
+  daily list of what waits on them.
+- 🟡 A host that goes silent mentions a person, whatever they left out.
+- 🟡 A long command that is still running is not reported as a stall so soon.
+- 🟡 A red CI on the factory's own merge is re-run once before you are told.
+
+### Failures and checks
+
+- 🟡 A host checks that its containers can see the work folder before an agent
+  starts, and stops with a host fault if they cannot.
+- 🟡 If the local check cannot run because containers are down, the branch is
+  pushed and CI judges it.
+- 🟡 You can list MCP servers every host must have (`mcp.toml`); `sindri doctor`
+  and the patrol check them.
+- 🟡 A server error when opening the pull request is named as a forge outage.
+- A model quota refused before the first turn is classed as a spent quota.
+
+### Measuring and auditing
+
+- Every ending records how long the attempt took. 🟡 The time is added to
+  Forgejo's time tracker. A roadmap change you merge says how long it was built
+  and how long it waited for you.
+- `sindri audit <folder> --out <dir>` runs three scanners over a copy of a folder,
+  in containers with no network, and writes a report. It has run on one of our
+  repositories.
+
+### Other forges
+
+- 🟡 On GitHub a pull request stays a draft until the factory is done with it, and
+  onboarding reads CI files there and on GitLab.
+
+## v0.1.161 to v0.1.205
+
+20 to 23 December 2026.
+
+### Shaping work
 
 - Loops: describe how each kind of work runs in `factory/` in your policy
-  repository. Direct fix, urgent bug and researched fix ran end to end on a test
-  repository.
+  repository. Direct fix and researched fix ran end to end on a test
+  repository. Urgent bug reached a green pull request there; no real urgent bug
+  has been merged yet.
 - Plan gates: a loop can post a plan and wait for `sindri: a`, `sindri: b` or
   `sindri: revise <what>`. The build starts from the approved text.
 - `sindri blueprint check` and `show`, and `sindri usage` to count signals per
@@ -27,7 +260,7 @@ Items marked 🟡 are built and not yet proven on a real run.
   decisions.
 - 🟡 A base branch that goes red can be filed as an issue and fixed.
 
-## Safety
+### Safety
 
 - The agent's turn runs contained by default on macOS hosts.
 - Nothing is merged in a repository your policy marks disposable.
@@ -35,7 +268,7 @@ Items marked 🟡 are built and not yet proven on a real run.
   merge.
 - 🟡 A hand-off says when your review was already requested.
 
-## Running more, and longer
+### Running more, and longer
 
 - A repository with a dev container can take extra slots, so one host runs
   several changes at once.
@@ -44,7 +277,7 @@ Items marked 🟡 are built and not yet proven on a real run.
 - 🟡 A resumed run is told what the earlier attempts said and tried.
 - A later merge of a caught-up pull request works at L3, after fix rounds too.
 
-## Failures and outages
+### Failures and outages
 
 - A spent model quota is its own failure class. 🟡 It holds new starts on that
   provider and alerts once.
@@ -52,19 +285,19 @@ Items marked 🟡 are built and not yet proven on a real run.
 - A run that already has an open pull request adopts it instead of failing.
 - A check that never reports is started once with an empty commit.
 
-## Operating your factory
+### Operating your factory
 
 - The patrol, `brokk`, reports which hosts are alive, behind or refusing work.
 - `sindri maintenance on|off|status` holds new runs during work on your estate.
 - 🟡 `sindri tick install` and setup's `tick` step install the inbox schedule.
 - Hosts can be marked as on demand, so they need no inbox schedule.
 
-## Forges and platforms
+### Forges and platforms
 
 - A static Linux x86_64 binary is released. 🟡 There has been one real run on Linux so far, on our test repository.
 - 🟡 GitLab: the adapter, setup and doctor. No run uses it yet.
 
-## Measuring
+### Measuring
 
 - Every release publishes `reference.json`, from which these docs render their
   reference.

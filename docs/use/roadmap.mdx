@@ -10,9 +10,9 @@ import Status from '@site/src/components/Status';
 **At the end you will have handed the factory an ordered list of changes and know how to read and restart it.**
 
 <Status level="partial">
-Seen in part on real hosts, merges at L3 included. A retry, a stale or orphaned
-step, a version refusal, the end of an epic and a revival by `sindri: resume`
-are not yet seen on a host.
+Seen on real hosts: merges at L3, a retry, the end of an epic and a revival by
+`sindri: resume`. A stale or orphaned step and a version refusal are not yet
+seen.
 </Status>
 
 If your repository uses [OpenSpec](https://github.com/Fission-AI/OpenSpec), you
@@ -50,8 +50,8 @@ proof: before the next child the factory reads every change it counts as merged
 again from its record and pull request.
 
 For the same change in several repositories, open a `fleet: <name>` issue with
-the text and a list of repositories. 🟡 Built and unit-tested, not yet proven on
-a host.
+the text and a list of repositories: see [One change across
+repositories](fleet.mdx). 🟡 Seen once on a real host, with two repositories.
 
 ## Stops, and restarting
 
@@ -65,4 +65,4 @@ and stops the epic. Merge it yourself.
 A repository renamed or transferred during a roadmap stops the epic for good;
 open a new `roadmap:` issue.
 
-Next: [Concepts](../concepts/vocabulary.mdx).
+Next: [Fix a red base branch](red-base.mdx).
