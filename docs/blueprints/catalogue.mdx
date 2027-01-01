@@ -26,23 +26,23 @@ below is the owner's exception.
 | Feature | A short request, shaped into a written proposal | Yes, by merging the proposal | The level | <Badge level="partial" /> |
 | [Roadmap](../use/roadmap.mdx) | A `roadmap:` issue | Already given | The level | <Badge level="proven" /> Two changes at once is built, not yet seen on a host |
 | [Red base](../use/red-base.mdx) | CI red on a listed branch | No | A person | <Badge level="partial" /> On for several repositories; no base healed yet |
-| Dependency update | A weekly finding: outdated, near its end, or pins that disagree | Yes, for a breaking change | The level for a routine batch, otherwise a person | **Planned, not running yet** (OD-116). The policy loop and weekly job are built, not deployed |
+| Dependency update | A weekly finding: outdated, near its end, or pins that disagree | Yes, for a breaking change | The level for a routine batch, otherwise a person | **Planned, not running yet.** One report was made by hand on 1 January 2027; nothing is scheduled or filed |
 | Vulnerability | A scanner finding | When there is no plain upgrade | A person | <Badge level="partial" /> A plain upgrade runs as a direct fix. The plan loop for a finding with no fixed version is set up; none filed yet |
-| Flaky test | A check that fails and passes on one commit | No | A person | <Badge level="partial" /> A no-change report was produced; no fix yet. Off in every repository |
+| Flaky test | A check that fails and passes on one commit | No | A person | <Badge level="partial" /> A no-change report was produced; no fix yet. Off until you set it |
 | [Fleet change](../use/fleet.mdx) | A `fleet:` issue over several repositories | No | The level | <Badge level="partial" /> |
 | Cleanup | A schedule: unused code | Yes, the list | The level | <Badge level="proven" /> From a hand-filed issue through an approved list to a merge. The scheduled run has not been seen |
 | Documentation drift | A schedule | No | The level | <Badge level="proven" /> From a hand-filed issue to a merge. The scheduled run has not been seen |
-| Tests that check nothing | A person's `loop:tests` label | No | A person | <Badge level="partial" /> A proving-ground pull request repaired tests and was closed unmerged. No merged run yet |
+| Tests that check nothing | A person's `loop:tests` label | No | The level | <Badge level="partial" /> A proving-ground pull request repaired tests and was closed unmerged. No merged run yet. Do not use the label on a repository at L3 |
 | Review follow-up | Findings on the factory's pull request | No | A person | <Badge level="partial" /> A person's comment starts a round. A named reviewer's comments start one round; seen to run, no fix pushed yet |
 | Deploy watch | A new production error | No | A person | <Badge level="proven" /> Runs as a direct fix. Two real errors read the releases before them |
 
 ## Planned, not running yet
 
-- **Dependency update:** planned again (OD-116). A weekly finding will name
-  outdated packages, a package or runtime near its end, or pins that disagree.
-  A breaking change gets an OpenSpec change that you merge; a routine batch
-  follows the repository's level. The policy loop and weekly job are built, but
-  nothing is deployed or filed yet.
+- **Dependency update:** planned again on 28 December 2026. A weekly finding
+  will name outdated packages, a package or runtime near its end, or pins that
+  disagree. A breaking change gets an OpenSpec change that you merge; a routine
+  batch follows the repository's level. One report was made by hand on
+  1 January 2027; nothing is scheduled or filed.
 
 At level L1 and above, repairing the factory's own failing pull request is a step inside every loop.
 
