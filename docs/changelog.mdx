@@ -64,13 +64,14 @@ Items marked 🟡 are built and not yet proven on a real run.
 - 🟡 The judge asks you once per record when a weakened check left a question,
   removes its own waiting label when every key has a verdict, and waits when
   its own CI result is red and it could not read the branch head.
-- 🟡 The judge decides by code, a dropped run keeps the class it ended with,
-  and the factory looks back at its own results without asking again what you
-  declined. Outage stops start again by themselves.
+- 🟡 The judge decides by fixed rules in code where the facts are clear. The
+  factory does not suggest again what you declined. Runs stopped by an outage
+  start again by themselves.
 - 🟡 A run restarted after an outage keeps the model that was checked, and a
   resume keeps its chosen fallback model.
-- 🟡 A failed check that waits with no reset time waits longer after each failed
-  try, up to a day.
+- 🟡 When a model provider's limit stops a run and names no time to try again,
+  the factory waits an hour, then twice as long after each failed try, up to a
+  day.
 - 🟡 A conflicting pull request says once that it waits for a free slot.
 - 🟡 Every resume after a wait asks first whether the run is wanted, and a run
   nobody wants does not start again after an outage. A close you made on a
@@ -80,9 +81,7 @@ Items marked 🟡 are built and not yet proven on a real run.
 - 🟡 An instruction on a quoted comment starts no extra round, a comment whose
   round started starts no second one, and an instruction that found the host
   busy starts later.
-- 🟡 An inbox pass reads closed pull requests once instead of once per record,
-  and a rewritten branch is pushed with the right force after a reset, stop or
-  resume.
+- 🟡 An inbox pass reads closed pull requests once instead of once per record.
 - 🟡 A person's start or resume is told apart from the factory's own.
 - Release notes are written for a person who runs the factory. A long body or
   fence cannot hold them up, and a change with no note stands by its title.
