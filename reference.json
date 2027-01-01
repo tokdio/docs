@@ -62,17 +62,6 @@
       "usage": "sindri setup [--only <step>] [--from <answers.toml>]"
     },
     {
-      "about": "write this machine's estate file from its environment (see sindri setup)",
-      "name": "setup",
-      "options": [
-        {
-          "about": "write the estate file from this machine's environment",
-          "flag": "--adopt"
-        }
-      ],
-      "usage": "sindri setup --adopt ..."
-    },
-    {
       "about": "copy the shared part of the estate file to a host",
       "name": "setup",
       "options": [
@@ -185,6 +174,18 @@
       "usage": "sindri host-ci-rerun <run-id> <owner/repo> <pr> <head-sha>"
     },
     {
+      "about": "(on the host) the one re-run of the red push CI after the factory's own merge",
+      "name": "host-push-rerun",
+      "options": [],
+      "usage": "sindri host-push-rerun <run-id> <owner/repo> <pr> <merge-sha>"
+    },
+    {
+      "about": "(on the host) a commit's checks, as JSON",
+      "name": "host-statuses",
+      "options": [],
+      "usage": "sindri host-statuses <owner/repo> <sha>"
+    },
+    {
       "about": "(on the host) print the digest of the earlier attempts that attempt <n> (default: the next) would get; read-only",
       "name": "seance",
       "options": [
@@ -223,10 +224,58 @@
       "usage": "sindri host-slots [--json]"
     },
     {
+      "about": "the host board: each host's slots and which are free, from the entries of known bots no older than thirty minutes",
+      "name": "board",
+      "options": [
+        {
+          "about": "print the answer as JSON",
+          "flag": "--json"
+        }
+      ],
+      "usage": "sindri board [--json]"
+    },
+    {
       "about": "what a clone's .devcontainer would be refused for, its declared memory, its verify and its services; starts nothing; exit 1 when refused",
       "name": "dev-check",
       "options": [],
       "usage": "sindri dev-check <clone>"
+    },
+    {
+      "about": "(in a clone) every package version the change brings in, its publish date and its verdict under the run's `packages.toml` rule (outside a run: 7 days, review); exit 0 nothing wrong, 3 too young, 4 unknown",
+      "name": "package-age",
+      "options": [
+        {
+          "about": "the ref the change is from (the run's, else origin/HEAD)",
+          "flag": "--base"
+        },
+        {
+          "about": "print the answer as JSON",
+          "flag": "--json"
+        }
+      ],
+      "usage": "sindri package-age [--base <ref>] [--json]"
+    },
+    {
+      "about": "audit a copy of a folder with pinned scanners in containers with no network and write findings.json to <dir>",
+      "name": "audit",
+      "options": [
+        {
+          "about": "where findings.json is written; must be outside the folder",
+          "flag": "--out"
+        }
+      ],
+      "usage": "sindri audit <folder> --out <dir>"
+    },
+    {
+      "about": "fill this host's rebuildable copy of the record repository for counting and searching only; Forgejo stays the one record",
+      "name": "index",
+      "options": [
+        {
+          "about": "delete the index file and fill it from nothing",
+          "flag": "--rebuild"
+        }
+      ],
+      "usage": "sindri index fill [--rebuild]"
     },
     {
       "about": "hold the factory for estate work: nothing new starts in scope, live runs finish; --wait blocks until none is live",
@@ -267,6 +316,27 @@
       "name": "maintenance",
       "options": [],
       "usage": "sindri maintenance status"
+    },
+    {
+      "about": "set how hard the factory runs: new starts wait while that share of the estate's slots is in use; 100 is full speed, 0 starts nothing; runs under way are never touched",
+      "name": "pace",
+      "options": [
+        {
+          "about": "end by itself after this long (like 8h); none: until pace 100",
+          "flag": "--for"
+        },
+        {
+          "about": "why; the queued comments say it",
+          "flag": "--reason"
+        }
+      ],
+      "usage": "sindri pace <0-100> [--for <duration>] [--reason <text>]"
+    },
+    {
+      "about": "say the pace now",
+      "name": "pace",
+      "options": [],
+      "usage": "sindri pace status"
     },
     {
       "about": "(on the host) remove the run's hold on this host's binary (the loop runs it at every end)",
@@ -322,7 +392,7 @@
       "usage": "sindri own-inside"
     },
     {
-      "about": "install the latest (or the named) release of SINDRI_RELEASE_REPO on this host; it also runs at the start of every signal, and by the host itself, with --tag, when a remote signal, run or resume launches there; --json adds the result as a last line",
+      "about": "install the latest (or the named) release of [release].repo (estate.toml) on this host; it also runs at the start of every signal, and by the host itself, with --tag, when a remote signal, run or resume launches there; --json adds the result as a last line",
       "name": "self-update",
       "options": [
         {
@@ -426,11 +496,91 @@
           "flag": "--record"
         },
         {
+          "about": "with --record: judge this attempt alone",
+          "flag": "--attempt"
+        },
+        {
           "about": "print what would happen and write nothing",
           "flag": "--dry-run"
         }
       ],
-      "usage": "sindri judge [--record N] [--dry-run]"
+      "usage": "sindri judge [--record N [--attempt K]] [--dry-run]"
+    },
+    {
+      "about": "run the judge's code over kept facts, one case file per attempt: print each case whose verdict differs from its truth, or from what was said then, and the counts; reads no forge and takes no model turn; exit 1 when a case with a truth differs, 64 usage",
+      "name": "judge",
+      "options": [
+        {
+          "about": "also write one line per case: key, state, verdict, reason codes",
+          "flag": "--out"
+        },
+        {
+          "about": "print the cases whose line differs from that file's",
+          "flag": "--against"
+        }
+      ],
+      "usage": "sindri judge replay [--out F] [--against F] <folder>..."
+    },
+    {
+      "about": "read the finished attempts of records N to M again and write a case file for each the folder has none of; no turn and no write to the forge; a folder with no `/` is judge/replay/<name> in the host's state; exit 1 when a read failed",
+      "name": "judge",
+      "options": [
+        {
+          "about": "read the facts from the forge and this host",
+          "flag": "--read"
+        },
+        {
+          "about": "write nothing: name the facts that differ from the folder's cases",
+          "flag": "--compare"
+        },
+        {
+          "about": "the first record number",
+          "flag": "--from"
+        },
+        {
+          "about": "the last record number",
+          "flag": "--to"
+        }
+      ],
+      "usage": "sindri judge replay --read [--compare | --from N [--to M]] <folder>"
+    },
+    {
+      "about": "write case files from the facts the judge.row comments of the record repository R keep, the newest row per attempt",
+      "name": "judge",
+      "options": [
+        {
+          "about": "the record repository, owner/name",
+          "flag": "--records"
+        },
+        {
+          "about": "the first record number",
+          "flag": "--from"
+        },
+        {
+          "about": "the last record number",
+          "flag": "--to"
+        }
+      ],
+      "usage": "sindri judge replay --records R --from N [--to M] <folder>"
+    },
+    {
+      "about": "write a copy of each case with no real name in it, for tests/judge/cases; a case for which the code then answers otherwise is refused",
+      "name": "judge",
+      "options": [
+        {
+          "about": "rename every repository, login, host, check, path, commit and time",
+          "flag": "--neutral"
+        },
+        {
+          "about": "the file that holds each renaming; keep it outside the repository",
+          "flag": "--map"
+        },
+        {
+          "about": "the folder the copies go to",
+          "flag": "--out"
+        }
+      ],
+      "usage": "sindri judge replay --neutral --map F --out D <case>..."
     },
     {
       "about": "brokk, on this host: say whether each dwarf of the estate is alive; off until patrol.toml in the autonomy repo turns it on (it prints `patrol: off (<why>)` and writes nothing); exit 0 healthy or off, 3 a finding or a silent dwarf, 1 forge unreadable, 64 usage",
@@ -479,6 +629,12 @@
         }
       ],
       "usage": "sindri heal [--record N] [--dry-run]"
+    },
+    {
+      "about": "on this host, as its bot: can the forge, git on `<url>` and `<model>` (empty: Pi's default) be reached? The answer is written for the inbox's next pass, which starts this before it resumes a stopped run",
+      "name": "release-check",
+      "options": [],
+      "usage": "sindri release-check <url> <model>"
     },
     {
       "about": "on this host, as its bot: answer each queued question with one read-only model turn; the inbox starts it",
@@ -601,7 +757,7 @@
       "set": "internal"
     },
     {
-      "about": "Overrides [home].policy.",
+      "about": "Refused when it differs from [home].policy.",
       "estate_key": "[home].policy",
       "name": "SINDRI_AUTONOMY_REPO",
       "set": "estate-name"
@@ -634,6 +790,11 @@
     {
       "about": "Set by the runner for a dev container's compose file: the forge's CA file, copied into the run's work directory (add-counted-slots D9).",
       "name": "SINDRI_CA_FILE",
+      "set": "internal"
+    },
+    {
+      "about": "Passed between sindri's own processes: the model a roadmap line or an issue's label chose, as the inbox read it.",
+      "name": "SINDRI_CHOSEN_MODEL",
       "set": "internal"
     },
     {
@@ -677,7 +838,7 @@
       "set": "run-setting"
     },
     {
-      "about": "Overrides [home].conversations.",
+      "about": "Refused when it differs from [home].conversations.",
       "estate_key": "[home].conversations",
       "name": "SINDRI_CONVERSATION_REPO",
       "set": "estate-name"
@@ -703,13 +864,23 @@
       "set": "internal"
     },
     {
-      "about": "Overrides [forge.<home>].api; read by setup --adopt.",
+      "about": "Passed between sindri's own processes: set on every signal start or resume the factory makes itself, so the loop's invoker ends `:own`; absent on a person's.",
+      "name": "SINDRI_FACTORY_START",
+      "set": "internal"
+    },
+    {
+      "about": "Passed between sindri's own processes: `1` on a run the flaky-check exception started, kept with the run; such a run's fix is merged by a person at every level, and a removed or skipped test is not pushed.",
+      "name": "SINDRI_FLAKY",
+      "set": "internal"
+    },
+    {
+      "about": "Refused when it differs from [forge.<home>].api.",
       "estate_key": "[forge.<home>].api",
       "name": "SINDRI_FORGEJO_API",
       "set": "estate-name"
     },
     {
-      "about": "Overrides the home forge's token; read by setup --adopt.",
+      "about": "Refused when set: the estate file names the token.",
       "estate_key": "[forge.<home>].credential.token",
       "name": "SINDRI_FORGEJO_TOKEN",
       "set": "estate-name"
@@ -750,13 +921,18 @@
       "set": "run-setting"
     },
     {
-      "about": "Overrides [home.legacy].max.",
+      "about": "Keeps a test's temporary directories and prints their paths (tests only).",
+      "name": "SINDRI_KEEP_TEMP",
+      "set": "run-setting"
+    },
+    {
+      "about": "Refused when it differs from [home.legacy].max.",
       "estate_key": "[home.legacy].max",
       "name": "SINDRI_LEGACY_RECORD_MAX",
       "set": "estate-name"
     },
     {
-      "about": "Overrides [home.legacy].records.",
+      "about": "Refused when it differs from [home.legacy].records.",
       "estate_key": "[home.legacy].records",
       "name": "SINDRI_LEGACY_RECORD_REPO",
       "set": "estate-name"
@@ -772,6 +948,11 @@
       "set": "internal"
     },
     {
+      "about": "Passed between sindri's own processes: `L0` to `L3`, the highest level the chosen loop names, kept with the run; it caps the run's level.",
+      "name": "SINDRI_LOOP_CAP",
+      "set": "internal"
+    },
+    {
       "about": "Overrides the model in autonomy.toml; empty means that, else the agent's own.",
       "name": "SINDRI_MODEL",
       "set": "run-setting"
@@ -782,22 +963,36 @@
       "set": "run-setting"
     },
     {
-      "about": "Overrides [owner].name.",
-      "estate_key": "[owner].name",
+      "about": "Who asked for this run: gets the review request, assignment and mention (else [owner].name).",
       "name": "SINDRI_OWNER",
-      "set": "estate-name"
+      "set": "run-setting"
     },
     {
-      "about": "Overrides [home].review_policy.path.",
+      "about": "Set by the runner in the agent's turn of a run with a package age rule: the file `sindri package-age` reads the rule, the signal's advisory ids and the approved plan from (add-package-age-check K6).",
+      "name": "SINDRI_PACKAGE_AGE",
+      "set": "internal"
+    },
+    {
+      "about": "A loopback address (`http://127.0.0.1:…`) that stands in for the public registries and advisory sources in the scenarios; any other value is ignored.",
+      "name": "SINDRI_PACKAGE_REGISTRY",
+      "set": "run-setting"
+    },
+    {
+      "about": "Refused when it differs from [home].review_policy.path.",
       "estate_key": "[home].review_policy.path",
       "name": "SINDRI_POLICY_PATH",
       "set": "estate-name"
     },
     {
-      "about": "Overrides [home].review_policy.repo.",
+      "about": "Refused when it differs from [home].review_policy.repo.",
       "estate_key": "[home].review_policy.repo",
       "name": "SINDRI_POLICY_REPO",
       "set": "estate-name"
+    },
+    {
+      "about": "Overrides the reading of the power source: mains, battery or battery:<percent>.",
+      "name": "SINDRI_POWER",
+      "set": "run-setting"
     },
     {
       "about": "How often the loop asks whether a run is alive (30s).",
@@ -820,7 +1015,7 @@
       "set": "run-setting"
     },
     {
-      "about": "Overrides [home].records.",
+      "about": "Refused when it differs from [home].records.",
       "estate_key": "[home].records",
       "name": "SINDRI_RECORD_REPO",
       "set": "estate-name"
@@ -841,10 +1036,30 @@
       "set": "run-setting"
     },
     {
-      "about": "Overrides [release].repo.",
+      "about": "Overrides [release].repo for self-update (for example a public binary-only releases repository); other commands refuse it when it differs from [release].repo.",
       "estate_key": "[release].repo",
       "name": "SINDRI_RELEASE_REPO",
       "set": "estate-name"
+    },
+    {
+      "about": "The record repository of a replay trial; `replay run` sets it. Any other command is refused with it set.",
+      "name": "SINDRI_REPLAY_RECORDS",
+      "set": "run-setting"
+    },
+    {
+      "about": "Passed between sindri's own processes: a person asked for the resume or the revival the loop runs.",
+      "name": "SINDRI_RESUME_ASKED",
+      "set": "internal"
+    },
+    {
+      "about": "Passed between sindri's own processes: heal asks the resume it starts for the cure `session`, which reopens the saved session.",
+      "name": "SINDRI_RESUME_CURE",
+      "set": "internal"
+    },
+    {
+      "about": "Passed between sindri's own processes: the model a run goes on with after it stopped on an outage or a spent quota, the one the readiness check asked.",
+      "name": "SINDRI_RESUME_MODEL",
+      "set": "internal"
     },
     {
       "about": "Passed between sindri's own processes: the file claude-retry logs its repairs and retries to.",
@@ -862,7 +1077,7 @@
       "set": "internal"
     },
     {
-      "about": "Overrides [home].scoreboard.",
+      "about": "Refused when it differs from [home].scoreboard.",
       "estate_key": "[home].scoreboard",
       "name": "SINDRI_SCOREBOARD_REPO",
       "set": "estate-name"
@@ -883,7 +1098,7 @@
       "set": "internal"
     },
     {
-      "about": "Overrides [release].source: the clone main is fetched into.",
+      "about": "Refused when it differs from [release].source: the clone main is fetched into.",
       "estate_key": "[release].source",
       "name": "SINDRI_SOURCE",
       "set": "estate-name"
@@ -1129,7 +1344,7 @@
             "type": "string"
           },
           {
-            "about": "The repository that holds autonomy.toml, inbox.toml, follow.toml, judge.toml and factory/.",
+            "about": "The repository that holds autonomy.toml, inbox.toml, follow.toml, judge.toml, packages.toml, mcp.toml and factory/.",
             "default": null,
             "key": "policy",
             "required": true,
@@ -1302,6 +1517,13 @@
             "key": "controller",
             "required": false,
             "type": "boolean"
+          },
+          {
+            "about": "Whether this host takes new work while on battery power.",
+            "default": "false",
+            "key": "work_on_battery",
+            "required": false,
+            "type": "boolean"
           }
         ],
         "keys_are_chosen": false,
@@ -1374,6 +1596,10 @@
       {
         "about": "Who labelled, assigned or closed a thread is readable.",
         "name": "actor_history"
+      },
+      {
+        "about": "A thread has a time tracker the factory can add to and read.",
+        "name": "tracked_time"
       }
     ],
     "kinds": [
@@ -1387,9 +1613,10 @@
             "prefix": "WIP: "
           },
           "required_checks": true,
-          "rerun": "whole-run",
+          "rerun": "failed-jobs",
           "shared_numbers": true,
           "thread_reply": true,
+          "tracked_time": true,
           "update": [
             "merge",
             "rebase"
@@ -1413,6 +1640,7 @@
           "rerun": "failed-jobs",
           "shared_numbers": true,
           "thread_reply": true,
+          "tracked_time": false,
           "update": [
             "merge"
           ]
@@ -1436,6 +1664,7 @@
           "rerun": "one-job",
           "shared_numbers": false,
           "thread_reply": true,
+          "tracked_time": false,
           "update": []
         },
         "kind": "gitlab",
@@ -1565,6 +1794,13 @@
               "key": "verify_rounds",
               "required": false,
               "type": "integer"
+            },
+            {
+              "about": "Reviews of the run's change by a fresh read-only agent before the push; 0 runs none. None at L0. Never blocks a push or a merge.",
+              "default": "0",
+              "key": "self_review_rounds",
+              "required": false,
+              "type": "integer"
             }
           ],
           "keys_are_chosen": false,
@@ -1616,15 +1852,71 @@
               "type": "integer"
             },
             {
+              "about": "Reviews of the run's change by a fresh read-only agent before the push; 0 runs none. None at L0. Never blocks a push or a merge.",
+              "default": "0",
+              "key": "self_review_rounds",
+              "required": false,
+              "type": "integer"
+            },
+            {
               "about": "Marks a repository the factory may close its own unmerged pull requests in. Only here, never in [default] or [factory].",
               "default": "false",
               "key": "disposable",
               "required": false,
               "type": "boolean"
+            },
+            {
+              "about": "The owner's word that the base blocks outdated branches when the forge refuses the protection read. Only here, never in [default] or [factory].",
+              "default": "false",
+              "key": "base_blocks_outdated",
+              "required": false,
+              "type": "boolean"
+            },
+            {
+              "about": "This repository's own waits, in [repo.\"<owner/name>\".outage].",
+              "default": null,
+              "key": "outage",
+              "required": false,
+              "type": "table"
             }
           ],
           "keys_are_chosen": false,
           "path": "[repo.\"<owner/name>\"]"
+        },
+        {
+          "about": "Shorter waits for one repository's runs. [outage] is the cap: a longer wait here has no effect.",
+          "keys": [
+            {
+              "about": "How long to wait for git to answer.",
+              "default": "[outage]'s",
+              "key": "git_wait",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "about": "How long to wait for the forge to answer.",
+              "default": "[outage]'s",
+              "key": "forge_wait",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "about": "How long to wait for the model to answer.",
+              "default": "[outage]'s",
+              "key": "model_wait",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "about": "How many waits one run makes before it stops.",
+              "default": "[outage]'s",
+              "key": "max_waits",
+              "required": false,
+              "type": "integer"
+            }
+          ],
+          "keys_are_chosen": false,
+          "path": "[repo.\"<owner/name>\".outage]"
         },
         {
           "about": "How a time a person reads is shown. The table needs at least one key.",
@@ -1832,6 +2124,13 @@
               "type": "string"
             },
             {
+              "about": "Whether a waiting issue of this repository may be handed to a free host. false keeps it on the host it is assigned to.",
+              "default": "true",
+              "key": "share",
+              "required": false,
+              "type": "bool"
+            },
+            {
               "about": "Upstream issues to follow: a key is a kind, a value a list of references.",
               "default": null,
               "key": "upstream",
@@ -1887,7 +2186,7 @@
               "type": "boolean"
             },
             {
-              "about": "Logins whose review counts. Read and checked, not used yet. A factory bot or forgejo-actions is refused.",
+              "about": "Logins of review programs. Their line comments on a delivered pull request start a review round, and the factory does not merge while one is on it. A factory bot or forgejo-actions is refused.",
               "default": null,
               "key": "reviewers",
               "required": false,
@@ -1958,6 +2257,219 @@
           ],
           "keys_are_chosen": false,
           "path": "(top level)"
+        }
+      ]
+    },
+    {
+      "about": "How old a package version must be. No file means no rule; an untrusted, unreadable or wrong one means 7 days and review.",
+      "file": "packages.toml",
+      "tables": [
+        {
+          "about": "The rule of every repository.",
+          "keys": [
+            {
+              "about": "The least age of a version in whole days; \"0d\" is no rule. A file that gives neither this nor security sets no rule.",
+              "default": "7d",
+              "key": "min_age",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "about": "What a security fix does: exempt takes the lowest version the linked advisory names; review ends the run for a person. wait is not built.",
+              "default": "review",
+              "key": "security",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "about": "Repositories with their own values, one table each.",
+              "default": null,
+              "key": "repo",
+              "required": false,
+              "type": "table"
+            }
+          ],
+          "keys_are_chosen": false,
+          "path": "(top level)"
+        },
+        {
+          "about": "One repository; its keys win over the file's. Off the home forge the name is <forge>:<owner>/<name>.",
+          "keys": [
+            {
+              "about": "As at the top level.",
+              "default": null,
+              "key": "min_age",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "about": "As at the top level.",
+              "default": null,
+              "key": "security",
+              "required": false,
+              "type": "string"
+            }
+          ],
+          "keys_are_chosen": false,
+          "path": "[repo.\"<owner>/<name>\"]"
+        }
+      ]
+    },
+    {
+      "about": "The HTTP MCP servers every factory host must offer its runs, checked by doctor and the patrol. No file means none is required; it stops no run.",
+      "file": "mcp.toml",
+      "tables": [
+        {
+          "about": "What every host must offer.",
+          "keys": [
+            {
+              "about": "Server names, as in each host's ~/.pi/agent/mcp.json.",
+              "default": null,
+              "key": "require",
+              "required": false,
+              "type": "list"
+            }
+          ],
+          "keys_are_chosen": false,
+          "path": "(top level)"
+        }
+      ]
+    },
+    {
+      "about": "What mentions each person, and who gets a daily list. Missing, unreadable or wrong anywhere means everybody is mentioned in every note.",
+      "file": "notify.toml",
+      "tables": [
+        {
+          "about": "The tables of the file.",
+          "keys": [
+            {
+              "about": "Everybody with no table of their own.",
+              "default": null,
+              "key": "default",
+              "required": false,
+              "type": "table"
+            },
+            {
+              "about": "One table per login, which wins over [default] key by key.",
+              "default": null,
+              "key": "user",
+              "required": false,
+              "type": "table of tables"
+            }
+          ],
+          "keys_are_chosen": false,
+          "path": "(top level)"
+        },
+        {
+          "about": "What everybody gets.",
+          "keys": [
+            {
+              "about": "all, or the kinds that mention the person: question, review, failure, no-change, stalled, host, progress, done, fyi. Leaving out question or review needs daily.",
+              "default": "all",
+              "key": "mention",
+              "required": false,
+              "type": "string or list"
+            },
+            {
+              "about": "Whether the person gets the daily list of what waits for them.",
+              "default": "false",
+              "key": "daily",
+              "required": false,
+              "type": "boolean"
+            }
+          ],
+          "keys_are_chosen": false,
+          "path": "[default]"
+        },
+        {
+          "about": "One person.",
+          "keys": [
+            {
+              "about": "all, or the kinds that mention the person: question, review, failure, no-change, stalled, host, progress, done, fyi. Leaving out question or review needs daily.",
+              "default": "all",
+              "key": "mention",
+              "required": false,
+              "type": "string or list"
+            },
+            {
+              "about": "Whether the person gets the daily list of what waits for them.",
+              "default": "false",
+              "key": "daily",
+              "required": false,
+              "type": "boolean"
+            }
+          ],
+          "keys_are_chosen": false,
+          "path": "[user.<login>]"
+        }
+      ]
+    },
+    {
+      "about": "The switch of the red-base round. Missing, unreadable or wrong anywhere means the round is off.",
+      "file": "red-base.toml",
+      "tables": [
+        {
+          "about": "The settings of the file.",
+          "keys": [
+            {
+              "about": "The time between rounds, at least 5m.",
+              "default": null,
+              "key": "every",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "about": "The repositories read, one table each.",
+              "default": null,
+              "key": "repo",
+              "required": false,
+              "type": "table"
+            }
+          ],
+          "keys_are_chosen": false,
+          "path": "(top level)"
+        },
+        {
+          "about": "One repository; it names either branch or branches.",
+          "keys": [
+            {
+              "about": "The one host whose round reads it.",
+              "default": null,
+              "key": "host",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "about": "The one branch read; not with branches.",
+              "default": null,
+              "key": "branch",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "about": "The branches read, in order: a later one files nothing while an earlier one has an open stretch of red.",
+              "default": null,
+              "key": "branches",
+              "required": false,
+              "type": "list of strings"
+            },
+            {
+              "about": "Globs over check names that are not read.",
+              "default": "[]",
+              "key": "ignore",
+              "required": false,
+              "type": "list of strings"
+            },
+            {
+              "about": "Above 0: a check flaky on two commits within this many days gets one flaky-test issue, once ever. Without it no sighting is kept.",
+              "default": null,
+              "key": "flaky_days",
+              "required": false,
+              "type": "integer"
+            }
+          ],
+          "keys_are_chosen": false,
+          "path": "[repo.\"<owner>/<name>\"]"
         }
       ]
     },
@@ -2277,6 +2789,13 @@
               "type": "string or list"
             },
             {
+              "about": "On a start edge: the highest level the loop runs at, L0 to L3.",
+              "default": null,
+              "key": "ceiling",
+              "required": false,
+              "type": "string"
+            },
+            {
               "about": "planned or no-change.",
               "default": null,
               "key": "result",
@@ -2300,6 +2819,47 @@
           ],
           "keys_are_chosen": false,
           "path": "to[].x-sindri"
+        }
+      ]
+    },
+    {
+      "about": "A skill every turn with tools gets, unless the repository has one of that name; at most 20, each of at most 20 files and 64 KiB.",
+      "file": "factory/skills/<name>/SKILL.md",
+      "tables": [
+        {
+          "about": "What the skill is; the body is read only when the agent uses it.",
+          "keys": [
+            {
+              "about": "The folder's name: lower-case letters, digits and single hyphens, at most 64.",
+              "default": null,
+              "key": "name",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "about": "When to use it, at most 1024 characters; in every turn's prompt.",
+              "default": null,
+              "key": "description",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "about": "The licence of the text; sindri does not judge it.",
+              "default": null,
+              "key": "license",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "about": "Strings such as source and credit.",
+              "default": null,
+              "key": "metadata",
+              "required": false,
+              "type": "table"
+            }
+          ],
+          "keys_are_chosen": false,
+          "path": "(frontmatter)"
         }
       ]
     },
@@ -2476,6 +3036,11 @@
         "name": "signal.reopened"
       },
       {
+        "about": "A repeat of this record's signal was refused; nothing was opened.",
+        "family": "signal",
+        "name": "signal.refused"
+      },
+      {
         "about": "The signal's loop stopped without a delivered pull request.",
         "family": "signal",
         "name": "signal.stopped"
@@ -2534,6 +3099,11 @@
         "about": "A run that waited is resumed.",
         "family": "run",
         "name": "run.resuming"
+      },
+      {
+        "about": "The host resumes a stopped run: what it waited on answers again.",
+        "family": "run",
+        "name": "run.released"
       },
       {
         "about": "A run moved to its fallback model.",
@@ -2659,6 +3229,11 @@
         "about": "A request for review was withdrawn.",
         "family": "review",
         "name": "review.withdrawn"
+      },
+      {
+        "about": "A review round was given these findings of a named reviewer.",
+        "family": "review",
+        "name": "review.round"
       },
       {
         "about": "The hand-off did not reach its pull request.",
@@ -2863,9 +3438,34 @@
         "key": "finish"
       },
       {
-        "about": "The review outcome of a follow round's ending.",
+        "about": "signal.stopped: the review outcome. Also on a follow round's ending.",
         "always": false,
         "key": "outcome"
+      },
+      {
+        "about": "signal.stopped: why it stopped, one of `words.why`.",
+        "always": false,
+        "key": "why"
+      },
+      {
+        "about": "ci.result: the result, one of `words.result`.",
+        "always": false,
+        "key": "result"
+      },
+      {
+        "about": "ci.result: the commit the checks ran on.",
+        "always": false,
+        "key": "head"
+      },
+      {
+        "about": "signal.closed: how the record ended, one of `words.end`.",
+        "always": false,
+        "key": "end"
+      },
+      {
+        "about": "signal.reopened: what reopened it, one of `words.cause`.",
+        "always": false,
+        "key": "cause"
       },
       {
         "about": "note.posted: the note's id.",
@@ -2883,19 +3483,44 @@
         "key": "place"
       },
       {
-        "about": "The failure fingerprint of a stopped attempt.",
+        "about": "The failure fingerprint of a failed or stopped attempt.",
         "always": false,
         "key": "fp"
       },
       {
-        "about": "The failure class of a stop.",
+        "about": "The failure class of a failed attempt or a stop.",
         "always": false,
         "key": "class"
       },
       {
-        "about": "run.started: the model the run uses (SINDRI_MODEL, else the policy's).",
+        "about": "run.started: the model the run uses (SINDRI_MODEL, else the policy's). A deciding part's event: the model that took part, or `code`.",
         "always": false,
         "key": "model"
+      },
+      {
+        "about": "run.ok, run.failed, run.no-change: the models the replies name, in order of first use, at most eight. Absent: no reply named one.",
+        "always": false,
+        "key": "model_used"
+      },
+      {
+        "about": "How many further models `model_used` leaves out.",
+        "always": false,
+        "key": "model_used_more"
+      },
+      {
+        "about": "A deciding part's event: the day and count its behaviour last changed, `YYMMDD.N`.",
+        "always": false,
+        "key": "part_v"
+      },
+      {
+        "about": "run.started and a deciding part's event: 12 hex digits of the policy repository's commit.",
+        "always": false,
+        "key": "policy"
+      },
+      {
+        "about": "run.started: the autonomy level the capability file gives the attempt.",
+        "always": false,
+        "key": "level"
       },
       {
         "about": "A question's id, q- and six hex digits.",
@@ -2918,7 +3543,7 @@
         "key": "recommended"
       },
       {
-        "about": "The option chosen.",
+        "about": "The option chosen. improve.proposed: the key it files.",
         "always": false,
         "key": "key"
       },
@@ -2943,11 +3568,229 @@
         "key": "options"
       }
     ],
-    "marker": "<!-- sindri-event {json} -->"
+    "marker": "<!-- sindri-event {json} -->",
+    "words": {
+      "cause": [
+        {
+          "about": "A person's instruction.",
+          "word": "instruction"
+        },
+        {
+          "about": "The factory's own catch-up of its pull request.",
+          "word": "catch-up"
+        },
+        {
+          "about": "The factory's own review round.",
+          "word": "review-round"
+        },
+        {
+          "about": "A resume of the run.",
+          "word": "resume"
+        },
+        {
+          "about": "The record was running with neither run nor loop alive.",
+          "word": "orphan"
+        }
+      ],
+      "end": [
+        {
+          "about": "Open with CI green; the factory did not merge it.",
+          "word": "open-green"
+        },
+        {
+          "about": "The factory merged it.",
+          "word": "merged-by-factory"
+        },
+        {
+          "about": "A person merged it while the record was open.",
+          "word": "merged-by-person"
+        },
+        {
+          "about": "Merged before CI finished.",
+          "word": "merged-before-ci"
+        },
+        {
+          "about": "The run delivered its plan.",
+          "word": "plan-delivered"
+        },
+        {
+          "about": "A plan run is queued.",
+          "word": "plan-queued"
+        },
+        {
+          "about": "Stopped and delivered nothing.",
+          "word": "undelivered"
+        },
+        {
+          "about": "The no-change report was accepted.",
+          "word": "no-change-accepted"
+        },
+        {
+          "about": "The pull request was closed without merging.",
+          "word": "closed-unmerged"
+        },
+        {
+          "about": "Closed by the factory: the repository is disposable.",
+          "word": "discarded"
+        }
+      ],
+      "result": [
+        {
+          "about": "Every check passed.",
+          "word": "passed"
+        },
+        {
+          "about": "A check failed.",
+          "word": "failed"
+        },
+        {
+          "about": "Push and pull request disagree.",
+          "word": "disagree"
+        },
+        {
+          "about": "No check was reported.",
+          "word": "none"
+        },
+        {
+          "about": "No result was got.",
+          "word": "unread"
+        },
+        {
+          "about": "The wait ran out with checks still running.",
+          "word": "pending"
+        },
+        {
+          "about": "Every check was skipped.",
+          "word": "all-skipped"
+        },
+        {
+          "about": "No check failed or runs, and at least one was cancelled.",
+          "word": "cancelled"
+        }
+      ],
+      "why": [
+        {
+          "about": "The host is more than one release behind and could not update.",
+          "word": "too-far-behind"
+        },
+        {
+          "about": "The host did not install the controller's release.",
+          "word": "host-update-failed"
+        },
+        {
+          "about": "The host refused the launch.",
+          "word": "launch-refused"
+        },
+        {
+          "about": "The runner has no live process and wrote no status.",
+          "word": "runner-died"
+        },
+        {
+          "about": "The attempt failed.",
+          "word": "run-failed"
+        },
+        {
+          "about": "The run reported success with no pull request.",
+          "word": "ok-without-pr"
+        },
+        {
+          "about": "The host could not be reached.",
+          "word": "host-unreachable"
+        },
+        {
+          "about": "CI did not finish in time.",
+          "word": "ci-never-finished"
+        },
+        {
+          "about": "CI could not be read.",
+          "word": "ci-unreadable"
+        },
+        {
+          "about": "Push and pull request checks disagree on one commit.",
+          "word": "push-pull-disagree"
+        },
+        {
+          "about": "Every CI check was skipped.",
+          "word": "all-skipped"
+        },
+        {
+          "about": "The checks were cancelled and none failed.",
+          "word": "checks-cancelled"
+        },
+        {
+          "about": "CI is red after the fix rounds.",
+          "word": "red-after-fix-rounds"
+        },
+        {
+          "about": "Someone closed the pull request.",
+          "word": "pr-closed"
+        },
+        {
+          "about": "The agent reported that no change should be made.",
+          "word": "no-change-reported"
+        },
+        {
+          "about": "The model or a transport stayed away.",
+          "word": "model-outage"
+        },
+        {
+          "about": "The forge stayed away after the last push.",
+          "word": "forge-outage"
+        },
+        {
+          "about": "Someone stopped the run.",
+          "word": "stopped-from-outside"
+        },
+        {
+          "about": "A maintenance window covered the failed attempt.",
+          "word": "maintenance"
+        },
+        {
+          "about": "An instruction, catch-up or review round's attempt failed.",
+          "word": "round-failed"
+        },
+        {
+          "about": "The host never started the round.",
+          "word": "round-never-started"
+        },
+        {
+          "about": "The binary does not hold the heal fix the continuation needs.",
+          "word": "fix-not-contained"
+        },
+        {
+          "about": "The host cannot clone the repository.",
+          "word": "host-cannot-read"
+        },
+        {
+          "about": "The host's bot cannot push the repository.",
+          "word": "host-cannot-push"
+        },
+        {
+          "about": "The policy's key for the repository cannot be read.",
+          "word": "config-unreadable"
+        },
+        {
+          "about": "The host's own review decided the outcome.",
+          "word": "host-verdict"
+        },
+        {
+          "about": "A run on a repository off the home forge ended.",
+          "word": "off-home-ending"
+        },
+        {
+          "about": "The factory refused the agent's fix.",
+          "word": "fix-refused"
+        },
+        {
+          "about": "The base branch's push CI failed after the merge.",
+          "word": "push-ci-failed"
+        }
+      ]
+    }
   },
   "schema": 1,
   "sindri": {
-    "commit": "e13c5aa2ac63",
-    "version": "0.1.205"
+    "commit": "1b4dfeeda10f",
+    "version": "0.1.284"
   }
 }
