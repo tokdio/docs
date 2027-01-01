@@ -1,16 +1,274 @@
 ---
 id: changelog
 title: Changelog
-description: What changed for a person who uses sindri, from v0.1.161 to v0.1.247.
+description: What changed for a person who uses sindri, from v0.1.161 to v0.1.284.
 feature: releases
 status_source: docs/factory/releases.md
 ---
 
-**At the end you will know what changed from v0.1.161 to v0.1.247, 20 to 27 December 2026.**
+**At the end you will know what changed from v0.1.161 to v0.1.284, 20 December 2026 to 1 January 2027.**
 
 Releases come with [early access](https://tokdio.com/sindri/). `sindri --version`
 says which release a host runs, and `sindri status --all` says it for every host.
 Items marked 🟡 are built and not yet proven on a real run.
+
+## v0.1.284
+
+1 January 2027.
+
+- Release notes list each factory change once, and the public mirror's notes
+  carry no private links. 🟡
+- The judge, heal, answer, outbox, policy and record commands share one forge
+  client.
+
+## v0.1.282 to v0.1.283
+
+31 December 2026.
+
+- The runner's git helpers and some config readers were tidied. No change for
+  you.
+
+## v0.1.281
+
+31 December 2026.
+
+- 🟡 A delivered pull request whose checks fail gets one bounded CI follow
+  round that reads the failed check names and log excerpts. The round changes
+  only the pull request's files, and a person still merges.
+- 🟡 The inbox holds the forge client for the whole pass instead of opening a
+  new one for each read.
+
+## v0.1.280
+
+31 December 2026.
+
+- 🟡 Red base reads the base the same way everywhere and accepts a red
+  first-parent commit behind a tip that has no push check.
+- 🟡 A red-base fix request names the failed examples and when they failed.
+- 🟡 An open red-base issue stops a roadmap from starting its own fix of the
+  same base.
+- 🟡 A roadmap holds only the branch it builds on.
+
+## v0.1.279
+
+30 December 2026.
+
+- 🟡 Picture uploads take only files named in the pull request text from the
+  run folder or its scratch folder. A path with `..` that stays inside is
+  allowed; the clone and certificate are not uploaded.
+
+## v0.1.277 to v0.1.278
+
+30 December 2026.
+
+- 🟡 Self-update reads a public release repository without a token file.
+- 🟡 Releases can be mirrored to a public repository; a host verifies the
+  checksum list from it.
+- The merge and install checks treat the code they delegate to as one step.
+
+## v0.1.274 to v0.1.276
+
+30 December 2026.
+
+- Roadmap reads `base_blocks_outdated` from `autonomy.toml` when the forge
+  cannot answer whether a base blocks outdated branches.
+- Internal splits of the review policy and signal helpers; behaviour is the
+  same.
+
+## v0.1.272 to v0.1.273
+
+30 December 2026.
+
+- 🟡 Release binaries are built smaller and stripped, without local paths, and
+  checked for leaked paths.
+- More forge calls and record reads use the shared forge client. Two config
+  readers use typed fields; behaviour is the same.
+
+## v0.1.269 to v0.1.271
+
+29 to 30 December 2026.
+
+- 🟡 A round is judged against the base commit that HEAD holds.
+- The forge client is shared by more commands, and status and onboarding read
+  it without changing behaviour.
+
+## v0.1.268
+
+28 December 2026.
+
+- 🟡 On a forge away from your home forge, a stop for quota is not released or
+  resumed by the factory. Small gaps in loops, policy notes and quota holds are
+  closed.
+
+## v0.1.267
+
+28 December 2026.
+
+- 🟡 `sindri index fill` fills the host's rebuildable copy of the records in
+  SQLite and reads both listing pages. Nothing reads the index yet.
+- 🟡 A branch rewritten by delivery, surrender or resume keeps its lease.
+- 🟡 A person's start or resume is told apart from the factory's own.
+
+## v0.1.265 to v0.1.266
+
+28 December 2026.
+
+- 🟡 With `self_review_rounds` above 0, a fresh read-only reviewer reads the
+  run's change before the push and gives findings to the builder. It stops no
+  push and no merge.
+- 🟡 Red base takes only an ancestor's red, reads behind a tip with no check and
+  past a holding roadmap, and counts fix retries.
+- 🟡 A loop can name its highest level on its start edge (`ceiling`, L0 to L3),
+  and a plan gate's later stage keeps it. A run in a higher-level repository is
+  held to the ceiling and its green pull request waits for a person.
+- 🟡 `improve` finds branch-updated records by each whole judge code, and a
+  second ask cannot keep a first fix it undid.
+
+## v0.1.263 to v0.1.264
+
+28 December 2026.
+
+- 🟡 A hold with no reset time grows with each failed try.
+- 🟡 Heal and hand resumes keep the fallback and passed model, and heal reads
+  the present model before it says a fix started.
+- 🟡 A conflicting pull request says once that it waits for its slot.
+- 🟡 The judge waits when its own `ci.result` is red and the head was not read.
+
+## v0.1.262
+
+28 December 2026.
+
+- 🟡 A loop ceiling holds across a plan gate and a run in a higher-level
+  repository waits for a person.
+- 🟡 The lease is kept when the base moves again after a rebase.
+
+## v0.1.261
+
+28 December 2026.
+
+- 🟡 An inbox pass reads closed pull requests once and bounds the read, so a
+  host with a large roadmap does not read them for every record.
+
+## v0.1.259 to v0.1.260
+
+28 December 2026.
+
+- 🟡 The judge asks once per record for a weakened-check hit, removes
+  `judge-undecided` itself when every key has a verdict, and checks every key
+  before doing so.
+- Tests use a shared helper that removes temporary folders and no longer race
+  each other.
+
+## v0.1.256 to v0.1.258
+
+28 December 2026.
+
+- 🟡 Shared skills in `factory/skills/<name>/` of the policy repository reach
+  every turn that has tools. A repository's own skill of the same name wins,
+  and a mistake in one skill leaves only that skill out.
+- 🟡 Two shared skills ship for unattended runs, `prove-a-test-can-fail` and
+  `find-the-cause-first`, with the rules a skill must meet.
+- 🟡 A run restarted after an outage goes on with the model that was checked.
+
+## v0.1.255
+
+28 December 2026.
+
+- 🟡 The judge decides by code, and a dropped run keeps the class it ended
+  with. Outage stops restart by themselves, and the factory learns from its
+  results without asking again what was declined.
+- 🟡 Every resume after a wait asks first whether the run is wanted; a run
+  nobody wants does not start again after an outage, and a person's close of a
+  reverted fix stands.
+- 🟡 The judge reads the head in a `ci.result` header when the factory pushed
+  it, and asks what a person did after a failed attempt of the one that
+  delivered.
+
+## v0.1.254
+
+28 December 2026.
+
+- 🟡 A reply away from your home forge carries no estate detail: no host,
+  bot, repository or record name of your estate.
+- 🟡 An instruction whose comment was quoted starts no extra round, a comment
+  whose round already started starts no second one, and an instruction that
+  found the host busy starts later.
+- Release notes are written for a person who runs the factory. A long body or
+  fence cannot hold them up, and a change with no note stands by its title.
+
+## v0.1.253
+
+27 December 2026.
+
+- 🟡 A roadmap can build two ready changes at once, with a stop and a resume
+  for each change. A second start waits until the base blocks outdated branches.
+- 🟡 The estate file is the only source of estate names; the binary has no
+  built-in estate. A machine with no estate file is told to run `sindri setup`.
+- 🟡 A child a person revived is not treated as unattended. A start made again
+  reads the red base, and an orphaned change starts nothing. A change finished
+  elsewhere is counted when it comes due.
+- 🟡 Red base files a newer red tip only when it shares a red check, and an
+  earlier branch holds a later one only while its tip is red. A failed fix no
+  longer holds the later branches.
+- 🟡 Review waits for the base's check of the same name before judging a red
+  head.
+- 🟡 The patrol runs one round at a time, alerts on the second round, and keeps
+  the inbox-pass alert out.
+- 🟡 Setup, the README and the usage text name the documentation site.
+- 🟡 A person asked for a resume is watched by the signal loop; only its owner
+  revives a record that ended undelivered; another user's signal loop does not
+  hold the host. A too-young package is said on the push that saves unfinished
+  work. Onboarding reads the answer of the person the issue asks.
+
+## v0.1.252
+
+27 December 2026.
+
+- 🟡 The patrol reads a replay trial's hold in its own record repository.
+
+## v0.1.251
+
+27 December 2026.
+
+- 🟡 A bot token made by `sindri setup` can read its notifications, so the
+  inbox works.
+
+## v0.1.250
+
+27 December 2026.
+
+- 🟡 A roadmap line can say what it needs: `needs:<a>,<b>` or `needs:none`.
+  A line without it needs the one before. The ledger is kept by change name.
+- 🟡 The forge reader says whether a base blocks outdated branches, and
+  `roadmap-check` prints it. Nothing acts on it yet.
+
+## v0.1.249
+
+27 December 2026.
+
+- 🟡 Red base can end as no change and says what that leaves: the issue stays
+  open and holds later reds of its branch until you close it.
+- 🟡 A person's close noticed at a green tip ends the stretch, and an open
+  issue's green or pending tip is read again, so the next red is filed.
+- 🟡 At L3 the factory reads a named reviewer's findings again just before the
+  merge.
+- 🟡 An environment override that differs from the estate file stops the
+  command and names the key and the cure. An equal one only warns.
+
+## v0.1.248
+
+27 December 2026.
+
+- 🟡 Flaky test: when a check fails and passes on two commits inside
+  `flaky_days`, the factory files one issue per repository and check, takes it
+  with the reserved loop `flaky-test`, and a person merges. A first turn that
+  deletes or skips a test is not pushed. A filing that failed part way is taken
+  up again.
+- 🟡 Review rounds: a repository that names a reviewer in `follow.toml` gets
+  one round that answers each line comment and posts one summary. The factory
+  does not merge over a named reviewer's finding; a run with a review round is
+  merged by a person at every level.
+- 🟡 A mark of a re-run is not a running check for a review round.
 
 ## v0.1.247
 
