@@ -1,0 +1,140 @@
+---
+id: choose-a-model
+title: Choose a model
+description: "Set the model for a repository, one issue or one roadmap line, and test a cheaper one before you rely on it."
+feature: model choice
+status_source: docs/factory/autonomy-levels.md, docs/factory/roadmap.md
+---
+
+import Status, {Badge} from '@site/src/components/Status';
+
+**At the end you will have chosen which model does which work, and know how to test a cheaper one before you rely on it.**
+
+<Status level="partial">
+A model set for a repository, by an issue's label and on a roadmap line are each
+seen on real runs. A model in `[default]` and the `SINDRI_MODEL` override are
+not, and neither is a fallback.
+</Status>
+
+The model is a setting. The steps of a run, your CI and your
+[levels](people-and-levels.mdx) stay the same when you change it.
+
+Models and their short names are set in `autonomy.toml`, in your **policy
+repository**. A model is written the way your agent names it: `provider/model`,
+with no spaces.
+
+One mistake in this file drops every repository to L0, with the reason on the
+record. After an edit, check it with `sindri autonomy status you/app`.
+
+## One model for a repository
+
+```toml
+[repo."you/app"]
+ceiling = "L1"
+start = "L1"
+model = "provider/everyday-model"
+```
+
+A new run in `you/app` uses it. A `model` under `[default]` is meant for every
+repository that names none.
+
+## Another model for one issue
+
+First give the models you allow a short name:
+
+```toml
+[models]
+strong = "provider/strong-model"
+everyday = "provider/everyday-model"
+```
+
+Then put the label `model:strong` on the issue. It counts only when a person
+listed in `inbox.toml` added it. Without a `[models]` table, a label on an
+ordinary issue is not read.
+
+## Another model for one change in a roadmap
+
+End the line with the name. This needs v0.1.208 or later on every host: an older
+version cannot read the line and starts nothing.
+
+```markdown
+- add-billing-api model:strong
+- add-billing-screens model:everyday
+- add-billing-docs
+```
+
+A `model:` label on the [roadmap](../use/roadmap.mdx) issue is the model of
+every line that names none. The lines are fixed once the roadmap is accepted, so
+choose before you assign it.
+
+## Which one wins
+
+The first of these that is set:
+
+| Order | Where | State |
+|---|---|---|
+| 1 | `SINDRI_MODEL` in the environment | <Badge level="unbuilt"/> |
+| 2 | The change's line in a roadmap | <Badge level="proven"/> |
+| 3 | The `model:<alias>` label on the issue | <Badge level="proven"/> |
+| 4 | `model` of the repository | <Badge level="proven"/> |
+| 5 | `model` in `[default]` | <Badge level="unbuilt"/> |
+| 6 | Your agent's own default | |
+
+The two marked rows are built, and not yet seen on a host.
+
+The record names the model a run used and where the choice came from. Models
+named in a [blueprint](../blueprints/write-your-own.mdx) are not used yet.
+
+## When the choice is not clear
+
+sindri does not pick a substitute. When the labels count, an issue with an
+unknown alias or with two `model:` labels starts nothing: correct the label. A
+roadmap in the same state holds and says why, and so does one that names a model
+when there is no `[models]` table. If the alias is on one of its lines, add it to
+`[models]`, because editing the lines pauses the roadmap.
+
+## When the model does not answer
+
+🟡 Built and unit-tested, not yet seen on a host. It needs level L2 or higher.
+
+```toml
+[repo."you/app"]
+ceiling = "L2"
+start = "L2"
+model = "provider/everyday-model"
+model_fallback = "provider/strong-model"
+model_fallback_after = "30m"   # the default
+```
+
+After waiting that long on a model that fails to answer, the run resumes once on
+the fallback. A fallback also takes over from a model chosen by a label or a
+roadmap line. Without `model_fallback` sindri does not pick another model by
+itself.
+
+This is for a model that is down. It does not send work to a stronger model
+because the first one did it badly.
+
+## Try a cheaper model
+
+We have no finished comparison that says a cheaper model does as well, so test
+it on your own work.
+
+1. Pick one repository whose tests you trust, and work that repeats: small fixes
+   with a clear check. Leave out money, sign-in and customer data.
+2. Keep the level at L2 or lower, so a person reads and merges every result.
+3. Note how your present model does, with
+   [Measure the trial](https://docs.tokdio.com/agents/measure-the-trial.md).
+4. Set the cheaper model for that repository, and give it the same kind of work.
+5. Measure again, over a similar number of issues. Compare what was merged, the
+   runs that stopped and the share that needed a person. Count the fix rounds on
+   the records, and note your own review time: the script gives neither.
+6. Keep it only if the whole cost is lower, your review time included.
+
+Keep the stronger model for plans, unclear causes and changes that touch many
+parts.
+
+Before you use a new provider, read
+[What leaves your machines](../concepts/what-leaves-your-machines.mdx): the model
+reads the code it works on.
+
+Next: [Doctor](doctor.mdx).
